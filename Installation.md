@@ -6,3 +6,22 @@
 * [castor R package](https://cran.r-project.org/web/packages/castor/index.html)
 
 The binaries and script named ```papara```, ```epa-ng```, ```guppy```, and ```MinPath1.4.py``` are assumed to be in your $PATH variable.
+
+
+### Clone repository
+```
+git clone git@github.com:<your-username>/picrust2.git
+cd picrust2/
+```
+
+### Install PICRUSt2 and other dependencies in new conda environment.
+```
+conda env create -f dev-environment.yml
+source activate picrust2-dev
+pip install --editable .
+```
+
+### Run the tests to verify (**Note this is a work-in-progress**):
+```
+pytest
+```
