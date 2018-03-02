@@ -2,4 +2,4 @@
 
 ### [Workflow](https://github.com/picrust/picrust2/wiki/Workflow)
 * [Sequence placement](https://github.com/picrust/picrust2/wiki/Sequence-placement)
-* [Hidden-state prediction]((https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)
+* [Hidden-state prediction](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)
