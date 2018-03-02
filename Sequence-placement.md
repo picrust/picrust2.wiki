@@ -1,7 +1,3 @@
-_Below is a brief overview of the PICRUSt2 workflow. This workflow is still being developed and will be improved and updated soon!_
-
-### **1. Place study sequences into reference phylogeny.**
-
 PICRUSt2 wraps [PaPaRa](https://sco.h-its.org/exelixis/web/software/papara/index.html) to place study sequences into a reference multiple-sequence alignment and then places these sequences into the reference phylogeny with [epa-ng](https://github.com/Pbdas/epa-ng#build-instructions). ```guppy``` from the [pplacer](http://matsen.fhcrc.org/pplacer/) package is required to convert the resulting ```.jplace``` object into newick format. All three of these programs are pre-requisites before using the ```place_seqs.py``` script.
 
 ```place_seqs.py``` can be run with this command:
