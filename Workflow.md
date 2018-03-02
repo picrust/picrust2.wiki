@@ -9,10 +9,16 @@ place_seqs.py -r picrust2/precalculated/prokaryotic/img_centroid_16S_aligned.fna
 --print_cmds --keep_tmp
 ```
 
-### **2. Run hidden-state prediction to get 16S copy numbers **and** E.C. number abundances per predicted genome** ([more details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction))
+### **2. Run hidden-state prediction to get 16S copy numbers _and_ E.C. number abundances per predicted genome** ([more details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction))
 
 ```
 hsp.py -i precalculated/prokaryotic/16S_counts_mean_round.txt -t OUTPUT.tre -m mp -o 16S_predicted_out.txt -p 10
 
 hsp.py -i precalculated/prokaryotic/ec_counts_mean_round.txt -t OUTPUT.tre -m mp -o ec_predicted_out.txt -p 10
+```
+
+### **3. Predict gene family abundances in sequencing samples (adjusts gene family abundances by 16S sequence abundance)** ([more details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
+
+```
+metagenome_pipeline.py -i study_seqs.biom -c 16S_predicted_out.txt -f ec_predicted_out.txt --tsv -o OUT_PREFIX
 ```
