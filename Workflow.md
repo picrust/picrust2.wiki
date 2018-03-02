@@ -2,14 +2,14 @@ _Below is a brief overview of the PICRUSt2 workflow, which includes example comm
 
 Note that you can type the option ```-h``` to get a description of each below script. Note that the below command
 
-### **1. Place study sequences into reference phylogeny** ([more details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
+### 1. Place study sequences into reference phylogeny ([more details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
 ```
 place_seqs.py -r picrust2/precalculated/prokaryotic/img_centroid_16S_aligned.fna -s STUDY_SEQs.fna \
 -t picrust2/precalculated/prokaryotic/img_centroid_16S_aligned.tree -o OUTPUT.tre --threads 10 \
 --print_cmds --keep_tmp
 ```
 
-### **2. Run hidden-state prediction to get 16S copy numbers _and_ E.C. number abundances per predicted genome** ([more details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction))
+### 2. Run hidden-state prediction to get 16S copy numbers _and_ E.C. number abundances per predicted genome ([more details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction))
 
 ```
 hsp.py -i precalculated/prokaryotic/16S_counts_mean_round.txt -t OUTPUT.tre -m mp -o 16S_predicted_out.txt -p 10
@@ -17,7 +17,7 @@ hsp.py -i precalculated/prokaryotic/16S_counts_mean_round.txt -t OUTPUT.tre -m m
 hsp.py -i precalculated/prokaryotic/ec_counts_mean_round.txt -t OUTPUT.tre -m mp -o ec_predicted_out.txt -p 10
 ```
 
-### **3. Predict gene family abundances in sequencing samples (adjusts gene family abundances by 16S sequence abundance)** ([more details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
+### 3. Predict gene family abundances in sequencing samples (adjusts gene family abundances by 16S sequence abundance) ([more details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
 
 ```
 metagenome_pipeline.py -i study_seqs.biom -c 16S_predicted_out.txt -f ec_predicted_out.txt --tsv -o OUT_PREFIX
