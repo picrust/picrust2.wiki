@@ -21,7 +21,8 @@ source activate picrust2-dev
 pip install --editable .
 ```
 
-### Run the tests to verify (**Note this is a work-in-progress**):
+### Run the tests to verify:
+_Note that many more tests will soon be added!_
 ```
 pytest
 ```
