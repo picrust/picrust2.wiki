@@ -3,7 +3,9 @@ PICRUSt2 wraps [PaPaRa](https://sco.h-its.org/exelixis/web/software/papara/index
 ```place_seqs.py``` can be run with this command:
 
 ```
-place_seqs.py -r picrust2/precalculated/prokaryotic/img_centroid_16S_aligned.fna -s STUDY_SEQs.fna -t picrust2/precalculated/prokaryotic/img_centroid_16S_aligned.tree -o OUTPUT.tre --threads 10 --print_cmds --keep_tmp
+place_seqs.py -r picrust2/precalculated/prokaryotic/img_centroid_16S_aligned.fna -s STUDY_SEQs.fna \
+-t picrust2/precalculated/prokaryotic/img_centroid_16S_aligned.tree -o OUTPUT.tre --threads 10 \
+--print_cmds --keep_tmp
 ```
 
 The script takes these arguments/options:
