@@ -14,6 +14,11 @@ git clone git@github.com:<your-username>/picrust2.git
 cd picrust2/
 ```
 
+### Decompress precalculated files.
+```
+gunzip precalculated/prokaryotic/*gz
+```
+
 ### Install PICRUSt2 and other dependencies in new conda environment.
 ```
 conda env create -f dev-environment.yml
