@@ -22,3 +22,9 @@ hsp.py -i precalculated/prokaryotic/ec_counts_mean_round.txt -t OUTPUT.tre -m mp
 ```
 metagenome_pipeline.py -i study_seqs.biom -c 16S_predicted_out.txt -f ec_predicted_out.txt --tsv -o OUT_PREFIX
 ```
+
+### 4. Infer pathway abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances))
+
+```
+run_minpath.py -i OUT_PREFIX.genefamilies.biom -m /path/to/MinPath/data/ec2path -o Pathway_abundances.tsv --keep_tmp
+```
