@@ -1,0 +1,1 @@
+* [Installation](https://github.com/picrust/picrust2/wiki/Installation)
