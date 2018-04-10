@@ -18,7 +18,7 @@ hsp.py -i EC -t OUTPUT.tre -o EC_predicted -p 10
 ### 3. Predict gene family abundances in sequencing samples (adjusts gene family abundances by 16S sequence abundance) ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
 
 ```
-metagenome_pipeline.py -i study_seqs.biom -c 16S_predicted_out.txt -f ec_predicted_out.txt --tsv -o OUT_PREFIX
+metagenome_pipeline.py -i study_seqs.biom -c 16S_predicted.tsv -f ec_predicted.tsv --tsv -o OUT_PREFIX
 ```
 
 ### 4. Infer pathway abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances))
