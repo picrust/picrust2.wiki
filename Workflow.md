@@ -10,9 +10,9 @@ place_seqs.py -s STUDY_SEQs.fna -o OUTPUT.tre --threads 10
 ### 2. Run hidden-state prediction to get 16S copy numbers _and_ E.C. number abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction))
 
 ```
-hsp.py -i 16S -t OUTPUT.tre -o 16S_predicted_out.txt -p 10
+hsp.py -i 16S -t OUTPUT.tre -o 16S_predicted -p 10
 
-hsp.py -i EC -t OUTPUT.tre -o EC_predicted_out.txt -p 10
+hsp.py -i EC -t OUTPUT.tre -o EC_predicted -p 10
 ```
 
 ### 3. Predict gene family abundances in sequencing samples (adjusts gene family abundances by 16S sequence abundance) ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
