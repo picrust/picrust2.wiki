@@ -7,7 +7,7 @@ The binaries named ```papara```, ```epa-ng```, and ```gappa``` are assumed to be
 
 ### Clone repository
 ```
-git clone git@github.com:<your-username>/picrust2.git
+git clone git@github.com:picrust2/picrust2.git
 cd picrust2/
 ```
 
