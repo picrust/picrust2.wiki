@@ -3,7 +3,7 @@ PICRUSt2 wraps [PaPaRa](https://sco.h-its.org/exelixis/web/software/papara/index
 ```place_seqs.py``` can be run with this command:
 
 ```
-place_seqs.py -s STUDY_SEQs.fna -o OUTPUT.tre --threads 10
+place_seqs.py -s STUDY_SEQs.fna -o OUTPUT.tre --threads 10 --out_dir placement_working
 ```
 
 The script takes these arguments/options:
