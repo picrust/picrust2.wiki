@@ -4,7 +4,7 @@ Note that you can type the option ```-h``` to get a description of each below sc
 
 ### 1. Place study sequences into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
 ```
-place_seqs.py -s STUDY_SEQs.fna -o OUTPUT.tre --threads 10
+place_seqs.py -s STUDY_SEQs.fna -o OUTPUT.tre --threads 10 --out_dir placement_working
 ```
 
 ### 2. Run hidden-state prediction to get 16S copy numbers _and_ E.C. number abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction))
