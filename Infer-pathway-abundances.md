@@ -9,4 +9,4 @@ The input arguments and options to this command are:
 * ```-i OUT_PREFIX.genefamilies.biom``` - predicted gene family abundances from ```hsp.py```.
 * ```-m MINPATH_MAPFILE``` - path to mapfile of gene families to pathways of interest (these are in the ```MinPath``` folder by default).
 * ```-o OUTPUT``` - output table of inferred pathway abundances.
-* ```--keep_tmp``` - Optional flag to keep temporary working directory (useful for troubleshooting!).
+* ```--out_dir``` - optional folder where intermediate files will be written (otherwise the intermediate files will not be kept).
