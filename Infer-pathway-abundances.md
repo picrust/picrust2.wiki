@@ -2,7 +2,10 @@ Pathway abundances are inferred using MinPath (v1.2 modified for human microbiom
 
 Use this command to run MinPath on the outputted predicted gene families to get pathways likely in prokaryotes:
 ```
-run_minpath.py -i OUT_PREFIX.genefamilies.biom -m /path/to/picrust/MinPath/ec2metacyc_picrust_prokaryotic.txt -o Pathway_abundances.tsv --out_dir minpath_working
+run_minpath.py -i OUT_PREFIX.genefamilies.biom \
+               -m /path/to/picrust/MinPath/ec2metacyc_picrust_prokaryotic.txt \
+               -o Pathway_abundances.tsv \
+               --out_dir minpath_working \
 ```
 
 The input arguments and options to this command are:
