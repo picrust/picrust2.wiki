@@ -1,8 +1,9 @@
 ### Pre-requisites:
 * [PaPaRa](https://sco.h-its.org/exelixis/web/software/papara/index.html)
 * [epa-ng](https://github.com/Pbdas/epa-ng#build-instructions)
+* [gappa](https://github.com/lczech/gappa)
 
-The binaries named ```papara``` and ```epa-ng``` are assumed to be in your $PATH variable.
+The binaries named ```papara```, ```epa-ng```, and ```gappa``` are assumed to be in your $PATH.
 
 ### Clone repository
 ```
@@ -22,8 +23,7 @@ source activate picrust2-dev
 pip install --editable .
 ```
 
-### Run the tests to verify:
-_Note that many more tests will soon be added!_
+### Run the tests to verify installation:
 ```
 pytest
 ```
