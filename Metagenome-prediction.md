@@ -1,4 +1,4 @@
-Currently metagenome prediction is run the same as in PICRUSt1 ([see here](https://picrust.github.io/picrust/tutorials/metagenome_prediction.html)). However, the wrapper script ```metagenome_pipeline.py``` makes this process slightly more straight-forward by running ```normalize_by_copy_number.py``` and ```predict_metagenomes.py``` automatically and converting the output BIOM tables to TSV format if the ```--tsv``` option is set. An example command is below:
+The script ```metagenome_pipeline.py``` reads in the user's study sequences (in BIOM or TSV format), the predicted marker gene abundances, and the predicted gene family abundances (these last two files are output by ```hsp.py```). Below is an example of how this command is run:
 
 ```
 metagenome_pipeline.py -i study_seqs.biom -c 16S_predicted_out.txt -f ec_predicted_out.txt --tsv -o OUT_PREFIX
