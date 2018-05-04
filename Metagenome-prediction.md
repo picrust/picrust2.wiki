@@ -6,7 +6,8 @@ Below is an example of how this command is run:
 metagenome_pipeline.py -i study_seqs.biom \
                        -m 16S_predicted_out.txt \
                        -f ec_predicted_out.txt \
-                       -p 4 -o OUTPUT_DIR
+                       -p 4 \
+                       -o OUTPUT_DIR
 ```
 
 The input arguments/options are:
