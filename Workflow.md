@@ -21,7 +21,8 @@ hsp.py -i EC -t OUTPUT.tre -o EC_predicted -p 10
 metagenome_pipeline.py -i study_seqs.biom \
                        -m 16S_predicted_out.txt \
                        -f ec_predicted_out.txt \
-                       -p 4 -o OUTPUT_DIR
+                       -p 4 \
+                       -o OUTPUT_DIR
 ```
 
 ### 4. Infer pathway abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances))
