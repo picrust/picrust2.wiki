@@ -1,15 +1,17 @@
-Pathway abundances are inferred using MinPath (v1.2 modified for human microbiome project), which will identify which set of pathways are likely present based on the presence of requisite gene families. The abundance of each pathway is taken as the harmonic mean of the abundances of gene families in that pathway. Note that this command uses the script ```MinPath/MinPath12hmp.py``` in the ```picrust2``` folder.
+Pathway abundances are inferred using MinPath (v1.2 modified for human microbiome project), which will identify which set of pathways are likely present based on the presence of requisite gene families. The abundance of each pathway is taken as the harmonic mean of the abundances of gene families in that pathway. Note that this command uses the script ```MinPath/MinPath12hmp.py``` in the ```picrust2``` folder. Predicted pathway abundances stratified and unstratified by contributing predicted genomes of study sequences will be output.
 
-Use this command to run MinPath on the outputted predicted gene families to get pathways likely in prokaryotes:
+Use this command to run MinPath on the outputted predicted gene families to get pathways likely found in prokaryotes:
 ```
-run_minpath.py -i OUT_PREFIX.genefamilies.biom \
+run_minpath.py -i metagenome_out/pred_metagenome_strat.tsv \
                -m /path/to/picrust/MinPath/ec2metacyc_picrust_prokaryotic.txt \
-               -o Pathway_abundances.tsv \
-               --out_dir minpath_working \
+               -o OUT_PREFIX \
+               --intermediate minpath_working \
+               -p 4
 ```
 
 The input arguments and options to this command are:
-* ```-i OUT_PREFIX.genefamilies.biom``` - predicted gene family abundances from ```hsp.py```.
+* ```-i metagenome_out/pred_metagenome_strat.tsv``` - Stratified output of ```metagenome_pipeline.py```
 * ```-m MINPATH_MAPFILE``` - path to mapfile of gene families to pathways of interest (these are in the ```MinPath``` folder by default).
-* ```-o OUTPUT``` - output table of inferred pathway abundances.
-* ```--out_dir``` - optional folder where intermediate files will be written (otherwise the intermediate files will not be kept).
+* ```-o OUT_PREFIX``` - Prefix for two output files (pathways stratified and unstratified by contributing sequences).
+* ```--intermediate``` - Optional folder where intermediate files will be written (otherwise the intermediate files will not be kept).
+* ```-p INT``` - Number of processes to use.
