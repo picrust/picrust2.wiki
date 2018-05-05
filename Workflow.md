@@ -28,8 +28,9 @@ metagenome_pipeline.py -i study_seqs.biom \
 ### 4. Infer pathway abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances))
 
 ```
-run_minpath.py -i OUT_PREFIX.genefamilies.biom \
+run_minpath.py -i metagenome_out/pred_metagenome_strat.tsv \
                -m /path/to/picrust/MinPath/ec2metacyc_picrust_prokaryotic.txt \
-               -o Pathway_abundances.tsv \
-               --out_dir minpath_working \
+               -o OUT_PREFIX \
+               --intermediate minpath_working \
+               -p 4
 ```
