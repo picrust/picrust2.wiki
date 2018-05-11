@@ -9,6 +9,9 @@ We are planning to publish PICRUSt2 by the end of 2018. It includes these and ot
 * Allows output of MetaCyc ontology predictions that will be comparable with common shotgun metagenomics outputs.
 * Inference of pathway abundances now relies on MinPath, which makes these predictions more stringent.
 
+## PICRUSt2 Flowchart
+[[images/PICRUSt2_flowchart.png]]
+
 ## Citations
 PICRUSt2 wraps a number of tools to generate functional predictions from amplicon sequences. **If you use PICRUSt2 you also need to cite the below tools**.
 
@@ -22,7 +25,4 @@ PICRUSt2 wraps a number of tools to generate functional predictions from amplico
 
 ### For pathway inference:
  * [MinPath](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465) - A modified version of this tool from the HMP project is also packaged with PICRUSt2. This tool was releasd under the GNU General Public License. [Source code](http://omics.informatics.indiana.edu/MinPath/).
-
-## PICRUSt2 Flowchart
-[[images/PICRUSt2_flowchart.png]]
 
