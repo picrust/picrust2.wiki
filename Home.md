@@ -23,3 +23,6 @@ PICRUSt2 wraps a number of tools to generate functional predictions from amplico
 ### For pathway inference:
  * [MinPath](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465) - A modified version of this tool from the HMP project is also packaged with PICRUSt2. This tool was releasd under the GNU General Public License. [Source code](http://omics.informatics.indiana.edu/MinPath/).
 
+## PICRUSt2 Flowchart
+[[images/PICRUSt2_flowchart.png]]
+
