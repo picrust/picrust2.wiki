@@ -1,4 +1,4 @@
-_Below is a brief overview of the PICRUSt2 workflow, which includes example commands for processing 16S sequencing data and getting E.C. number abundances. See the side-bar for more details on individual commands.
+_Below is a brief overview of the PICRUSt2 workflow, which includes example commands for processing 16S sequencing data and getting E.C. number abundances. See the side-bar for more details on individual commands._
 
 Note that you can type the option ```-h``` to get a description of each below script. Note that the below command
 
