@@ -9,6 +9,8 @@ We are planning to publish PICRUSt2 by the end of 2018. It includes these and ot
 * Allows output of MetaCyc ontology predictions that will be comparable with common shotgun metagenomics outputs.
 * Inference of pathway abundances now relies on MinPath, which makes these predictions more stringent.
 
+If you come across and issues or you have comments, please post to the [picrust google group](https://groups.google.com/forum/#!forum/picrust-users).
+
 ## PICRUSt2 Flowchart
 [[images/PICRUSt2_flowchart.png]]
 
