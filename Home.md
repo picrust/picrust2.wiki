@@ -1,5 +1,3 @@
-# PICRUSt2
-
 Welcome to the PICRUSt2 website! Here you will find descriptions of the scripts, installation instructions, and workflows. See the right side-bar for details.
 
 PICRUSt2 includes these and other improvements:
