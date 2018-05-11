@@ -3,7 +3,7 @@
 **Welcome to the PICRUSt2 website! Here you will find descriptions of the scripts, installation instructions, and workflows. See the right side-bar for details.**
 
 We are planning to publish PICRUSt2 by the end of 2018. It includes these and other improvements:
-* Allow users to predict functions for _de novo_ sequences (e.g. DADA2 and deblur output) by taking a sequence placement approach
+* Allow users to predict functions for _de novo_ clustered sequences (e.g. DADA2 and deblur output) by taking a sequence placement approach
 * Updated pre-calculated files with additional genomes and gene families.
 * Addition of hidden-state prediction algorithms from the ```castor``` R package.
 * Allows output of MetaCyc ontology predictions that will be comparable with common shotgun metagenomics outputs.
