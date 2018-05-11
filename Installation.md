@@ -16,7 +16,7 @@ cd picrust2/
 gunzip precalculated/prokaryotic/*gz
 ```
 
-### Install PICRUSt2 and other dependencies in new conda environment.
+### Install PICRUSt2 and other dependencies in new conda environment (you will need [conda](https://conda.io/docs/index.html) installed to use these commands).
 ```
 conda env create -f dev-environment.yml
 source activate picrust2-dev
