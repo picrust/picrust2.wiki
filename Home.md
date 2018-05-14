@@ -16,7 +16,7 @@ PICRUSt2 wraps a number of tools to generate functional predictions from amplico
 ### For phylogenetic placement of reads:
 * **PaPaRa** ([paper](https://academic.oup.com/bioinformatics/article/27/15/2068/400617), [website](https://github.com/sim82/papara_nt)) - Static binaries are [available here](http://www.exelixis-lab.org/software.html).
 * **EPA-NG** ([pre-print](https://www.biorxiv.org/content/early/2018/03/29/291658), [website](https://github.com/Pbdas/epa-ng))
-* **gappa** ([website](https://github.com/lczech/gappa)) - wrapper for [genesis library](https://github.com/lczech/genesis).
+* **gappa** ([website](https://github.com/lczech/gappa)) - wrapper for the [genesis library](https://github.com/lczech/genesis).
 
 ### For hidden state prediction:
 * **castor** ([paper](https://academic.oup.com/bioinformatics/article/34/6/1053/4582279), [website](https://cran.r-project.org/package=castor))
