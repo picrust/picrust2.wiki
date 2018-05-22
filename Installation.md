@@ -5,7 +5,7 @@ Please note that PICRUSt2 requires more computing resources than PICRUSt1! **You
 * [epa-ng](https://github.com/Pbdas/epa-ng#build-instructions)
 * [gappa](https://github.com/lczech/gappa)
 
-The binaries named ```papara```, ```epa-ng```, and ```gappa``` are assumed to be in your $PATH.
+The binaries named *exactly* ```papara```, ```epa-ng```, and ```gappa``` are assumed to be in your $PATH.
 
 ### Clone repository
 ```
