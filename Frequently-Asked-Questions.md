@@ -1,3 +1,12 @@
+# Questions
+
+1. [I'm getting the below error when trying to clone the GitHub repository, what does it mean?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#1-im-getting-the-below-error-when-trying-to-clone-the-github-repository-what-does-it-mean)
+
+2. [How can I rename the binary files for the required dependencies?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#2-how-can-i-rename-the-binary-files-for-the-required-dependencies)
+
+
+# Answers
+
 ### 1. I'm getting the below error when trying to clone the GitHub repository, what does it mean?
 ```
 Warning: Permanently added the RSA host key for IP address 'XXX.XXX.XXX.XXX' to the list of known hosts.
