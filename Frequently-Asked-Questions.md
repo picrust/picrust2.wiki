@@ -7,7 +7,9 @@
 
 # Answers
 
-### 1. I'm getting the below error when trying to clone the GitHub repository, what does it mean?
+### 1. Why am I getting a "Permission denied" error when trying to clone the GitHub repository?
+
+This is the example error output referred to:
 ```
 Warning: Permanently added the RSA host key for IP address 'XXX.XXX.XXX.XXX' to the list of known hosts.
 Permission denied (publickey).
