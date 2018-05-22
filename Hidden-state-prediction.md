@@ -1,4 +1,4 @@
-PICRUSt2 wraps the [castor R package](https://cran.r-project.org/web/packages/castor/index.html) to run hidden-state prediction (hsp) to predict gene family abundances. See below how the ```--chunk_size``` and ```-p``` options can be used to maximize memory and run-time efficiency.
+PICRUSt2 wraps the [castor R package](https://cran.r-project.org/web/packages/castor/index.html) to run hidden-state prediction (hsp) to predict gene family abundances. See below for how the ```--chunk_size``` and ```-p``` options can be used to maximize memory and run-time efficiency.
 
 Hidden-state prediction for 16S copy number and E.C. numbers can be run with these commands:
 
