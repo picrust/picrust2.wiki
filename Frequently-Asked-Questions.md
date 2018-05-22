@@ -1,6 +1,6 @@
 # Questions
 
-1. [I'm getting the below error when trying to clone the GitHub repository, what does it mean?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#1-im-getting-the-below-error-when-trying-to-clone-the-github-repository-what-does-it-mean)
+1. [Why am I getting a "Permission denied" error when trying to clone the GitHub repository?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#1-why-am-i-getting-a-permission-denied-error-when-trying-to-clone-the-github-repository)
 
 2. [How can I rename the binary files for the required dependencies?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#2-how-can-i-rename-the-binary-files-for-the-required-dependencies)
 
