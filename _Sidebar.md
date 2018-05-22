@@ -8,4 +8,4 @@
 * [Metagenome prediction](https://github.com/picrust/picrust2/wiki/Metagenome-prediction)
 * [Infer pathway abundances](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances)
 
-### [FAQ](https://github.com/picrust/picrust2/wiki/FAQ)
+### [FAQ](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions)
