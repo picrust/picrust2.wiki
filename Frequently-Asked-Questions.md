@@ -4,7 +4,7 @@
 
 2. [How can I rename the binary files for the required dependencies?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#2-how-can-i-rename-the-binary-files-for-the-required-dependencies)
 
-3. [Why am I this PaPaRa error: "Enable multithreading to use std::thread: Operation not permitted"?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions/_edit#3-why-am-i-this-papara-error-enable-multithreading-to-use-stdthread-operation-not-permitted)
+3. [Why am I getting this PaPaRa error: "Enable multithreading to use std::thread: Operation not permitted"?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions/_edit#3-why-am-i-getting-this-papara-error-enable-multithreading-to-use-stdthread-operation-not-permitted)
 
 # Answers
 
@@ -40,6 +40,6 @@ ln -s /path/to/papar_static_x86_64 /path/to/new/papara
 Please note that this symbolic link will need to be placed within one of the folders found in your $PATH variable.
 
 
-### 3. Why am I this PaPaRa error: "Enable multithreading to use std::thread: Operation not permitted"?
+### 3. Why am I getting this PaPaRa error: "Enable multithreading to use std::thread: Operation not permitted"?
 
 This error is likely due to an incompatibility between the static PaPaRa binary and your system. If you re-install PaPaRa from the source this issue may be resolved.
