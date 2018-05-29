@@ -12,7 +12,8 @@ metagenome_pipeline.py -i study_seqs.biom \
 
 The input arguments/options are:
 * ```-i STUDY.biom``` - BIOM file abundances of study variants across all samples.
-* ```-m 16S_predicted_out.txt``` - Output predicted 16S copy numbers (or other marker) for all study sequences.
+* ```-m MARKER_PREDICTED.txt``` - Output predicted 16S copy numbers (or other marker) for all study sequences.
 * ```-f FUNC_PREDICTED.txt``` - Output predicted functional abundances for all study sequences.
-* ```-p``` - Number of processes to run in parallel to speed up execution.
+* ```-p INT``` - Number of processes to run in parallel to speed up execution.
+* ```--max_nsti INT``` - Max NSTI values per study sequence (sequences with values above this cut-off will be removed). Default: 2.
 * ```-o OUTPUT_DIR``` - Output directory.
