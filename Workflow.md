@@ -2,15 +2,15 @@ _Below is a brief overview of the PICRUSt2 workflow, which includes example comm
 
 Note that you can type the option ```-h``` to get a description of each below script. Note that the below command
 
-### 1. Place study sequences into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
+### 1. Place amplicon sequence variants (or OTUs) into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
 ```
-place_seqs.py -s STUDY_SEQs.fna -o OUTPUT.tre --threads 10 --out_dir placement_working
+place_seqs.py -s STUDY_SEQs.fna -o OUTPUT.tre --threads 10 --intermediate placement_working
 ```
 
 ### 2. Run hidden-state prediction to get 16S copy numbers _and_ E.C. number abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction))
 
 ```
-hsp.py -i 16S -t OUTPUT.tre -o 16S_predicted -p 10
+hsp.py -i 16S -t OUTPUT.tre -o 16S_predicted -p 10 -n
 
 hsp.py -i EC -t OUTPUT.tre -o EC_predicted -p 10
 ```
