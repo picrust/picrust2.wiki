@@ -34,5 +34,10 @@ ln -s ~/gappa/bin/gappa ~/bin/
 ```
 
 ## conda installation
+The most up-to-date instructions are here:
 https://conda.io/docs/user-guide/install/linux.html
 
+However for the impatient you can do the following:
+wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh
+(follow on-screen instructions when prompted)
