@@ -2,6 +2,8 @@ This page lists instructions on how to install the pre-requisites for PICRUSt2.
 
 Commands below are assuming that you are working in a Linux environment.
 
+# Make ~/bin in your PATH
+
 It is presumed that you have a "bin" directory within your home directory (e.g. "~/bin") and this directory is within your PATH environment variable. If you don't have this, then go Google it now.
 
 ## papara installation
