@@ -26,10 +26,12 @@ ln -s ~/epa/bin/epa-ng ~/bin/
 `sudo apt-get install autotools-dev libtool flex bison cmake automake autoconf`
 
 ## gappa installation
+```
 git clone --recursive https://github.com/lczech/gappa.git
 cd gappa
 make
 ln -s ~/gappa/bin/gappa ~/bin/
+```
 
 ## conda installation
 https://conda.io/docs/user-guide/install/linux.html
