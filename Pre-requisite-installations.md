@@ -41,5 +41,5 @@ However for the impatient you can do the following:
 ```
 wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh
-(follow on-screen instructions when prompted)
+(follow on-screen instructions when prompted,"enter", "yes", "yes")
 ```
