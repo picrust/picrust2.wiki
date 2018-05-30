@@ -1,6 +1,8 @@
 This page lists instructions on how to install the pre-requisites for PICRUSt2.
 
-Commands below are assuming that you are working in a Linux environment.
+All of these tools need to be installed before [PICRUSt2 installation](https://github.com/picrust/picrust2/wiki/Installation)
+
+**_Commands below are assuming that you are working in a Linux environment._**
 
 ## Setting up your PATH
 
