@@ -9,7 +9,7 @@ The binaries named *exactly* ```papara```, ```epa-ng```, and ```gappa``` are ass
 
 ### Clone repository
 ```
-git clone git@github.com:picrust/picrust2.git
+git clone https://github.com/picrust/picrust2.git
 cd picrust2/
 ```
 
