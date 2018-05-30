@@ -1,4 +1,4 @@
-Instructions on how to install the pre-requisites for PICRUSt 2.
+This page lists instructions on how to install the pre-requisites for PICRUSt2.
 
 Commands below are assuming that you are working in a Linux environment.
 
