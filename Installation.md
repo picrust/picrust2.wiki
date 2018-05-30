@@ -4,6 +4,7 @@ Please note that PICRUSt2 requires more computing resources than PICRUSt1! **You
 * [PaPaRa](https://sco.h-its.org/exelixis/web/software/papara/index.html)
 * [epa-ng](https://github.com/Pbdas/epa-ng#build-instructions)
 * [gappa](https://github.com/lczech/gappa)
+* [conda](https://conda.io/docs/index.html)
 
 The binaries named *exactly* ```papara```, ```epa-ng```, and ```gappa``` are assumed to be in your $PATH.
 
