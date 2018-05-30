@@ -43,3 +43,5 @@ wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh
 (follow on-screen instructions when prompted,"enter", "yes", "yes")
 ```
+
+All done! You can continue with the rest of the [PICRUSt2 installation](https://github.com/picrust/picrust2/wiki/Installation)
