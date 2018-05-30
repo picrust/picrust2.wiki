@@ -6,7 +6,7 @@ Please note that PICRUSt2 requires more computing resources than PICRUSt1! **You
 * [gappa](https://github.com/lczech/gappa)
 * [conda](https://conda.io/docs/index.html)
 
-The binaries named *exactly* ```papara```, ```epa-ng```, and ```gappa``` are assumed to be in your $PATH.
+The binaries named *exactly* ```papara```, ```epa-ng```, and ```gappa``` are assumed to be in your $PATH. For those working in a linux environment you can follow [Pre-requisite installations](https://github.com/picrust/picrust2/wiki/Pre-requisite-installations).
 
 ### Clone repository
 ```
