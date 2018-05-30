@@ -17,7 +17,7 @@ Permission denied (publickey).
 fatal: Could not read from remote repository.
 ```
 
-This error is likely due to issues with your ssh configuration. Fortunately GitHub repos can also be closed with HTTPS. So instead of this command:
+This error is likely due to issues with your ssh configuration. Fortunately GitHub repos can also be cloned with HTTPS. So instead of this command:
 ```
 git clone git@github.com:picrust/picrust2.git
 ```
