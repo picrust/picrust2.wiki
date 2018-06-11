@@ -1,4 +1,4 @@
-This page lists instructions on how to install the pre-requisites for PICRUSt2.
+This page lists instructions on how to install the pre-requisites for PICRUSt2. The three tools described below are used for the ```place_seqs.py``` pipeline and the source code is already in the PICRUSt2 repo in ```placement_tools```.
 
 All of these tools need to be installed before [PICRUSt2 installation](https://github.com/picrust/picrust2/wiki/Installation)
 
@@ -6,35 +6,30 @@ All of these tools need to be installed before [PICRUSt2 installation](https://g
 
 ## Setting up your PATH
 
-It is presumed that you have a "bin" directory within your home directory (e.g. "~/bin") and this directory is within your PATH environment variable. If you don't have this, then go Google it now.
+It is presumed that you have a "bin" directory within your home directory (e.g. "~/bin") and this directory is within your PATH environment variable.
 
-## papara installation
+## PaPaRa installation
 ```
-cd
-wget -qO- https://sco.h-its.org/exelixis/resource/download/software/papara_nt-2.5-source.tar.gz | tar xvz
-cd papara_nt-2.5
+cd placement_tools/papara_nt-2.5
 sh build_papara2.sh
-ln -s ~/papara_nt-2.5/papara ~/bin/
+ln -s $PWD/papara ~/bin/
 ```
 
-## epa-ng installation
+## EPA-NG installation
 
 ```
-cd
-git clone --recursive https://github.com/Pbdas/epa.git
-cd epa
+placement_tools/epa-ng/
 make
-ln -s ~/epa/bin/epa-ng ~/bin/
+ln -s $PWD/bin/epa-ng ~/bin/
 ```
 *Note: if the make command fails then you likely need to install various packages for compilation:
 `sudo apt-get install autotools-dev libtool flex bison cmake automake autoconf`
 
-## gappa installation
+## GAPPA installation
 ```
-git clone --recursive https://github.com/lczech/gappa.git
-cd gappa
+cd placement_tools/gappa/
 make
-ln -s ~/gappa/bin/gappa ~/bin/
+ln -s $PWD/bin/gappa ~/bin/
 ```
 
 ## conda installation
