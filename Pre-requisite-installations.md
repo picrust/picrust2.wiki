@@ -8,9 +8,15 @@ All of these tools need to be installed before [PICRUSt2 installation](https://g
 
 It is presumed that you have a "bin" directory within your home directory (e.g. "~/bin") and this directory is within your PATH environment variable.
 
+You will need to enter the directory containing these tools:
+```
+cd placement_tools
+```
+
 ## PaPaRa installation
 ```
-cd placement_tools/papara_nt-2.5
+tar -xzf papara_nt-2.5.tar.gz
+cd papara_nt-2.5
 sh build_papara2.sh
 ln -s $PWD/papara ~/bin/
 ```
@@ -18,7 +24,8 @@ ln -s $PWD/papara ~/bin/
 ## EPA-NG installation
 
 ```
-placement_tools/epa-ng/
+tar -xzf epa-ng.tar.gz
+cd epa-ng/
 make
 ln -s $PWD/bin/epa-ng ~/bin/
 ```
@@ -27,7 +34,8 @@ ln -s $PWD/bin/epa-ng ~/bin/
 
 ## GAPPA installation
 ```
-cd placement_tools/gappa/
+tar -xzf gappa.tar.gz
+cd gappa/
 make
 ln -s $PWD/bin/gappa ~/bin/
 ```
