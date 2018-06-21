@@ -11,7 +11,7 @@ metagenome_pipeline.py -i study_seqs.biom \
 ```
 
 The input arguments/options are:
-* ```-i STUDY.biom``` - BIOM file abundances of study variants across all samples.
+* ```-i STUDY.biom``` - Tab-delimited table or BIOM file containing counts of study variants across all samples.
 * ```-m MARKER_PREDICTED.txt``` - Output predicted 16S copy numbers (or other marker) for all study sequences.
 * ```-f FUNC_PREDICTED.txt``` - Output predicted functional abundances for all study sequences.
 * ```-p INT``` - Number of processes to run in parallel to speed up execution.
