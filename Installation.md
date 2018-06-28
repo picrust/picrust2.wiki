@@ -1,4 +1,4 @@
-Please note that PICRUSt2 requires more computing resources than PICRUSt1! **You will need at least 16 GB of RAM** and you the running time may be several hours depending on how many CPUs you can dedicate (and how many samples and sequences are input).
+Please note that PICRUSt2 requires more computing resources than PICRUSt1! **You will need at least 16 GB of RAM** and you the running time may be several hours depending on how many CPUs you can dedicate (and how many samples and sequences are input). **Also, the PICRUSt2 beta only works on Linux systems** - you will run into issues installing the pre-requisite placement tools on Mac OS X.
 
 ### Pre-requisites:
 * [PaPaRa](https://sco.h-its.org/exelixis/web/software/papara/index.html)
