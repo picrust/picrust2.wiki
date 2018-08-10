@@ -14,6 +14,14 @@ cd placement_tools
 ```
 
 ## PaPaRa installation
+
+If you don't have BOOST installed you'll need to install that first:
+
+```
+sudo apt-get install libboost-all-dev
+```
+
+And then install PaPaRa:
 ```
 tar -xzf papara_nt-2.5.tar.gz
 cd papara_nt-2.5
