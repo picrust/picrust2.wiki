@@ -8,7 +8,7 @@ metagenome_pipeline.py -i study_seqs.biom \
                        -f EC_predicted.tsv \
                        -p 4 \
                        --strat_out \
-                       -o OUTPUT_DIR
+                       -o metagenome_out
 ```
 
 The input arguments/options are:
@@ -20,4 +20,4 @@ The input arguments/options are:
 * ```--strat_out``` - Flag to indicate that stratified output should also be generated.
 * ```min_reads INT``` - Min number of reads an ASV must have to NOT be collapsed into "RARE" category. Default: 1.
 * ```min_samples INT``` - Min number of samples an ASV must be in to NOT be collapsed into "RARE" category. Default: 1.
-* ```-o OUTPUT_DIR``` - Output directory.
+* ```-o metagenome_out``` - Output directory.
