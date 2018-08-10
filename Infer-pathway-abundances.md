@@ -4,7 +4,7 @@ Use this command to run MinPath on the outputted predicted gene families to get 
 ```
 run_minpath.py -i metagenome_out/pred_metagenome_unstrat.tsv \
                -m /path/to/picrust/MinPath/ec2metacyc_picrust_prokaryotic.txt \
-               -o OUT_DIR \
+               -o pathway_out \
                --intermediate minpath_working \
                -p 4
 ```
@@ -12,6 +12,6 @@ run_minpath.py -i metagenome_out/pred_metagenome_unstrat.tsv \
 The input arguments and options to this command are:
 * ```-i metagenome_out/pred_metagenome_strat.tsv``` - Stratified or unstratified output of ```metagenome_pipeline.py```
 * ```-m MINPATH_MAPFILE``` - path to mapfile of gene families to pathways of interest (these are in the ```MinPath``` folder by default).
-* ```-o OUT_DIR``` - Output folder to write final pathway abundance tables.
+* ```-o pathway_out``` - Output folder to write final pathway abundance tables.
 * ```--intermediate``` - Optional folder where intermediate files will be written (otherwise the intermediate files will not be kept).
 * ```-p INT``` - Number of processes to use.
