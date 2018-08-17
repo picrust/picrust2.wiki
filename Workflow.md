@@ -38,7 +38,7 @@ run_minpath.py -i metagenome_out/pred_metagenome_unstrat.tsv \
 ### 5. Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions))
 
 ```
-add_description.py -i metagenome_out/pred_metagenome_unstrat.tsv -m EC -o metagenome_out/pred_metagenome_unstrat_descrip.tsv
+add_descriptions.py -i metagenome_out/pred_metagenome_unstrat.tsv -m EC -o metagenome_out/pred_metagenome_unstrat_descrip.tsv
 
-add_description.py -i pathway_out/path_abun_unstrat.tsv -m METACYC -o pathway_out/path_abun_unstrat_descrip.tsv
+add_descriptions.py -i pathway_out/path_abun_unstrat.tsv -m METACYC -o pathway_out/path_abun_unstrat_descrip.tsv
 ```
