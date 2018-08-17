@@ -1,4 +1,4 @@
-_Below is a brief overview of the PICRUSt2 workflow, which includes example commands for processing 16S sequencing data and getting E.C. number abundances. See the side-bar for more details on individual commands._
+_Below is an overview of the PICRUSt2 workflow, which includes example commands for processing 16S sequencing data and getting E.C. number abundances. These E.C. numbers can then be used to calculate MetaCyc pathway abundances and coverages. Note that there are other gene family databases supported which may be more informative (but which cannot be collapsed to pathways by default). See the side-bar for more details on individual commands._
 
 Note that you can type the option ```-h``` to get a description of each below script. Note that the below command
 
@@ -33,4 +33,12 @@ run_minpath.py -i metagenome_out/pred_metagenome_unstrat.tsv \
                -o pathway_out \
                --intermediate minpath_working \
                -p 4
+```
+
+### 5. Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions))
+
+```
+add_description.py -i metagenome_out/pred_metagenome_unstrat.tsv -m EC -o metagenome_out/pred_metagenome_unstrat_descrip.tsv
+
+add_description.py -i pathway_out/path_abun_unstrat.tsv -m METACYC -o pathway_out/path_abun_unstrat_descrip.tsv
 ```
