@@ -1,14 +1,20 @@
 The script ```metagenome_pipeline.py``` reads in the user's study sequences (in BIOM or TSV format), the predicted marker gene abundances, and the predicted gene family abundances (these last two files are output by ```hsp.py```). The sequence abundances should be in read counts and not relative abundances. It will normalize the input sequence abundance table by the predicted number of marker genes. It will then determine the predicted functional profiles per sample. Output stratified by sequence ids (i.e. taxonomic contributors) will also be output if the ```--strat_out``` option is used. Also, rare ASVs can be collapsed into the same category in the stratified output table based on the ```--min_reads``` and ```--min_samples``` options. Note the output files are tab-delimited even if the input files was in BIOM format. The normalized sequence abundance table and the weighted nearest-sequenced taxon index values per-sample will also be output to the output directory as separate files. You may not want to use the ```--strat_out``` option if you have many input ASVs (e.g. >10,000) since this step can take up a lot of memory.
 
-Below is an example of how this command is run:
+Below are examples of how this command is run to get metagenome predictions for E.C. numbers and KEGG orthologs (KOs):
 
 ```
 metagenome_pipeline.py -i study_seqs.biom \
                        -m 16S_predicted.tsv \
                        -f EC_predicted.tsv \
-                       -p 4 \
-                       --strat_out \
-                       -o metagenome_out
+                       -p 10 \
+                       -o EC_metagenome_out
+
+
+metagenome_pipeline.py -i study_seqs.biom \
+                       -m 16S_predicted.tsv \
+                       -f KO_predicted.tsv \
+                       -p 10 \
+                       -o KO_metagenome_out
 ```
 
 The input arguments/options are:
