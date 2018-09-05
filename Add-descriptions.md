@@ -3,9 +3,15 @@
 To add a description column to E.C. number, KO, and MetaCyc pathway abundance tables respectively:
 
 ```
-add_descriptions.py -i EC_out/pred_metagenome_unstrat.tsv -m EC -o EC_out/pred_metagenome_unstrat_descrip.tsv
+add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv -m EC -o EC_metagenome_out/pred_metagenome_unstrat_descrip.tsv
 
-add_descriptions.py -i KO_out/pred_metagenome_unstrat.tsv -m KO -o KO_out/pred_metagenome_unstrat_descrip.tsv
+add_descriptions.py -i KO_metagenome_out/pred_metagenome_unstrat.tsv -m KO -o KO_metagenome_out/pred_metagenome_unstrat_descrip.tsv
 
 add_descriptions.py -i pathways_out/path_abun_unstrat.tsv -m METACYC -o pathways_out/path_abun_unstrat_descrip.tsv
 ```
+
+Arguments/options:
+* ```-i```: Input function abundance table.
+* ```-o```: Output function abundance table with added description column.
+* ```-m```: Mapping table to use (if one of the default tables should be used).
+* ```--custom_map_table```: Custom mapfile to use if using a non-default function database.
