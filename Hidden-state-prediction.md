@@ -1,11 +1,13 @@
 PICRUSt2 wraps the [castor R package](https://cran.r-project.org/web/packages/castor/index.html) to run hidden-state prediction (hsp) to predict gene family abundances. See below for how the ```--chunk_size``` and ```-p``` options can be used to maximize memory and run-time efficiency.
 
-Hidden-state prediction for 16S copy number and E.C. numbers can be run with these commands:
+Hidden-state prediction for 16S copy, E.C. numbers, and KO abundances per-genome can be run with these commands:
 
 ```
-hsp.py -i 16S -t OUTPUT.tre -o 16S_predicted -p 10 -n
+hsp.py -i 16S -t placed_seqs.tre -o 16S_predicted -p 1 -n
 
-hsp.py -i EC -t OUTPUT.tre -o EC_predicted -p 10
+hsp.py -i EC -t placed_seqs.tre -o EC_predicted -p 10
+
+hsp.py -i KO -t placed_seqs.tre -o KO_predicted -p 10
 ```
 
 An important step is to look at the NSTI values included in the 16S output table (which was indicated by the ```-n``` option). **Sequences with extremely high NSTI values (e.g. > 1) should be removed since they will only add noise.**
