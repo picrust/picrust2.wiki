@@ -4,7 +4,7 @@ There are two default mapfiles used by this script. These files are specified by
 
 Use this command to run MinPath on the outputted predicted gene families to get unstratified pathway abundances and coverages (of pathways found in prokaryotes):
 ```
-run_minpath.py -i metagenome_out/pred_metagenome_unstrat.tsv \
+run_minpath.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv \
                -o pathways_out \
                --intermediate minpath_working \
                -p 10
