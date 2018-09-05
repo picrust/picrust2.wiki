@@ -4,15 +4,17 @@ Note that you can type the option ```-h``` to get a description of each below sc
 
 ### 1. Place amplicon sequence variants (or OTUs) into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
 ```
-place_seqs.py -s STUDY_SEQs.fna -o OUTPUT.tre --threads 10 --intermediate placement_working
+place_seqs.py -s STUDY_SEQs.fna -o placed_seqs.tre --threads 10 --intermediate placement_working
 ```
 
-### 2. Run hidden-state prediction to get 16S copy numbers _and_ E.C. number abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction))
+### 2. Run hidden-state prediction to get 16S copy numbers, E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction))
 
 ```
 hsp.py -i 16S -t OUTPUT.tre -o 16S_predicted -p 10 -n
 
 hsp.py -i EC -t OUTPUT.tre -o EC_predicted -p 10
+
+hsp.py -i KO -t OUTPUT.tre -o KO_predicted -p 10
 ```
 
 ### 3. Predict gene family abundances in sequencing samples (adjusts gene family abundances by 16S sequence abundance) ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
