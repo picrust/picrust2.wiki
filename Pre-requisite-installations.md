@@ -23,8 +23,8 @@ sudo apt-get install libboost-all-dev
 
 And then install PaPaRa:
 ```
-tar -xzf papara_nt-2.5.tar.gz
-cd papara_nt-2.5
+tar -xzf papara_nt-2.5-dev.tar.gz
+cd papara_nt-2.5-dev
 sh build_papara2.sh
 ln -s $PWD/papara ~/bin/
 ```
@@ -32,8 +32,8 @@ ln -s $PWD/papara ~/bin/
 ## EPA-NG installation
 
 ```
-tar -xzf epa-ng.tar.gz
-cd epa-ng/
+tar -xzf epa-ng-0.2.1-beta-dev.tar.gz
+cd epa-ng-0.2.1-beta-dev
 make
 ln -s $PWD/bin/epa-ng ~/bin/
 ```
@@ -42,8 +42,8 @@ ln -s $PWD/bin/epa-ng ~/bin/
 
 ## GAPPA installation
 ```
-tar -xzf gappa.tar.gz
-cd gappa/
+tar -xzf gappa-0.0.0-dev.tar.gz
+cd gappa-0.0.0-dev
 make
 ln -s $PWD/bin/gappa ~/bin/
 ```
