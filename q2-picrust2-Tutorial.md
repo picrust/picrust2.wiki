@@ -81,8 +81,10 @@ We'll assume you have 8 CPUs available for running this command and we'll use th
 
 You can run the full PICRUSt2 pipeline with this command (should take 7 minutes and 15 GB of RAM):
 ```
-qiime picrust2 full-pipeline --i-table q2_inputs/tutorial.biom.qza --i-seq q2_inputs/tutorial_seqs.fna.qza\
-                             --output-dir q2-picrust2_output --p-threads 8 --p-hsp-method pic
+qiime picrust2 full-pipeline --i-table q2_inputs/tutorial.biom.qza \
+                             --i-seq q2_inputs/tutorial_seqs.fna.qza \
+                             --output-dir q2-picrust2_output \
+                             --p-threads 8 --p-hsp-method pic
 ```
 
 The output artifacts of this command are the red boxes in the above flowchart. In addition, MetaCyc pathway coverages will also be output, which could help advanced users interpret the pathway completeness, but will not be used by most users.
