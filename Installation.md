@@ -7,7 +7,9 @@ Please note that PICRUSt2 requires more computing resources than PICRUSt1! **You
 * [GAPPA](https://github.com/lczech/gappa)
 * [conda](https://conda.io/docs/index.html)
 
-The binaries named *exactly* ```epa-ng```, and ```gappa``` are assumed to be in your $PATH. The source code for these three tools is packaged with the PICRUSt2 repo in ```placement_tools/```. **Please note that both EPA-NG and GAPPA are under rapid development and different versions than what are found in ```placement_tools/``` may be incompatible with PICRUSt2.**  [PaPaRa](https://sco.h-its.org/exelixis/web/software/papara/index.html) is also in the ```placement_tools/``` folder and is an **optional** alternative approach to [HMMALIGN](http://hmmer.org/).
+The binaries named *exactly* ```epa-ng```, and ```gappa``` are assumed to be in your $PATH. The source code for these three tools is packaged with the PICRUSt2 repo in ```placement_tools/```. **Please note that both EPA-NG and GAPPA are under rapid development and different versions than what are found in ```placement_tools/``` may be incompatible with PICRUSt2.**  
+
+[PaPaRa](https://sco.h-its.org/exelixis/web/software/papara/index.html) is also in the ```placement_tools/``` folder and is an **optional** alternative approach to [HMMALIGN](http://hmmer.org/). Note that using HMMALIGN is the default tool to use and will be installed automatically with the below ```conda``` command.
 
 ### After installing these pre-requisites, clone the repository.
 ```
