@@ -8,13 +8,23 @@ The standard pipeline will generate metagenome predictions for 16S rRNA gene dat
 The below command will run the full default pipeline on the two input files. EC number and KO metagenomes are predicted as well as MetaCyc pathway abundances and coverages predicted based on the predicted EC number abundances. The ```-n``` option specifies that the nearest-sequenced taxon index (NSTI) will be calculated for each input ASV and by default any ASVs with NSTI > 2 will be excluded from the output. Stratified output will only be calculated when the ```--stratified``` option is set, which can greatly increase run-time.
 
 ```
-picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline --threads 10 -n
+picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline \
+                     --threads 10 -n
 ```
 
-All of the output files produced by the pipeline (including intermediate files, which can be useful for troubleshooting issues), will be output in ```picrust2_out_pipeline```:
+All of the output files produced by the pipeline (including intermediate files, which can be useful for troubleshooting issues), will be output in ```picrust2_out_pipeline```. Note that these are the default outputs, but if you specify different functional databases or custom reference databases (e.g. non-16S amplicon reference data) then the output will differ.
 
+The key output files are:
+* ```EC_metagenome_out``` - Folder containing unstratified EC number metagenome predictions (```pred_metagenome_unstrat.tsv```), sequence table normalized by predicted 16S copy number abundances (```seqtab_norm.tsv```), and the per-sample NSTI values weighted by the abundance of each ASV (```weighted_nsti.tsv```).
+* ```KO_metagenome_out``` - As ```EC_metagenome_out``` above, but for KO metagenomes.
+* ```pathways_out``` - Folder containing predicted pathway abundances and coverages per-sample, based on predicted EC number abundances.
 
-
+Additional output files, which can be useful for advanced users are:
+* ```EC_predicted.tsv``` - Predicted EC number copy numbers per ASV.
+* ```intermediate``` - Folder containing intermediate MinPath files and files used for sequence placement pipeline (including JPLACE file: ```intermediate/place_seqs/epa_out/epa_result.jplace```).
+* ```KO_predicted.tsv``` - As ```EC_predicted.tsv``` above, but for KO predictions.
+* ```marker_nsti_predicted.tsv``` - Predicted 16S copy numbers and NSTI per ASV.
+* ```out.tre``` - Tree of reference and study 16S sequences.
 
 ### Options:
 * ```-s``` PATH - FASTA of unaligned study sequences
