@@ -4,7 +4,7 @@
 
 There is currently a basic PICRUSt2 plugin for QIIME2 [available here](https://github.com/gavinmdouglas/q2-picrust2). **This plugin can be integrated with the output files of the default QIIME2 pipelines - i.e. with denoising approaches rather than closed-reference OTU picking.** Currently installing this plugin is a little cumbersome (skip to the [install instructions](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial#q2-picrust2-install-instructions)), but this will be resolved soon when PICRUSt2 is available to install using bioconda.
 
-Please note that the full PICRUSt2 pipeline is **much more computationally and memory-intensive** than the metagenome prediction steps run in PICRUSt1 (which is what most users will be familiar with). **You will need at least 32 GB of RAM** and the running time may be several hours depending on how many CPUs you can dedicate. In addition, PICRUSt2 is currently **only available for Linux systems**.
+Please note that the full PICRUSt2 pipeline is **much more computationally and memory-intensive** than the metagenome prediction steps run in PICRUSt1 (which is what most users will be familiar with). **You will need at least 20 GB of RAM** and the running time may be several hours depending on how many CPUs you can dedicate. In addition, PICRUSt2 is currently **only available for Linux systems**.
 
 Currently the one command implemented in the q2-picrust2 plugin is ```full-pipeline```, which will run the default pipeline for 16S rRNA gene sequencing data as [described here](https://github.com/picrust/picrust2/wiki/Full-pipeline-script).
 
