@@ -1,4 +1,4 @@
-Please note that PICRUSt2 requires more computing resources than PICRUSt1! **You will need at least 32 GB of RAM** and the running time may be several hours depending on how many CPUs you can dedicate (and how many samples and sequences are input).  
+Please note that the full PICRUSt2 pipeline requires more computing resources than the PICRUSt1 metagenome prediction steps! **You will need at least 32 GB of RAM** and the running time may be several hours depending on how many CPUs you can dedicate (and how many samples and sequences are input).  
 
 **The PICRUSt2 beta version only works on Linux systems** due to the placement tool requirements - you will run into issues installing the pre-requisite placement tools on Mac OS X and Windows.
 
