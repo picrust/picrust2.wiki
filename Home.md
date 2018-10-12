@@ -14,7 +14,7 @@ PICRUSt2 includes these and other improvements:
 PICRUSt2 wraps a number of tools to generate functional predictions from amplicon sequences. **If you use PICRUSt2 you also need to cite the below tools**.
 
 ### For phylogenetic placement of reads:
-* **PaPaRa** ([paper](https://academic.oup.com/bioinformatics/article/27/15/2068/400617), [website](https://github.com/sim82/papara_nt)) - Static binaries are [available here](http://www.exelixis-lab.org/software.html).
+* **HMMER** ([paper](https://academic.oup.com/bioinformatics/article/14/9/755/259550), [website](http://hmmer.org/))
 * **EPA-NG** ([pre-print](https://www.biorxiv.org/content/early/2018/03/29/291658), [website](https://github.com/Pbdas/epa-ng))
 * **gappa** ([pre-print](https://www.biorxiv.org/content/early/2018/06/14/346353), [website](https://github.com/lczech/gappa)).
 
