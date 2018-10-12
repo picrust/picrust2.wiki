@@ -13,21 +13,7 @@ You will need to enter the directory containing these tools:
 cd placement_tools
 ```
 
-## PaPaRa installation
 
-If you don't have BOOST installed you'll need to install that first:
-
-```
-sudo apt-get install libboost-all-dev
-```
-
-And then install PaPaRa:
-```
-tar -xzf papara_nt-2.5-dev.tar.gz
-cd papara_nt-2.5-dev
-sh build_papara2.sh
-ln -s $PWD/papara ~/bin/
-```
 
 ## EPA-NG installation
 
@@ -60,3 +46,20 @@ bash Miniconda3-latest-Linux-x86_64.sh
 ```
 
 All done! You can continue with the rest of the [PICRUSt2 installation](https://github.com/picrust/picrust2/wiki/Installation)
+
+
+### OPTIONAL PaPaRa installation
+
+If you don't have BOOST installed you'll need to install that first:
+
+```
+sudo apt-get install libboost-all-dev
+```
+
+And then install PaPaRa:
+```
+tar -xzf papara_nt-2.5-dev.tar.gz
+cd papara_nt-2.5-dev
+sh build_papara2.sh
+ln -s $PWD/papara ~/bin/
+```
