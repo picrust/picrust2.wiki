@@ -4,7 +4,7 @@ Note that you can type the option ```-h``` to get a description of each below sc
 
 ### 1. Place amplicon sequence variants (or OTUs) into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
 ```
-place_seqs.py -s STUDY_SEQs.fna -o placed_seqs.tre --threads 10 --intermediate placement_working
+place_seqs.py -s study_seqs.fna -o placed_seqs.tre --threads 10 --intermediate placement_working
 ```
 
 ### 2. Run hidden-state prediction to get 16S copy numbers, E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)).
