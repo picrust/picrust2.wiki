@@ -1,15 +1,24 @@
 # This page is currently under construction
 
-[QIIME2](https://qiime2.org/) is a useful platform for conducting microbiome data analysis that allows a number of different tools to be collected in the same repository. Using this platform enables users to keep track of the provenance of their pipelines (i.e. months or years from now you can figure out what exact tools and options were used to produce a file!) and use a number of different tools in the same framework. Tools used in QIIME2 are developed as plugins, which can be easily added into the framework.
+### Introduction
 
-There is currently a basic PICRUSt2 plugin for QIIME2 [available here](https://github.com/gavinmdouglas/q2-picrust2). **This plugin can be integrated with the output files of the default QIIME2 pipelines - i.e. with denoising approaches rather than closed-reference OTU picking.** Currently installing this plugin is a little cumbersome (skip to the [install instructions](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial#q2-picrust2-install-instructions)), but this will be resolved soon when PICRUSt2 is available to install using bioconda.
+There is currently a basic PICRUSt2 plugin for [QIIME2](https://qiime2.org/) [available here](https://github.com/gavinmdouglas/q2-picrust2). **This plugin can be integrated with the output files of the default QIIME2 pipelines - i.e. with denoising approaches rather than closed-reference OTU picking.** Currently installing this plugin is a little cumbersome (skip to the [install instructions](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial#q2-picrust2-install-instructions)), but this will be resolved soon when PICRUSt2 is available to install using bioconda.
 
-Please note that the full PICRUSt2 pipeline is **much more computationally and memory-intensive** than the metagenome prediction steps run in PICRUSt1 (which is what most users will be familiar with). **You will need at least 20 GB of RAM** and the running time may be several hours depending on how many CPUs you can dedicate. In addition, PICRUSt2 is currently **only available for Linux systems**.
+### Running details
 
-Currently the one command implemented in the q2-picrust2 plugin is ```full-pipeline```, which will run the default pipeline for 16S rRNA gene sequencing data as [described here](https://github.com/picrust/picrust2/wiki/Full-pipeline-script).
+The full PICRUSt2 pipeline is **much more computationally and memory-intensive** than the metagenome prediction steps run in PICRUSt1 (which is what most users will be familiar with). **You will need at least 20 GB of RAM** and the running time may be several hours depending on how many CPUs you can dedicate and the size of your input dataset.
 
-The full pipeline is outlined in this flowchart:
-[[images/PICRUSt2_flowchart.png]]
+There are two pipelines for running PICRUSt2 in q2-picrust2:
+1. Modified pipeline that reads in placed sequences from another tool (e.g. ```q2-fragment-insertion```).
+2. Default pipeline that involves running sequence placement with EPA-NG.
+
+**The tutorial and instructions below will focus on the first approach and will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.**
+
+In addition, the default PICRUSt2 pipeline is currently **only available for Linux systems** if you want to run the default pipeline. The reason PICRUSt2 is limited to Linux is due to the dependencies required for the phylogenetic placement step. If you want to use a different approach for placing your study ASVs (i.e. with q2-fragment-insertion, which runs SEPP in QIIME2), then you can use the ```custom-tree-pipeline``` q2-picrust2 command (see details below).
+
+The full pipeline is outlined in this flowchart (**Note: if you use ```q2-fragment-insertion``` to place your sequences then this will replace the first steps of the pipeline up to the creation of the newick input tree**):
+
+
 
 ### q2-picrust2 Install Instructions
 
@@ -34,6 +43,11 @@ conda-env update -n qiime2-2018.8 -f picrust2-env.yaml
 ```
 source activate qiime2-2018.8
 pip install --editable .
+```
+
+You can test the installation with this command (running test scripts besides the ones specified here will result in an error unless EPA-NG and GAPPA are installed):
+```
+pytest tests/test_hsp.py tests/test_metagenome_pipeline.py tests/test_run_minpath.py tests/test_util.py
 ```
 
 6. **Download the q2-picrust2 plugin GitHub Repo and install.**
