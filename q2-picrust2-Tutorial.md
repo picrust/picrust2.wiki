@@ -67,7 +67,7 @@ qiime picrust2 full-pipeline --help
 
 You can see a description of the PICRUSt2 command implemented by running:
 ```
-qiime picrust2 full-pipeline --help
+qiime picrust2 custom-tree-pipeline --help
 ```
 The required inputs are ```--i-table``` and ```-i-seq```, which need to correspond to QIIME2 artifacts of types FeatureTable[Frequency] and FeatureData[Sequence], respectively. The Feature Table needs to contain the abundances of ASVs and the sequence object needs to correspond to each of these ASVs (only ASVs overlapping between both of these files will be used for predictions).
 
