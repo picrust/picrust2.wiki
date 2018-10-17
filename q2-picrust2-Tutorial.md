@@ -73,31 +73,33 @@ wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_t
 wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/tutorial_seqs.fna.qza
 ```
 
-To place the reads we will first run ```q2-fragment-insertion``` against the PICRUSt2 reference multiple-sequence alignment and phylogeny. Download the reference files and place the study sequences into the tree (with 8 cores):
+To place the reads we will first run ```q2-fragment-insertion``` against the PICRUSt2 reference multiple-sequence alignment and phylogeny. Download the reference files and place the study sequences into the tree (with 4 cores):
 ```
 wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/reference.fna.qza
 
 wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/reference.tre.qza
 
-qiime fragment-insertion sepp --i-representative-sequences tutorial_seqs.fna.qza --p-threads 8 --i-reference-alignment reference.fna.qza --i-reference-phylogeny reference.tre.qza --output-dir tutorial_placed_out
-
+qiime fragment-insertion sepp --i-representative-sequences tutorial_seqs.fna.qza \
+                              --p-threads 4 --i-reference-alignment reference.fna.qza \
+                              --i-reference-phylogeny reference.tre.qza \
+                              --output-dir tutorial_placed_out
 ```
 
 Now that we have our placed ASVs we can run ```qiime picrust2 custom-tree-pipeline```. There are many options available for the [standalone PICRUSt2 version]((https://github.com/picrust/picrust2/wiki/Full-pipeline-script)), but currently only selecting the number of threads (```--p-threads```), hidden-state prediction (HSP) method (```--p-hsp-method```), and maximum NSTI value (```--max_nsti```) are specified.
 
 The ```--max_nsti``` option specifies how distantly placed a sequence needs to be in the reference phylogeny before it is excluded. **The default cut-off is 2.** In human datasets used for testing PICRUSt2 the only ASVs above this default cut-off were 18S sequences erroneously in 16S datasets, which suggests this cut-off is highly lenient. For environmental datasets a higher proportion of ASVs may be thrown out based on this default cut-off (Douglas et al. _In Prep_).
 
-We'll assume you have 8 CPUs available for running this command and we'll use the ```pic``` (phylogenetic independent contrast) HSP method, since it is faster than the default maximum parsimony (```mp```) method. **Note that we recommend users use maximum parsimony for their actual data since it is more accurate.** We'll leave the maximum NSTI cut-off to be 2.
+We'll assume you have 4 CPUs available for running this command and we'll use the ```pic``` (phylogenetic independent contrast) HSP method, since it is faster than the default maximum parsimony (```mp```) method. **Note that we recommend users use maximum parsimony for their actual data since it is more accurate.** We'll leave the maximum NSTI cut-off to be 2.
 
-You can run the full PICRUSt2 pipeline with this command:
+You can run the full PICRUSt2 pipeline with this command :
 ```
 qiime picrust2 custom-tree-pipeline --i-table tutorial.biom.qza \
                                     --i-tree tutorial_placed_out/tree.qza \
                                     --output-dir q2-picrust2_output \
-                                    --p-threads 8 --p-hsp-method pic
+                                    --p-threads 4 --p-hsp-method pic
 ```
 
-The output artifacts of this command are the red boxes in the above flowchart. In addition, MetaCyc pathway coverages will also be output, which could help advanced users interpret the pathway completeness, but will not be used by most users.
+The output artifacts of this command are the red boxes in the flowchart [here](https://github.com/picrust/picrust2/wiki). In addition, MetaCyc pathway coverages will also be output, which could help advanced users interpret the pathway completeness, but will not be used by most users.
 
 These output files in (```q2-picrust2_output```) are:
 * ```ec_metagenome.qza``` - EC metagenome predictions (rows are EC numbers and columns are samples).
@@ -105,4 +107,4 @@ These output files in (```q2-picrust2_output```) are:
 * ```pathway_abundance.qza``` - MetaCyc pathway abundance predictions (rows are pathways and columns are samples).
 * ```pathway_coverage.qza``` - MetaCyc pathway predicted coverages (rows are pathways and columns are samples).
 
-Note that currently only unstratified output files are generated with the QIIME2 plugin. You will need to use the standalone version to get these outputs. The artifacts are all of type ```FeatureTable[Frequency]```, which means they can be used with QIIME2 plugins that process and analyze these datatypes (e.g. filtering, summarizing, visualizing, and running statistical tests!).
+Note that currently only unstratified output files are generated with the QIIME2 plugin. You will need to use the standalone version to get stratified outputs. The artifacts are all of type ```FeatureTable[Frequency]```, which means they can be used with QIIME2 plugins that process and analyze these datatypes (e.g. filtering, summarizing, visualizing, and running statistical tests).
