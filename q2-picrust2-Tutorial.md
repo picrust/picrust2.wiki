@@ -18,13 +18,14 @@ In addition, the default PICRUSt2 pipeline is currently **only available for Lin
 
 The full pipeline is outlined in this flowchart (**Note: if you use ```q2-fragment-insertion``` to place your sequences then this will replace the first steps of the pipeline up to the creation of the newick input tree**):
 
-
-
 ### q2-picrust2 Install Instructions
 
 These installation instructions will become more streamlined over time when the q2-picrust2 plugin and PICRUSt2 itself are available on an online conda repository.
 
-1. **Install QIIME2**. These instructions will assume you have a conda environment named ```qiime2-2018.8``` installed, which was the most recent version when this tutorial was written. **This environment should be deactivated until specified below.**
+1. **Install QIIME2**. These instructions will assume you have a conda environment named ```qiime2-2018.8``` installed, which was the most recent version when this tutorial was written. Activate this environment:
+```
+source activate qiime2-2018.8
+```
 
 2. **Clone the PICRUSt2 GitHub** repository and enter the folder:
 ```
@@ -32,16 +33,13 @@ git clone https://github.com/picrust/picrust2.git
 cd picrust2/
 ```
 
-3. **Manually install the two pre-requisite tools (```EPA-NG``` and ```GAPPA```)** for placing study ASVs into the reference phylogeny, which you can do by [following these instructions](https://github.com/picrust/picrust2/wiki/Pre-requisite-installations).
-
-4. **Install the remaining PICRUSt2 requirements** into the ```qiime2-2018.8``` conda environment.
+3. **Install the remaining PICRUSt2 requirements** into the ```qiime2-2018.8``` conda environment.
 ```
 conda-env update -n qiime2-2018.8 -f picrust2-env.yaml
 ```
 
-5. **Install PICRUSt2 into the QIIME2 conda environment**.
+5. **Install PICRUSt2**.
 ```
-source activate qiime2-2018.8
 pip install --editable .
 ```
 
@@ -57,10 +55,9 @@ cd q2-picrust2
 python setup.py install
 ```
 
-7. Refresh QIIME2 cache and **test that the QIIME2 plugin is available.**
+7. **Refresh QIIME2 cache.**
 ```
 qiime dev refresh-cache
-qiime picrust2 full-pipeline --help
 ```
 
 ### q2-picrust2 Running Example
@@ -69,7 +66,7 @@ You can see a description of the PICRUSt2 command implemented by running:
 ```
 qiime picrust2 custom-tree-pipeline --help
 ```
-The required inputs are ```--i-table``` and ```-i-seq```, which need to correspond to QIIME2 artifacts of types FeatureTable[Frequency] and FeatureData[Sequence], respectively. The Feature Table needs to contain the abundances of ASVs and the sequence object needs to correspond to each of these ASVs (only ASVs overlapping between both of these files will be used for predictions).
+The required inputs are ```--i-table``` and ```--i-tree```, which need to correspond to QIIME2 artifacts of types FeatureTable[Frequency] and Phylogeny[Rooted], respectively. The Feature Table needs to contain the abundances of ASVs (i.e. a BIOM table) and the tree file needs to contain the ASVs placed into the PICRUSt2 reference tree.
 
 Example input files are available as part of the PICRUSt2 repository. These files are currently in BIOM and FASTA format, so the first step will be to import them as QIIME2 artifacts. However, typically users would already have these objects in QIIME2 format as output by the DADA2 or deblur plugins.
 
