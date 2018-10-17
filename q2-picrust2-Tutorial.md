@@ -70,7 +70,7 @@ We will be using test files from the PICRUSt2 tutorial for this example. You can
 ```
 wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/tutorial.biom.qza
 
-wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/tutorial.fna.qza
+wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/tutorial_seqs.fna.qza
 ```
 
 To place the reads we will first run ```q2-fragment-insertion``` against the PICRUSt2 reference multiple-sequence alignment and phylogeny. Download the reference files and place the study sequences into the tree (with 8 cores):
@@ -79,7 +79,7 @@ wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_t
 
 wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/reference.tre.qza
 
-qiime fragment-insertion sepp --i-representative-sequences tutorial.fna.qza --p-threads 8 --i-reference-alignment reference.fna.qza --i-reference-phylogeny reference.tre.qza --output-dir tutorial_placed_out
+qiime fragment-insertion sepp --i-representative-sequences tutorial_seqs.fna.qza --p-threads 8 --i-reference-alignment reference.fna.qza --i-reference-phylogeny reference.tre.qza --output-dir tutorial_placed_out
 
 ```
 
