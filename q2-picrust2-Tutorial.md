@@ -89,7 +89,7 @@ The ```--max_nsti``` option specifies how distantly placed a sequence needs to b
 
 We'll assume you have 4 CPUs available for running this command and we'll use the ```pic``` (phylogenetic independent contrast) HSP method, since it is faster than the default maximum parsimony (```mp```) method. **Note that we recommend users use maximum parsimony for their actual data since it is more accurate.** We'll leave the maximum NSTI cut-off to be 2.
 
-You can run the full PICRUSt2 pipeline with this command :
+You can run the full PICRUSt2 pipeline with this command (should take 5 min and 4GB of RAM):
 ```
 qiime picrust2 custom-tree-pipeline --i-table tutorial.biom.qza \
                                     --i-tree tutorial_placed_out/tree.qza \
