@@ -23,8 +23,9 @@ source activate qiime2-2018.8
 
 2. **Clone the PICRUSt2 GitHub** repository and enter the folder:
 ```
-git clone https://github.com/picrust/picrust2.git
-cd picrust2/
+wget https://github.com/picrust/picrust2/releases/download/v2.0.3-b/picrust2-2.0.3-b.zip
+unzip picrust2-2.0.3-b.zip
+cd picrust2-2.0.3-b
 ```
 
 3. **Install the remaining PICRUSt2 requirements** into the ```qiime2-2018.8``` conda environment.
