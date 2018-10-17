@@ -4,7 +4,7 @@ There is currently a basic PICRUSt2 plugin for [QIIME2](https://qiime2.org/) [av
 
 ### Running details
 
-The full PICRUSt2 pipeline is **much more computationally and memory-intensive** than the metagenome prediction steps run in PICRUSt1 (which is what most users will be familiar with), since predictions are no longer pre-calculated for a particular 16S rRNA gene database. Instead, the genome prediction steps are run for every dataset. **You will need at least 20 GB of RAM** and the running time may be several hours depending on how many CPUs you can dedicate and the size of your input dataset.
+The full PICRUSt2 pipeline is **much more computationally and memory-intensive** than the metagenome prediction steps run in PICRUSt1 (which is what most users will be familiar with), since predictions are no longer pre-calculated for a particular 16S rRNA gene database. Instead, the genome prediction steps are run for every dataset.
 
 There are two pipelines for running PICRUSt2 in q2-picrust2:
 1. Modified pipeline that reads in placed sequences from another tool (e.g. ```q2-fragment-insertion```).
