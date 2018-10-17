@@ -10,7 +10,7 @@ There are two pipelines for running PICRUSt2 in q2-picrust2:
 1. Modified pipeline that reads in placed sequences from another tool (e.g. ```q2-fragment-insertion```).
 2. Default pipeline that involves running sequence placement with EPA-NG.
 
-**The tutorial and instructions below will focus on the first approach and will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.** We'll focus on this pipeline since EPA-NG is currently only available for Linux systems and increases the memory requirements, whereas by using the ```q2-fragment-insertion``` pipeline data can be run on a Mac laptop. However, if you would like to use the EPA-NG/GAPPA steps then you can use the ```full-pipeline``` command of the plugin and you can check the official PICRUSt2 install instructions for how to install the pre-requisites. 
+**The tutorial and instructions below will focus on the first approach and will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.** We'll focus on this pipeline since EPA-NG is currently only available for Linux systems and increases the memory requirements, whereas by using the ```q2-fragment-insertion``` pipeline data can be run on a Mac laptop. However, if you would like to use the EPA-NG/GAPPA steps then you can use the ```full-pipeline``` command of the plugin as long as you install the pre-requisites as described in the official PICRUSt2 installation instructions. 
 
 ### q2-picrust2 Install Instructions
 
@@ -32,12 +32,12 @@ cd picrust2/
 conda-env update -n qiime2-2018.8 -f picrust2-env.yaml
 ```
 
-5. **Install PICRUSt2**.
+4. **Install PICRUSt2**.
 ```
 pip install --editable .
 ```
 
-6. **Test the installation** (only run the below tests if EPA-NG and GAPPA are not installed):
+5. **Test the installation** (only run the below tests if EPA-NG and GAPPA are not installed):
 ```
 pytest tests/test_hsp.py tests/test_metagenome_pipeline.py tests/test_run_minpath.py tests/test_util.py
 ```
