@@ -51,7 +51,7 @@ Now that we have our placed ASVs we can run ```qiime picrust2 custom-tree-pipeli
 
 The ```--p-max-nsti``` option specifies how distantly placed a sequence needs to be in the reference phylogeny before it is excluded. **The default cut-off is 2.** In human datasets used for testing PICRUSt2 the only ASVs above this default cut-off were 18S sequences erroneously in 16S datasets, which suggests this cut-off is highly lenient. For environmental datasets a higher proportion of ASVs may be thrown out based on this default cut-off (Douglas et al. _In Prep_).
 
-You can run the full PICRUSt2 pipeline with this command (should take ~17 min and 5GB of RAM - this will be much faster if you can set more threads). **Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest. However, we recommend that in practice users use the ```mp``` method (~40 min on 1 thread in this case).**
+You can run the full PICRUSt2 pipeline with this command (should take ~17 min and 5GB of RAM - this will be much faster if you can set more threads). **Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest. However, we recommend that in practice users use the ```mp``` method (~40 min on 1 thread for this example).**
 ```
 qiime picrust2 custom-tree-pipeline --i-table mammal_biom.qza \
                                     --i-tree tutorial_placed_out/tree.qza \
