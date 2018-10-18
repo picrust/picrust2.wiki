@@ -93,18 +93,17 @@ qiime fragment-insertion sepp --i-representative-sequences mammal_seqs.qza \
                               --output-dir tutorial_placed_out
 ```
 
-Now that we have our placed ASVs we can run ```qiime picrust2 custom-tree-pipeline```. There are many options available for the [standalone PICRUSt2 version]((https://github.com/picrust/picrust2/wiki/Full-pipeline-script)), but currently only selecting the number of threads (```--p-threads```), hidden-state prediction (HSP) method (```--p-hsp-method```), and maximum NSTI value (```--max_nsti```) are specified.
+Now that we have our placed ASVs we can run ```qiime picrust2 custom-tree-pipeline```. There are many options available for the [standalone PICRUSt2 version]((https://github.com/picrust/picrust2/wiki/Full-pipeline-script)), but currently only selecting the number of threads (```--p-threads```), hidden-state prediction (HSP) method (```--p-hsp-method```), and maximum NSTI value (```--p-max-nsti```) are specified.
 
-The ```--max_nsti``` option specifies how distantly placed a sequence needs to be in the reference phylogeny before it is excluded. **The default cut-off is 2.** In human datasets used for testing PICRUSt2 the only ASVs above this default cut-off were 18S sequences erroneously in 16S datasets, which suggests this cut-off is highly lenient. For environmental datasets a higher proportion of ASVs may be thrown out based on this default cut-off (Douglas et al. _In Prep_).
+The ```--p-max-nsti``` option specifies how distantly placed a sequence needs to be in the reference phylogeny before it is excluded. **The default cut-off is 2.** In human datasets used for testing PICRUSt2 the only ASVs above this default cut-off were 18S sequences erroneously in 16S datasets, which suggests this cut-off is highly lenient. For environmental datasets a higher proportion of ASVs may be thrown out based on this default cut-off (Douglas et al. _In Prep_).
 
-We will use the ```pic``` (phylogenetic independent contrast) HSP method, since it is faster than the default maximum parsimony (```mp```) method. **Note that we recommend users use maximum parsimony for their actual data since it is more accurate.** We'll leave the maximum NSTI cut-off to be 2.
-
-You can run the full PICRUSt2 pipeline with this command (should take 17 min and 5GB of RAM - this will be much faster if you can set more threads):
+You can run the full PICRUSt2 pipeline with this command (should take ~20 min and 5GB of RAM - this will be much faster if you can set more threads):
 ```
 qiime picrust2 custom-tree-pipeline --i-table mammal_biom.qza \
                                     --i-tree tutorial_placed_out/tree.qza \
                                     --output-dir q2-picrust2_output \
-                                    --p-threads 1 --p-hsp-method pic
+                                    --p-threads 1 --p-hsp-method mp \
+                                    --p-max-nsti 2
 ```
 
 The output artifacts of this command are the red boxes in the flowchart [here](https://github.com/picrust/picrust2/wiki). In addition, MetaCyc pathway coverages will also be output, which could help advanced users interpret the pathway completeness, but will not be used by most users.
@@ -128,7 +127,7 @@ You should see a table like this which describes the total pathway abundance per
 
 The above metagenome predictions can be integrated into a number of QIIME2 analysis. For instance, you can quickly calculate diversity metrics based on these tables. The minimum sample pathway abundance found above was 75023, so we will rarify to this cut-off when calculating the core diversity metrics:
 
-**TO DO***
+**TO DO**
 
 ```
 qiime diversity core-metrics --i-table q2-picrust2_output/pathway_abundance.qza --p-sampling-depth 75023 --m-metadata-file mammal_metadata.tsv --output-dir pathabun_core_metrics_out --p-n-jobs 1
