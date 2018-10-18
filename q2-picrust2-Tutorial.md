@@ -81,7 +81,7 @@ You should see a table like this which describes the total pathway abundance per
 
 The above metagenome predictions can be integrated into a number of QIIME2 analysis. For instance, you can quickly calculate diversity metrics based on these tables. The minimum sample pathway abundance found above was 239231, so we will rarify to this cut-off when calculating the core diversity metrics:
 
-**TO DO**
+[[images/pathabun_summary_screenshot.png]]
 
 ```
 qiime diversity core-metrics --i-table q2-picrust2_output/pathway_abundance.qza --p-sampling-depth 239231 --m-metadata-file mammal_metadata.tsv --output-dir pathabun_core_metrics_out --p-n-jobs 1
@@ -89,4 +89,4 @@ qiime diversity core-metrics --i-table q2-picrust2_output/pathway_abundance.qza 
 
 Take a look at ```pathabun_core_metrics_out/bray_curtis_emperor.qzv``` in the QIIME2 viewer. You should see a ordination plot like this, which shows how the clear difference between this dataset is between carnivores and rodents:
 
-**TO DO***
+[[images/pathabun_pcoa_screenshot.png]]
