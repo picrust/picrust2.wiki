@@ -1,6 +1,6 @@
 ### Introduction
 
-The basic PICRUSt2 plugin for [QIIME2](https://qiime2.org/) is [available here](https://github.com/gavinmdouglas/q2-picrust2). **This plugin can be integrated with the output files of the default QIIME2 pipelines - i.e. with denoising approaches rather than closed-reference OTU picking.** Currently installing this plugin is a little cumbersome (skip to the [install instructions](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial#q2-picrust2-install-instructions)), but this will be resolved soon when PICRUSt2 is available to install using bioconda.
+The basic PICRUSt2 plugin for [QIIME2](https://qiime2.org/) is [available here](https://github.com/gavinmdouglas/q2-picrust2). **This plugin can be integrated with the output files of the default QIIME2 pipelines - i.e. with denoising approaches rather than closed-reference OTU picking.** Currently installing this plugin is a little cumbersome, but this will be resolved soon when PICRUSt2 is available to install using bioconda.
 
 ### Running details
 
@@ -10,46 +10,7 @@ There are two pipelines for running PICRUSt2 in q2-picrust2:
 1. Modified pipeline that reads in placed sequences from another tool (e.g. ```q2-fragment-insertion```).
 2. Default pipeline that involves running sequence placement with EPA-NG.
 
-**The tutorial and instructions below will focus on the first approach and will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.** We'll focus on this pipeline since EPA-NG is currently only available for Linux systems and increases the memory requirements, whereas by using the ```q2-fragment-insertion``` pipeline data can be run on a Mac laptop. However, if you would like to use the EPA-NG/GAPPA steps then you can use the ```full-pipeline``` command of the plugin as long as you install the pre-requisites as described in the official PICRUSt2 installation instructions. 
-
-### q2-picrust2 Install Instructions
-
-These installation instructions will become more streamlined over time when the q2-picrust2 plugin and PICRUSt2 itself are available on an online conda repository.
-
-1. These instructions will assume you have a conda environment named ```qiime2-2018.8``` installed, which was the most recent version when this tutorial was written. **Activate this environment**:
-```
-source activate qiime2-2018.8
-```
-
-2. Install ```q2-fragment-insertion``` if you have not already (see https://github.com/biocore/q2-fragment-insertion if you run into issues):
-```
-conda install -c anaconda -c defaults -c conda-forge -c bioconda -c https://conda.anaconda.org/biocore q2-fragment-insertion
-qiime dev refresh-cache
-```
-
-3. **Download and install PICRUSt2**:
-```
-wget https://github.com/picrust/picrust2/releases/download/v2.0.3-b/picrust2-2.0.3-b.zip
-unzip picrust2-2.0.3-b.zip
-cd picrust2-2.0.3-b
-conda-env update -n qiime2-2018.8 -f picrust2-env.yaml
-pip install --editable .
-```
-
-4. **Test the installation** (only run the below tests if EPA-NG and GAPPA are not installed):
-```
-pytest tests/test_hsp.py tests/test_metagenome_pipeline.py tests/test_run_minpath.py tests/test_util.py
-```
-
-5. **Download the q2-picrust2 plugin GitHub Repo and install.**
-```
-cd ..
-git clone https://github.com/gavinmdouglas/q2-picrust2.git
-cd q2-picrust2
-python setup.py install
-qiime dev refresh-cache
-cd ..
-```
+**The tutorial and instructions below will focus on the first approach and will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.** We'll focus on this pipeline since EPA-NG is currently only available for Linux systems and increases the memory requirements, whereas by using the ```q2-fragment-insertion``` pipeline data can be run on a Mac laptop. However, if you would like to use the EPA-NG/GAPPA steps then you can use the ```full-pipeline``` command of the plugin as long as you install the pre-requisites as described in the official PICRUSt2 installation instructions.
 
 ### q2-picrust2 Running Example
 
