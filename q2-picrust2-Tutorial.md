@@ -31,6 +31,7 @@ qiime dev refresh-cache
 ```
 wget https://github.com/picrust/picrust2/releases/download/v2.0.3-b/picrust2-2.0.3-b.zip
 unzip picrust2-2.0.3-b.zip
+cd picrust2-2.0.3-b
 conda-env update -n qiime2-2018.8 -f picrust2-env.yaml
 pip install --editable .
 ```
