@@ -1,6 +1,6 @@
 ### Introduction
 
-The basic PICRUSt2 plugin for [QIIME2](https://qiime2.org/) is [available here](https://github.com/gavinmdouglas/q2-picrust2). **This plugin can be integrated with the output files of the default QIIME2 pipelines - i.e. with denoising approaches rather than closed-reference OTU picking.** Installation instructions are available on the [QIIME2 plugin library website](https://library.qiime2.org/plugins/q2-picrust2).
+The basic PICRUSt2 plugin for [QIIME2](https://qiime2.org/) is [available here](https://github.com/gavinmdouglas/q2-picrust2). **This plugin can be integrated with the output files of the default QIIME2 pipelines - i.e. with denoising approaches rather than closed-reference OTU picking.** Installation instructions are available on the [QIIME2 plugin library website](https://library.qiime2.org/plugins/q2-picrust2/13/).
 
 ### Running details
 
