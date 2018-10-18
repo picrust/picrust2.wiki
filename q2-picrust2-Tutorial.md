@@ -118,7 +118,7 @@ qiime feature-table summarize --i-table q2-picrust2_output/pathway_abundance.qza
 You should see a table like this which describes the total pathway abundance per-sample (as well as other useful summaries):
 
 
-The above metagenome predictions can be integrated into a number of QIIME2 analysis. For instance, you can quickly calculate diversity metrics based on these tables. The minimum sample pathway abundance found above was 75023, so we will rarify to this cut-off when calculating the core diversity metrics:
+The above metagenome predictions can be integrated into a number of QIIME2 analysis. For instance, you can quickly calculate diversity metrics based on these tables. The minimum sample pathway abundance found above was 239231, so we will rarify to this cut-off when calculating the core diversity metrics:
 
 **TO DO**
 
