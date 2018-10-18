@@ -21,7 +21,7 @@ These installation instructions will become more streamlined over time when the 
 source activate qiime2-2018.8
 ```
 
-2. Optionally install ```q2-fragment-insertion``` if you have not already (see https://github.com/biocore/q2-fragment-insertion if you run into issues):
+2. Install ```q2-fragment-insertion``` if you have not already (see https://github.com/biocore/q2-fragment-insertion if you run into issues):
 ```
 conda install -c https://conda.anaconda.org/biocore q2-fragment-insertion
 qiime dev refresh-cache
