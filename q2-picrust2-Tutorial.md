@@ -21,42 +21,34 @@ These installation instructions will become more streamlined over time when the 
 source activate qiime2-2018.8
 ```
 
-2. **Clone the PICRUSt2 GitHub** repository and enter the folder:
+2. Optionally install ```q2-fragment-insertion``` if you have not already (see https://github.com/biocore/q2-fragment-insertion if you run into issues):
+```
+conda install -c https://conda.anaconda.org/biocore q2-fragment-insertion
+qiime dev refresh-cache
+```
+
+3. **Download and install PICRUSt2**:
 ```
 wget https://github.com/picrust/picrust2/releases/download/v2.0.3-b/picrust2-2.0.3-b.zip
 unzip picrust2-2.0.3-b.zip
-cd picrust2-2.0.3-b
-```
-
-3. **Install the remaining PICRUSt2 requirements** into the ```qiime2-2018.8``` conda environment.
-```
 conda-env update -n qiime2-2018.8 -f picrust2-env.yaml
-```
-
-4. **Install PICRUSt2**.
-```
 pip install --editable .
 ```
 
-5. **Test the installation** (only run the below tests if EPA-NG and GAPPA are not installed):
+4. **Test the installation** (only run the below tests if EPA-NG and GAPPA are not installed):
 ```
 pytest tests/test_hsp.py tests/test_metagenome_pipeline.py tests/test_run_minpath.py tests/test_util.py
 ```
 
-6. **Download the q2-picrust2 plugin GitHub Repo and install.**
+5. **Download the q2-picrust2 plugin GitHub Repo and install.**
 ```
-cd..
+cd ..
 git clone https://github.com/gavinmdouglas/q2-picrust2.git
 cd q2-picrust2
 python setup.py install
-```
-
-7. **Refresh QIIME2 cache.**
-```
 qiime dev refresh-cache
+cd ..
 ```
-
-Note that you'll also need to follow the instructions for installing ```q2-fragment-insertion``` [here](https://github.com/biocore/q2-fragment-insertion) if you have not already.
 
 ### q2-picrust2 Running Example
 
