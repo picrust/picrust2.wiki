@@ -2,11 +2,15 @@
 
 1. [Why am I getting a "Permission denied" error when trying to clone the GitHub repository?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#1-why-am-i-getting-a-permission-denied-error-when-trying-to-clone-the-github-repository)
 
-2. [Why do the stratified pathway abundances not sum to the community-wide abundance when the --per_sequence_contrib option is set?]()
+2. [Why do the stratified pathway abundances not sum to the community-wide abundance when the --per_sequence_contrib option is set?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#2-why-do-the-stratified-pathway-abundances-not-sum-to-the-community-wide-abundance-when-the---per_sequence_contrib-option-is-set)
 
-3. [What is pathway coverage?]()
+3. [What is pathway coverage?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#3-what-is-pathway-coverage)
 
-4. [Why aren't all pathways in the abundance output file in the coverage output file?]()
+4. [Why aren't all pathways in the abundance output file in the coverage output file?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#4-why-arent-all-pathways-in-the-abundance-output-file-in-the-coverage-output-file)
+
+5. [Is PICRUSt2 developed as part of QIIME2?]()
+
+6. [How do I install and run the PICRUSt2 QIIME2 plugin?]()
 
 # Answers
 
@@ -47,4 +51,17 @@ Pathway coverage is an alternative approach to assess how likely a pathway is pr
 
 ### 4. Why aren't all pathways in the abundance output file in the coverage output file?
 
-Not all pathways identified as present based on abundance will have coverage > 0. This is due to the different approaches used to calculate these two measures. Please see the [What is pathway coverage?]() question.
+Not all pathways identified as present based on abundance will have coverage > 0. This is due to the different approaches used to calculate these two measures. Please see the [What is pathway coverage?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#3-what-is-pathway-coverage) question.
+
+### 5. Is PICRUSt2 developed as part of QIIME2?
+
+[QIIME2](https://qiime2.org/) is a framework for running many different bioinformatics tools. PICRUSt2 is an independent tool that is not developed by the QIIME2 developers. However, independent developers can create "plugins" so that their tools can be used in the QIIME2 framework. A plugin for PICRUSt2 is [available](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial) if you would like to work within the QIIME2 framework.
+
+### 6. Does the q2-picrust2 plugin have all the standalone functionalities?
+
+Not all functionality is present in the PICRUSt2 plugin for QIIME2. Currently the standalone version needs to be run for more advanced analyses such as custom input tables and stratified output.
+
+### 7. How do I install and run the PICRUSt2 QIIME2 plugin?
+
+Follow the instructions [here](https://library.qiime2.org/plugins/q2-picrust2) to install q2-picrust2.
+A tutorial on this QIIME2 plugin can be found [here](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial).
