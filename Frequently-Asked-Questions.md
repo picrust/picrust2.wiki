@@ -8,9 +8,11 @@
 
 4. [Why aren't all pathways in the abundance output file in the coverage output file?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#4-why-arent-all-pathways-in-the-abundance-output-file-in-the-coverage-output-file)
 
-5. [Is PICRUSt2 developed as part of QIIME2?]()
+5. [Is PICRUSt2 developed as part of QIIME2?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#5-is-picrust2-developed-as-part-of-qiime2)
 
-6. [How do I install and run the PICRUSt2 QIIME2 plugin?]()
+6. [How do I install and run the PICRUSt2 QIIME2 plugin?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#6-does-the-q2-picrust2-plugin-have-all-the-standalone-functionalities)
+
+7. [How do I install and run the PICRUSt2 QIIME2 plugin?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#7-how-do-i-install-and-run-the-picrust2-qiime2-plugin)
 
 # Answers
 
