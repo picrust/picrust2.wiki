@@ -4,7 +4,14 @@ The caveat is that there is **now a QIIME2 plugin available which implements the
 
 Please note that running the full PICRUSt2 pipeline (with stratified output tables) requires more computing resources than the PICRUSt1 metagenome prediction steps! You will need at least 20 GB of RAM to generate stratified output tables and the running time may be several hours depending on how many CPUs you can dedicate (and how many samples and sequences are input).
 
-### Pre-requisites (see the [pre-requisite install instructions](https://github.com/picrust/picrust2/wiki/Pre-requisite-installations).)
+### Download the source
+```
+wget https://github.com/picrust/picrust2/archive/v2.0.3-b.tar.gz
+tar xvzf  v2.0.3-b.tar.gz
+cd picrust2-2.0.3-b/
+```
+
+### Install pre-requisites (see the [pre-requisite install instructions](https://github.com/picrust/picrust2/wiki/Pre-requisite-installations).)
 * [EPA-NG](https://github.com/Pbdas/epa-ng#build-instructions)
 * [GAPPA](https://github.com/lczech/gappa)
 * [conda](https://conda.io/docs/index.html)
@@ -12,14 +19,6 @@ Please note that running the full PICRUSt2 pipeline (with stratified output tabl
 The binaries named *exactly* ```epa-ng```, and ```gappa``` are assumed to be in your $PATH. The source code for these three tools is packaged with the PICRUSt2 repo in ```placement_tools/```. **Please note that both EPA-NG and GAPPA are under rapid development and different versions than what are found in ```placement_tools/``` may be incompatible with PICRUSt2.**  
 
 [PaPaRa](https://sco.h-its.org/exelixis/web/software/papara/index.html) is also in the ```placement_tools/``` folder and is an **optional** alternative approach to [HMMALIGN](http://hmmer.org/). Note that using HMMALIGN is the default tool to use and will be installed automatically with the below ```conda``` command.
-
-### After installing these pre-requisites, download the source.
-```
-wget https://github.com/picrust/picrust2/archive/v2.0.3-b.tar.gz
-tar xvzf  v2.0.3-b.tar.gz
-cd picrust2-2.0.3-b/
-
-```
 
 ### Install PICRUSt2 and other dependencies in new conda environment (you will need [conda](https://conda.io/docs/index.html) installed to use these commands).
 ```
