@@ -75,7 +75,7 @@ All of the output files produced by the pipeline (including intermediate files, 
 
 * ```--no_gap_fill``` - Do not perform gap filling before predicting pathway abundances (Gap filling is on otherwise by default).
 
-* ```--per_sequence_contrib``` - Run MinPath on the gene families contributed by each sequence (i.e. a predicted genome) individually. This will only matter when ```--stratified``` is set. Note this will GREATLY increase the runtime, but will output the predicted pathway abundance contributed by the predicted gene families in each predicted genome alone (i.e. not the contribution to the community-wide abundance). Pathway coverage stratified by contributing sequence will also be output when this option is set (default: 0).
+* ```--per_sequence_contrib``` - Run MinPath on the gene families contributed by each sequence (i.e. a predicted genome) individually. This will only matter when ```--stratified``` is set. Note this will GREATLY increase the runtime, but will output the predicted pathway abundance contributed by the predicted gene families in each predicted genome alone (i.e. not the contribution to the community-wide abundance). Pathway coverage stratified by contributing sequence will also be output when this option is set.
 
 * ```--no_descrip``` - Do not add function descriptions to output tables.
 
