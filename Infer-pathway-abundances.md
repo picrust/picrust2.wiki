@@ -24,7 +24,7 @@ The input arguments and options to this command are:
 * ```--no_regroup``` - Turn off re-grouping to reactions: this is necessary if the gene families you are inputting can be directly related to pathways.
 * ```--skip_minpath``` -Do not run MinPath to identify which pathways are present as a first pass (MinPath is run by default).
 * ```--regroup_map``` - Mapfile to use for regrouping input gene family abundances to reactions (default: ```default_files/pathway_mapfiles/ec_level4_to_metacyc_rxn.tsv```)
-* ```-p INT``` - Number of processes to use.
+* ```-p INT``` - Number of processes to run in parallel.
 * ```--per_sequence_contrib``` - Option to specify that stratified abundances should be reported in terms of the contribution by each predicted genome rather than how much each genome is contributing to the overall community abundance. In other words, pathway abundances will be calculated for each individual predicted genome. Both ```--per_sequence_abun``` and ```--per_sequence_function``` need to be specified when this option is set. Stratified coverages will only be reported when this option is used (and ```--coverage``` is set).
 * ```--per_sequence_abun``` - Path to sequence abundance table normalized by marker-gene abundances (file output by ```metagenome_pipeline.py``` step named "seqtab_norm.tsv" by default).
 * ```--per_sequence_function``` - Path to predicted gene family abundance per sequence (main output file of hidden-state prediction step named "EC_predicted.tsv" by default).
