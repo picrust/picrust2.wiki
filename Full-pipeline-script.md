@@ -1,15 +1,14 @@
-The entire PICRUSt2 pipeline can be run using a single script, called ```picrust2_pipeline.py```. This script will run each of the 4 key steps outlined on this wiki: (1) sequence placement, (2) hidden-state prediction of genomes, (3) metagenome prediction, (4) pathway-level predictions. Descriptions of gene families will be added to the output files by default.
+The entire PICRUSt2 pipeline can be run using a single script, called ```picrust2_pipeline.py```. This script will run each of the 4 key steps outlined on this wiki: (1) sequence placement, (2) hidden-state prediction of genomes, (3) metagenome prediction, (4) pathway-level predictions.
 
 The option of this program are the same as for each individual scripts overall.
 
 The standard pipeline will generate metagenome predictions for 16S rRNA gene data. The input files should be a FASTA of amplicon sequences variants (ASVs; i.e. your **representative sequences, not your raw reads**, which is ```study_seqs.fna``` below) and a BIOM table of the abundance of each ASV across each sample (```study_seqs.biom``` below). Note that a tab-delimited table with ASV ids as the first column and sample abundances as all subsequent columns will also work.
 
-
-The below command will run the full default pipeline on the two input files. EC number and KO metagenomes are predicted as well as MetaCyc pathway abundances and coverages predicted based on the predicted EC number abundances. The ```-n``` option specifies that the nearest-sequenced taxon index (NSTI) will be calculated for each input ASV and by default any ASVs with NSTI > 2 will be excluded from the output. Stratified output will only be calculated when the ```--stratified``` option is set, which can greatly increase run-time.
+The below command will run the full default pipeline on the two input files. EC number and KO metagenomes are predicted as well as MetaCyc pathway abundances and coverages predicted based on the predicted EC number abundances. The nearest-sequenced taxon index (NSTI) will be calculated for each input ASV and by default any ASVs with NSTI > 2 will be excluded from the output by default. Stratified output will only be calculated when the ```--stratified``` option is set, which can greatly increase run-time.
 
 ```
 picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline \
-                     --threads 10 -n
+                     --threads 1
 ```
 
 All of the output files produced by the pipeline (including intermediate files, which can be useful for troubleshooting issues), will be output in ```picrust2_out_pipeline```. Note that these are the default outputs, but if you specify different functional databases or custom reference databases (e.g. non-16S amplicon reference data) then the output will differ.
@@ -35,11 +34,7 @@ All of the output files produced by the pipeline (including intermediate files, 
 
 * ```--threads``` INT - Number of threads to use (default: 1).
 
-* ```-r``` PATH - FASTA of aligned reference sequences (default: picrust2/default_files/prokaryotic/reference.fna).
-
-* ```-t``` PATH - Input tree based on aligned reference sequences (default: picrust2/default_files/prokaryotic/reference.tre).
-
-* ```--hmm``` PATH - Hidden markov model of reference MSA (default: picrust2/default_files/prokaryotic/reference.hmm).
+* ```--ref_dir DIRECTORY```: Argument specifying non-default reference files to use for sequence placement. There are four expected files in this directory (see below).
 
 * ```--in_traits``` IN_TRAITS - Comma-delimited list (with no spaces) of which gene families to predict from this set: COG, EC, KO, PFAM, TIGRFAM. Note that E.C. numbers will always be predicted unless --no_pathways is set (default: EC,KO).
 
@@ -75,8 +70,10 @@ All of the output files produced by the pipeline (including intermediate files, 
 
 * ```--no_gap_fill``` - Do not perform gap filling before predicting pathway abundances (Gap filling is on otherwise by default).
 
-* ```--per_sequence_contrib``` - Run MinPath on the gene families contributed by each sequence (i.e. a predicted genome) individually. This will only matter when ```--stratified``` is set. Note this will GREATLY increase the runtime, but will output the predicted pathway abundance contributed by the predicted gene families in each predicted genome alone (i.e. not the contribution to the community-wide abundance). Pathway coverage stratified by contributing sequence will also be output when this option is set.
+* ```--coverage``` - Calculate pathway coverages as well as abundances, which are an alternative way to identify which pathway are present. Note that these values are experimental and only useful for advanced users. Coverage is also calculated using the same approach as HUMAnN2.
 
-* ```--no_descrip``` - Do not add function descriptions to output tables.
+* ```--skip_minpath``` -Do not run MinPath to identify which pathways are present as a first pass (MinPath is run by default).
+
+* ```--per_sequence_contrib``` - Option to specify that stratified abundances should be reported in terms of the contribution by each predicted genome rather than how much each genome is contributing to the overall community abundance. In other words, pathway abundances will be calculated for each individual predicted genome. Stratified coverages will only be reported when this option is used (and ```--coverage``` is set).
 
 * ```--verbose``` - If specified, print out wrapped commands to screen.
