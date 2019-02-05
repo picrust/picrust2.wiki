@@ -4,15 +4,14 @@ Note that you can type the option ```-h``` to get a description of each below sc
 
 ### The entire pipeline can be run with this command ([details](https://github.com/picrust/picrust2/wiki/Full-pipeline-script)):
 ```
-picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline \
-                     --threads 10 -n
+picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline --threads 1
 ```
 
 If you would like to run each step individually you can also do that using the below commands. Using these commands is useful when you're running into problems using ```picrust2_pipeline.py``` and want to isolate an issue or if you only want to re-run part of the PICRUSt2 pipeline.
 
 ### Place amplicon sequence variants (or OTUs) into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
 ```
-place_seqs.py -s study_seqs.fna -o placed_seqs.tre --threads 10 --intermediate placement_working
+place_seqs.py -s study_seqs.fna -o placed_seqs.tre --threads 1 --intermediate placement_working
 ```
 
 ### Run hidden-state prediction to get 16S copy numbers, E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)).
@@ -20,11 +19,11 @@ place_seqs.py -s study_seqs.fna -o placed_seqs.tre --threads 10 --intermediate p
 Note that NSTI values will be added to the 16S prediction table (since the ```-n``` option was given).
 
 ```
-hsp.py -i 16S -t placed_seqs.tre -o 16S_predicted -p 1 -n
+hsp.py -i 16S -t placed_seqs.tre -o 16S_predicted.tsv -p 1 -n
 
-hsp.py -i EC -t placed_seqs.tre -o EC_predicted -p 10
+hsp.py -i EC -t placed_seqs.tre -o EC_predicted.tsv -p 1
 
-hsp.py -i KO -t placed_seqs.tre -o KO_predicted -p 10
+hsp.py -i KO -t placed_seqs.tre -o KO_predicted.tsv -p 1
 ```
 
 ### Predict E.C. and KO abundances in sequencing samples (adjusts gene family abundances by 16S sequence abundance) ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
@@ -33,24 +32,24 @@ hsp.py -i KO -t placed_seqs.tre -o KO_predicted -p 10
 metagenome_pipeline.py -i study_seqs.biom \
                        -m 16S_predicted.tsv \
                        -f EC_predicted.tsv \
-                       -p 10 \
+                       -p 1 \
                        -o EC_metagenome_out
 
 
 metagenome_pipeline.py -i study_seqs.biom \
                        -m 16S_predicted.tsv \
                        -f KO_predicted.tsv \
-                       -p 10 \
+                       -p 1 \
                        -o KO_metagenome_out
 ```
 
 ### Infer MetaCyc pathway abundances and coverages based on predicted E.C. number abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances))
 
 ```
-run_minpath.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv \
-               -o pathways_out \
-               --intermediate minpath_working \
-               -p 10
+pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv \
+                    -o pathways_out \
+                    --intermediate pathways_working \
+                    -p 1
 ```
 
 ### 5. Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions))
