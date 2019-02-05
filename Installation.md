@@ -10,7 +10,7 @@ You can install PICRUSt2 either with conda or from source, which are both shown 
 
 Create a new environment called "picrust2", activate the environment, and install PICRUSt2 from bioconda.
 ```
-conda env create -n picrust2
+conda create -n picrust2
 source activate picrust2
 conda install -c bioconda -c conda-forge picrust2
 ```
