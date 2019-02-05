@@ -1,9 +1,11 @@
-PICRUSt2 wraps [HMMER](http://hmmer.org/) to place study sequences into a reference multiple-sequence alignment and then places these sequences into the reference phylogeny with [EPA-NG](https://github.com/Pbdas/epa-ng#build-instructions). **The "study sequences" referred to will be the representative OTUs and/or ASVs under the typical workflow.** The tool [GAPPA](https://github.com/lczech/gappa) is used to convert the resulting ```.jplace``` object into newick format. All three of these programs are pre-requisites before using the ```place_seqs.py``` script. **Note that your input study sequences need to be on the positive strand!**
+PICRUSt2 wraps [HMMER](http://hmmer.org/) to place study sequences into a reference multiple-sequence alignment and then places these sequences into the reference phylogeny with [EPA-NG](https://github.com/Pbdas/epa-ng#build-instructions). **The "study sequences" referred to will be the representative OTUs and/or ASVs under the typical workflow.** The tool [GAPPA](https://github.com/lczech/gappa) is used to convert the resulting ```.jplace``` object into newick format.
+
+**Note that your input study sequences need to be on the positive strand!**
 
 ```place_seqs.py``` can be run with this command:
 
 ```
-place_seqs.py -s study_seqs.fna -o placed_seqs.tre --threads 10 --intermediate placement_working
+place_seqs.py -s study_seqs.fna -o placed_seqs.tre --threads 11 --intermediate placement_working
 ```
 
 The script takes these arguments/options:
