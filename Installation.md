@@ -31,7 +31,7 @@ source activate picrust2
 pip install --editable .
 ```
 
-Run the tests to verify the installation:
+Run the tests to verify the installation (note that this wont work if you followed the bioconda install instructions):
 ```
 pytest
 ```
