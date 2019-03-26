@@ -10,7 +10,6 @@ hsp.py -i EC -t placed_seqs.tre -o EC_predicted -p 1
 hsp.py -i KO -t placed_seqs.tre -o KO_predicted -p 1
 ```
 
-An important step is to look at the NSTI values included in the 16S output table (which was indicated by the ```-n``` option) to help choose the NSTI cut-off for the next step (which is 2 by default).
 
 The input arguments and options are:
 * ```-t TREEFILE```: Newick tree with study sequences placed amongst reference sequences.
