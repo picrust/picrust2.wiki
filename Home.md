@@ -1,6 +1,10 @@
-Welcome to the PICRUSt2 website! Here you will find descriptions of the scripts, installation instructions, and workflows. See the right side-bar for details.
+PICRUSt2 (**P**hylogenetic **I**nvestigation of **C**ommunities by **R**econstruction of **U**nobserved **St**ates) is a software for predicting functional abundances based only on marker gene sequences.
 
-PICRUSt2 includes these and other improvements:
+"Function" usually refers to gene families such as KEGG orthologs and Enzyme Classification numbers, but predictions can be made for any arbitrary trait. Similarly, predictions are typically based on 16S rRNA gene sequencing data, but other marker genes can also be used. 
+
+On this wiki you will find descriptions of the scripts, installation instructions, and workflows. See the right side-bar for details.
+
+PICRUSt2 includes these and other improvements over the original version:
 * Allow users to predict functions for any 16S sequences. Representative sequences from OTUs or amplicon sequence variants (e.g. DADA2 and deblur output) can be used as input by taking a sequence placement approach
 * Database of reference genomes used for prediction has been expanded by >10X.
 * Addition of hidden-state prediction algorithms from the ```castor``` R package.
