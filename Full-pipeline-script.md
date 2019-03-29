@@ -28,7 +28,7 @@ All of the output files produced by the pipeline (including intermediate files, 
 ### Options:
 * ```-s``` PATH - FASTA of unaligned study sequences
 
-* ```-i``` PATH - Input table of sequence abundances (BIOM or TSV format)
+* ```-i``` PATH - Input table of sequence abundances (BIOM, TSV, or mothur shared file format)
 
 * ```-o``` PATH - Output folder
 
