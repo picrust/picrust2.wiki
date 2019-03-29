@@ -3,7 +3,7 @@ PICRUSt2 wraps [HMMER](http://hmmer.org/) to place study sequences into a refere
 **Note that your input study sequences need to be on the positive strand!**
 
 ```
-place_seqs.py -s study_seqs.fna -o placed_seqs.tre --threads 11 --intermediate placement_working
+place_seqs.py -s study_seqs.fna -o placed_seqs.tre --threads 1 --intermediate placement_working
 ```
 
 The script takes these arguments/options:
