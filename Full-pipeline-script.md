@@ -36,7 +36,7 @@ All of the output files produced by the pipeline (including intermediate files, 
 
 * ```--ref_dir DIRECTORY```: Argument specifying non-default reference files to use for sequence placement. There are four expected files in this directory (see below).
 
-* ```--in_traits``` IN_TRAITS - Comma-delimited list (with no spaces) of which gene families to predict from this set: COG, EC, KO, PFAM, TIGRFAM. Note that E.C. numbers will always be predicted unless --no_pathways is set (default: EC,KO).
+* ```--in_traits``` IN_TRAITS - Comma-delimited list (with no spaces) of which gene families to predict from this set: COG, EC, KO, PFAM, TIGRFAM. Note that EC numbers will always be predicted unless --no_pathways is set (default: EC,KO).
 
 * ```--custom_trait_tables``` PATH - Optional path to custom trait tables with gene families as columns and genomes as rows (overrides --in_traits setting) to be used for hidden-state prediction. Multiple tables can be specified by delimiting filenames by commas. Importantly, the first custom table specified will be used for inferring pathway abundances. Typically this command would be used with a custom marker gene table (--marker_gene_table) as well
 
@@ -62,11 +62,7 @@ All of the output files produced by the pipeline (including intermediate files, 
 
 * ```-m``` {mp,emp_prob,pic,scp,subtree_average} - HSP method to use."mp": predict discrete traits using max parsimony. "emp_prob": predict discrete traits based on empirical state probabilities across tips. "subtree_average": predict continuous traits using subtree averaging. "pic": predict continuous traits with phylogentic independent contrast. "scp": reconstruct continuous traits using squared-change parsimony (default: mp).
 
-* ```-n``` - Calculate NSTI and add to output file.
-
-* ```-c``` Output 95 percent confidence intervals (only possible for mk_model, emp_prob, and mp settings).
-
-* ```--seed``` SEED - Seed to make output reproducible, which is necessary for the emp_prob method (default: 100).
+* ```--skip_nsti``` - Do not calculate nearest-sequenced taxon index (NSTI), which is added as a column in the predicted marker-gene copy-number table by default (```marker_nsti_predicted.tsv```).
 
 * ```--no_gap_fill``` - Do not perform gap filling before predicting pathway abundances (Gap filling is on otherwise by default).
 
