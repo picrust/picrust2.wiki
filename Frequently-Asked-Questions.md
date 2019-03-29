@@ -1,5 +1,5 @@
 # Questions
-
+* [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/tmp1fyg7g9t/placed_seqs.tre -p 1 -n -o /tmp/tmp1fyg7g9t/picrust2_out/16S_predicted -m mp]()
 * [Is this message something to worry about: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-this-message-something-to-worry-about-pendingdeprecationwarning-the-matrix-subclass-is-not-the-recommended-way-to-represent-matrices-or-deal-with-linear-algebra)
 
 * [Why am I getting a "Permission denied" error when trying to clone the GitHub repository?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-a-permission-denied-error-when-trying-to-clone-the-github-repository)
@@ -17,6 +17,11 @@
 * [How do I install and run the PICRUSt2 QIIME2 plugin?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-install-and-run-the-picrust2-qiime2-plugin)
 
 # Answers
+
+### How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/tmp1fyg7g9t/placed_seqs.tre -p 1 -n -o /tmp/tmp1fyg7g9t/picrust2_out/16S_predicted -m mp
+
+If no further error messages are provided then you can try re-running your command with 1 processor. Currently there is an issue where parallelized steps of the PICRUSt2 pipeline are not properly reporting clear error messages. Running these steps with the setting "--threads 1" does enable useful error messages to be returned.
+
 
 ### Is this message something to worry about: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra
 
