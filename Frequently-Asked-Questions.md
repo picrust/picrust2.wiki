@@ -1,6 +1,6 @@
 # Questions
 
-* [Is this message something to worry about: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra]()
+* [Is this message something to worry about: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-this-message-something-to-worry-about-pendingdeprecationwarning-the-matrix-subclass-is-not-the-recommended-way-to-represent-matrices-or-deal-with-linear-algebra)
 
 * [Why am I getting a "Permission denied" error when trying to clone the GitHub repository?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-a-permission-denied-error-when-trying-to-clone-the-github-repository)
 
