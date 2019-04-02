@@ -1,4 +1,4 @@
-If you do not have at least 20GB of RAM, the best alternative is to use a different read placement program for the read placement step. This tutorial will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.
+If you want to use the PICRUSt2 QIIME2 plugin, but you do not have at least 20GB of RAM, the best alternative is to use a different read placement program for the read placement step. This tutorial will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.
 
 ### q2-picrust2 Running Example
 
