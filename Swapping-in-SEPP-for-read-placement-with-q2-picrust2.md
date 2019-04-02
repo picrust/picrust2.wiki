@@ -44,7 +44,8 @@ You can run the full PICRUSt2 pipeline with this command (should take ~17 min an
 qiime picrust2 custom-tree-pipeline --i-table mammal_biom.qza \
                                     --i-tree tutorial_placed_out/tree.qza \
                                     --output-dir q2-picrust2_output \
-                                    --p-threads 1 --p-hsp-method pic \
+                                    --p-threads 1 \
+                                    --p-hsp-method pic \
                                     --p-max-nsti 2
 ```
 
