@@ -6,13 +6,15 @@ The basic PICRUSt2 plugin for [QIIME2](https://qiime2.org/) is [available here](
 
 ### Running details
 
-The full PICRUSt2 pipeline is **much more computationally and memory-intensive** than the metagenome prediction steps run in PICRUSt1 (which is what most users will be familiar with), since predictions are no longer pre-calculated for a particular 16S rRNA gene database. Instead, the genome prediction steps are run for every dataset.
+Running the full PICRUSt2 pipeline requires **at least 20BG of RAM**. This is a much higher memory requirement than used for PICRUSt1, since predictions are no longer pre-calculated for a particular 16S rRNA gene database. Instead, the genome prediction steps are run for every dataset. 
+
+**To avoid the increased memory requirements** you can use an alternative read placement approach, which is typically the most memory-intensive step of PICRUSt2. See [here]() for details.
 
 There are two pipelines for running PICRUSt2 in q2-picrust2:
-1. Modified pipeline that reads in placed sequences from another tool (e.g. ```q2-fragment-insertion```).
-2. Default pipeline that involves running sequence placement with EPA-NG.
+1. Default pipeline that involves running sequence placement with EPA-NG.
+2. Modified pipeline that reads in placed sequences from another tool (e.g. ```q2-fragment-insertion```).
 
-**The tutorial and instructions below will focus on the first approach and will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.** We'll focus on this pipeline since EPA-NG is currently only available for Linux systems and increases the memory requirements, whereas by using the ```q2-fragment-insertion``` pipeline data can be run on a Mac laptop. However, if you would like to use the EPA-NG/GAPPA steps then you can use the ```full-pipeline``` command of the plugin as long as you install the pre-requisites as described in the official PICRUSt2 installation instructions.
+**The tutorial and instructions below will focus on the first approach and will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.** We'll focus on this pipeline since EPA-NG is currently only available for Linux systems and increases the memory requirements, whereas by using the ```q2-fragment-insertion``` pipeline data can be run on a Mac laptop.
 
 ### q2-picrust2 Running Example
 
