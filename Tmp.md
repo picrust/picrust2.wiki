@@ -6,7 +6,7 @@ The basic PICRUSt2 plugin for [QIIME2](https://qiime2.org/) is [available here](
 
 ### Running details
 
-Running the full PICRUSt2 pipeline requires **at least 20BG of RAM**. This is a much higher memory requirement than used for PICRUSt1, since predictions are no longer pre-calculated for a particular 16S rRNA gene database. Instead, the genome prediction steps are run for every dataset. 
+Running the full PICRUSt2 pipeline requires **at least 16 GB of RAM (and often more)**. This is a much higher memory requirement than used for PICRUSt1, since predictions are no longer pre-calculated for a particular 16S rRNA gene database. Instead, the genome prediction steps are run for every dataset. 
 
 **To avoid the increased memory requirements** you can use an alternative read placement approach, which is typically the most memory-intensive step of PICRUSt2. [See here for details](https://github.com/picrust/picrust2/wiki/Swapping-in-SEPP-for-read-placement-with-q2-picrust2).
 
@@ -40,7 +40,7 @@ wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_t
 ```
 These files correspond to the ASV count table, ASV sequences, and metadata for the samples. There are 11 samples and 371 ASVs in total. These samples were collected from the mammalian stool of Arctic wolves, coyotes, beavers, and porcupines, as [previously described](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0189404). 
 
-You can run the full PICRUSt2 pipeline with the below command (should take ~XXXX min and XXXXGB of RAM - this will be much faster if you can set more threads). **Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest. However, we recommend that in practice users use the ```mp``` method (~XXXX min on 1 thread for this example).**
+You can run the full PICRUSt2 pipeline with the below command (should take ~25 min and 14 GB of RAM - this will be much faster if you can set more threads).
 ```
 qiime picrust2 full-pipeline --i-table mammal_biom.qza \
                              --i-seq mammal_seqs.qza \
@@ -49,6 +49,7 @@ qiime picrust2 full-pipeline --i-table mammal_biom.qza \
                              --p-hsp-method pic \
                              --p-max-nsti 2
 ```
+**Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest. However, we recommend that in practice users use the ```mp``` method (~54 min on 1 thread for this example).**
 
 The output artifacts of this command are the red boxes in the flowchart [here](https://github.com/picrust/picrust2/wiki). 
 
