@@ -83,10 +83,13 @@ Take a look at ```pathabun_core_metrics_out/bray_curtis_emperor.qzv``` in the QI
 The final output QZA files are QIIME2 ```FeatureTable[Frequency]``` files, which can be used with existing QIIME2 programs. If you want to use the tables outside of QIIME2 you can run this command to convert the pathway abundance table to BIOM format:
 
 ```
-qiime tools export --input-path q2-picrust2_output/pathway_abundance.qza --output-path pathabun_exported
+qiime tools export --input-path q2-picrust2_output/pathway_abundance.qza \
+                   --output-path pathabun_exported
 ```
 
 This command will convert a BIOM file to plain-text:
 ```
-biom convert -i pathabun_exported/feature-table.biom -o pathabun_exported/feature-table.biom.tsv --to-tsv
+biom convert -i pathabun_exported/feature-table.biom \
+             -o pathabun_exported/feature-table.biom.tsv \
+             --to-tsv
 ```
