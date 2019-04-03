@@ -57,24 +57,4 @@ These output files in (```q2-picrust2_output```) are:
 * ```pathway_abundance.qza``` - MetaCyc pathway abundance predictions (rows are pathways and columns are samples).
 * ```pathway_coverage.qza``` - MetaCyc pathway predicted coverages (rows are pathways and columns are samples).
 
-The artifacts are all of type ```FeatureTable[Frequency]```, which means they can be used with QIIME2 plugins that process and analyze these datatypes.
-
-For instance, you can get a summary of the pathway abundance file with this command, which you can view like any QIIME2 visualization.
-
-```
-qiime feature-table summarize --i-table q2-picrust2_output/pathway_abundance.qza --o-visualization q2-picrust2_output/pathway_abundance.qzv
-```
-
-You should see a table like this which describes the total pathway abundance per-sample (as well as other useful summaries):
-
-[[images/pathabun_summary_screenshot.png]]
-
-The above metagenome predictions can be integrated into a number of QIIME2 analysis. For instance, you can quickly calculate diversity metrics based on these tables. The minimum sample pathway abundance found above was 239231, so we will rarify to this cut-off when calculating the core diversity metrics:
-
-```
-qiime diversity core-metrics --i-table q2-picrust2_output/pathway_abundance.qza --p-sampling-depth 239231 --m-metadata-file mammal_metadata.tsv --output-dir pathabun_core_metrics_out --p-n-jobs 1
-```
-
-Take a look at ```pathabun_core_metrics_out/bray_curtis_emperor.qzv``` in the QIIME2 viewer. You should see a ordination plot like this, which shows how the clear difference between this dataset is between carnivores and rodents:
-
-[[images/pathabun_pcoa_screenshot.png]]
+The artifacts are all of type ```FeatureTable[Frequency]```, which means they can be used with QIIME2 plugins that process and analyze these datatypes. Please see the main q2-picrust2 tutorial for examples of how to get quick summaries of the data and how to export the output to a table.
