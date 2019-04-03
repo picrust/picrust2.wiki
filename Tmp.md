@@ -66,7 +66,7 @@ For instance, you can get a summary of the pathway abundance file with this comm
 qiime feature-table summarize --i-table q2-picrust2_output/pathway_abundance.qza --o-visualization q2-picrust2_output/pathway_abundance.qzv
 ```
 
-You should see a table like this which describes the total pathway abundance per-sample (as well as other useful summaries):
+You should see a table like the one below, which describes the total pathway abundance per-sample (as well as other useful summaries). Note that this isn't the final result (that would be the ```FeatureTable[Frequency]``` files created above) you would analyze and is instead just a way to get some basic descriptions of the data.
 
 [[images/pathabun_summary_screenshot.png]]
 
@@ -80,7 +80,7 @@ Take a look at ```pathabun_core_metrics_out/bray_curtis_emperor.qzv``` in the QI
 
 [[images/pathabun_pcoa_screenshot.png]]
 
-The final output QZA files are QIIME2 FeatureTable files, which can be used with existing QIIME2 programs. If you want to use the tables outside of QIIME2 you can run this command to convert the pathway abundance table to BIOM format:
+The final output QZA files are QIIME2 ```FeatureTable[Frequency]``` files, which can be used with existing QIIME2 programs. If you want to use the tables outside of QIIME2 you can run this command to convert the pathway abundance table to BIOM format:
 
 ```
 qiime tools export --input-path q2-picrust2_output/pathway_abundance.qza --output-path pathabun_exported
