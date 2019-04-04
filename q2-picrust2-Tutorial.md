@@ -4,27 +4,31 @@ The basic PICRUSt2 plugin for [QIIME2](https://qiime2.org/) is [available here](
 
 ### Running details
 
-The full PICRUSt2 pipeline is **much more computationally and memory-intensive** than the metagenome prediction steps run in PICRUSt1 (which is what most users will be familiar with), since predictions are no longer pre-calculated for a particular 16S rRNA gene database. Instead, the genome prediction steps are run for every dataset.
+Running the full PICRUSt2 pipeline requires **at least 16 GB of RAM (and often more)**. This is a much higher memory requirement than used for PICRUSt1, since predictions are no longer pre-calculated for a particular 16S rRNA gene database. Instead, the genome prediction steps are run for every dataset. 
+
+**To avoid the increased memory requirements** you can use an alternative read placement approach, which is typically the most memory-intensive step of PICRUSt2. [See here for details](https://github.com/picrust/picrust2/wiki/Swapping-in-SEPP-for-read-placement-with-q2-picrust2).
 
 There are two pipelines for running PICRUSt2 in q2-picrust2:
-1. Modified pipeline that reads in placed sequences from another tool (e.g. ```q2-fragment-insertion```).
-2. Default pipeline that involves running sequence placement with EPA-NG.
+1. Default pipeline that involves running sequence placement with EPA-NG.
+2. Modified pipeline that reads in placed sequences from another tool (e.g. ```q2-fragment-insertion```).
 
-**The tutorial and instructions below will focus on the first approach and will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.** We'll focus on this pipeline since EPA-NG is currently only available for Linux systems and increases the memory requirements, whereas by using the ```q2-fragment-insertion``` pipeline data can be run on a Mac laptop. However, if you would like to use the EPA-NG/GAPPA steps then you can use the ```full-pipeline``` command of the plugin as long as you install the pre-requisites as described in the official PICRUSt2 installation instructions.
+**The tutorial and instructions below will focus on the first approach and will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.** We'll focus on this pipeline since EPA-NG is currently only available for Linux systems and increases the memory requirements, whereas by using the ```q2-fragment-insertion``` pipeline data can be run on a Mac laptop.
 
 ### q2-picrust2 Running Example
 
 You can see a description of the PICRUSt2 command by running:
 ```
-qiime picrust2 custom-tree-pipeline --help
+qiime picrust2 full-pipeline --help
 ```
-The required inputs are ```--i-table``` and ```--i-tree```, which need to correspond to QIIME2 artifacts of types FeatureTable[Frequency] and Phylogeny[Rooted], respectively. The Feature Table needs to contain the abundances of ASVs (i.e. a BIOM table) and the tree file needs to contain the ASVs placed into the PICRUSt2 reference tree.
+The required inputs are ```--i-table``` and ```--i-seq```, which need to correspond to QIIME2 artifacts of types FeatureTable[Frequency] and FeatureData[Sequence], respectively. The Feature Table needs to contain the abundances of ASVs (i.e. a BIOM table) and the sequence file needs to be a FASTA file of the sequences for each ASV. There are many options available for the [standalone PICRUSt2 version]((https://github.com/picrust/picrust2/wiki/Full-pipeline-script)), but currently only selecting the number of threads (```--p-threads```), hidden-state prediction (HSP) method (```--p-hsp-method```), and maximum NSTI value (```--p-max-nsti```) are specified.
+
+The ```--p-max-nsti``` option specifies how distantly placed a sequence needs to be in the reference phylogeny before it is excluded. **The default cut-off is 2.** In human datasets used for testing PICRUSt2 the only ASVs above this default cut-off were 18S sequences erroneously in 16S datasets, which suggests this cut-off is highly lenient. For environmental datasets a higher proportion of ASVs may be thrown out based on this default cut-off (Douglas et al. _In Prep_).
 
 We will be using test files from the PICRUSt2 tutorial for this example. You can download these files using the below commands:
 ```
-mkdir q2-picrust2_test
+mkdir q2-picrust2_test_full
 
-cd q2-picrust2_test
+cd q2-picrust2_test_full
 
 wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/mammal_biom.qza
 
@@ -32,35 +36,20 @@ wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_t
 
 wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/mammal_metadata.tsv
 ```
-
 These files correspond to the ASV count table, ASV sequences, and metadata for the samples. There are 11 samples and 371 ASVs in total. These samples were collected from the mammalian stool of Arctic wolves, coyotes, beavers, and porcupines, as [previously described](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0189404). 
 
-To place the ASVs we will first run ```q2-fragment-insertion``` against the PICRUSt2 reference multiple-sequence alignment and phylogeny. Note that using this sequence placement approach differs from the default PICRUSt2 pipeline, but is easier to integrate with the QIIME2 framework. **Note that you need to place your ASVs into the PICRUSt2 reference files - if you place your ASVs into the default SEPP reference files you will get downstream errors. The two reference files used here are the same ones you would use with your own data**. Download the reference files and place the study sequences into the tree:
+You can run the full PICRUSt2 pipeline with the below command (should take ~25 min and 14 GB of RAM - this will be much faster if you can set more threads).
 ```
-wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/reference.fna.qza
-
-wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/reference.tre.qza
-
-qiime fragment-insertion sepp --i-representative-sequences mammal_seqs.qza \
-                              --p-threads 1 --i-reference-alignment reference.fna.qza \
-                              --i-reference-phylogeny reference.tre.qza \
-                              --output-dir tutorial_placed_out
+qiime picrust2 full-pipeline --i-table mammal_biom.qza \
+                             --i-seq mammal_seqs.qza \
+                             --output-dir q2-picrust2_output \
+                             --p-threads 1 \
+                             --p-hsp-method pic \
+                             --p-max-nsti 2
 ```
+**Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest. However, we recommend that in practice users use the ```mp``` method (~54 min on 1 thread for this example).**
 
-Now that we have our placed ASVs we can run ```qiime picrust2 custom-tree-pipeline```. There are many options available for the [standalone PICRUSt2 version]((https://github.com/picrust/picrust2/wiki/Full-pipeline-script)), but currently only selecting the number of threads (```--p-threads```), hidden-state prediction (HSP) method (```--p-hsp-method```), and maximum NSTI value (```--p-max-nsti```) are specified.
-
-The ```--p-max-nsti``` option specifies how distantly placed a sequence needs to be in the reference phylogeny before it is excluded. **The default cut-off is 2.** In human datasets used for testing PICRUSt2 the only ASVs above this default cut-off were 18S sequences erroneously in 16S datasets, which suggests this cut-off is highly lenient. For environmental datasets a higher proportion of ASVs may be thrown out based on this default cut-off (Douglas et al. _In Prep_).
-
-You can run the PICRUSt2 pipeline now with the below command (should take ~17 min and 5GB of RAM - this will be much faster if you can set more threads). **Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest. However, we recommend that in practice users use the ```mp``` method (~40 min on 1 thread for this example).**
-```
-qiime picrust2 custom-tree-pipeline --i-table mammal_biom.qza \
-                                    --i-tree tutorial_placed_out/tree.qza \
-                                    --output-dir q2-picrust2_output \
-                                    --p-threads 1 --p-hsp-method pic \
-                                    --p-max-nsti 2
-```
-
-The output artifacts of this command are the red boxes in the flowchart [here](https://github.com/picrust/picrust2/wiki). In addition, MetaCyc pathway coverages will also be output, which could help advanced users interpret the pathway completeness, but will not be used by most users.
+The output artifacts of this command are the red boxes in the flowchart [here](https://github.com/picrust/picrust2/wiki). 
 
 These output files in (```q2-picrust2_output```) are:
 * ```ec_metagenome.qza``` - EC metagenome predictions (rows are EC numbers and columns are samples).
@@ -75,9 +64,11 @@ For instance, you can get a summary of the pathway abundance file with this comm
 qiime feature-table summarize --i-table q2-picrust2_output/pathway_abundance.qza --o-visualization q2-picrust2_output/pathway_abundance.qzv
 ```
 
-You should see a table like this which describes the total pathway abundance per-sample (as well as other useful summaries):
+You should see a table like the one below, which describes the total pathway abundance per-sample (as well as other useful summaries). Note that this isn't the final result (that would be the ```FeatureTable[Frequency]``` files created above) you would analyze and is instead just a way to get some basic descriptions of the data.
 
 [[images/pathabun_summary_screenshot.png]]
+
+**Note that this file is not in units of relative abundance (e.g. percent) and is instead the sum of the predicted functional abundance contributed by each ASV multiplied by the abundance (the number of input reads) of each ASV**. 
 
 The above metagenome predictions can be integrated into a number of QIIME2 analysis. For instance, you can quickly calculate diversity metrics based on these tables. The minimum sample pathway abundance found above was 239231, so we will rarify to this cut-off when calculating the core diversity metrics:
 
@@ -88,3 +79,17 @@ qiime diversity core-metrics --i-table q2-picrust2_output/pathway_abundance.qza 
 Take a look at ```pathabun_core_metrics_out/bray_curtis_emperor.qzv``` in the QIIME2 viewer. You should see a ordination plot like this, which shows how the clear difference between this dataset is between carnivores and rodents:
 
 [[images/pathabun_pcoa_screenshot.png]]
+
+The final output QZA files are QIIME2 ```FeatureTable[Frequency]``` files, which can be used with existing QIIME2 programs. If you want to use the tables outside of QIIME2 you can run this command to convert the pathway abundance table to BIOM format:
+
+```
+qiime tools export --input-path q2-picrust2_output/pathway_abundance.qza \
+                   --output-path pathabun_exported
+```
+
+This command will convert a BIOM file to plain-text:
+```
+biom convert -i pathabun_exported/feature-table.biom \
+             -o pathabun_exported/feature-table.biom.tsv \
+             --to-tsv
+```
