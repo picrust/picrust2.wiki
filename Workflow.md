@@ -54,7 +54,7 @@ pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv \
                     -p 1
 ```
 
-### 5. Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions))
+### Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions))
 
 ```
 add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv -m EC -o EC_metagenome_out/pred_metagenome_unstrat_descrip.tsv
