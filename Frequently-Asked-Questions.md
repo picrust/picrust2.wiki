@@ -10,7 +10,7 @@
 ### Pathway-level inference
 * [How can I determine KEGG pathway abundances from the predicted KO abundances?]()
 
-* [How can I run categorize_by_function.py like in PICRUSt1?]()
+* [How can I run categorize_by_function.py like in PICRUSt1?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-run-categorize_by_functionpy-like-in-picrust1)
 
 * [Why do the stratified pathway abundances not sum to the community-wide abundance when the --per_sequence_contrib option is set?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-do-the-stratified-pathway-abundances-not-sum-to-the-community-wide-abundance-when-the---per_sequence_contrib-option-is-set)
 
@@ -68,13 +68,11 @@ KEGG is a closed source database of gene families and pathways, which means that
 Nonetheless, you can 
 
 ### How can I run categorize_by_function.py like in PICRUSt1?
-The ```categorize_by_function.py``` script collapsed all gene families to **any** pathways that they could potentially be involved in. In other words, all pathways with at least one required gene family present were assumed to be present and gene families contributed equally to all pathways they are within. There are many ways to infer pathway levels from gene family abundances, but I personally dislike this approach since I believe it results in a large proportion of false positive pathways being reported. For this reason, a more stringent pathway prediction pipeline has been implemented in PICRUSt2 (identical to the approach used in HUMAnN2). and ```categorize_by_function.py``` script will not work with PICRUSt2 outputs directly. 
+The ```categorize_by_function.py``` script collapsed all gene families to **any** pathways that they could potentially be involved in. In other words, all pathways with at least one required gene family present were assumed to be present and gene families contributed equally to all pathways they are within. There are many ways to infer pathway levels from gene family abundances, but I personally dislike this approach since I believe it results in a large proportion of false positive pathways being reported. For this reason, a more stringent pathway prediction pipeline has been implemented in PICRUSt2 (identical to the approach used in HUMAnN2). In addition, ```categorize_by_function.py``` script will not work with PICRUSt2 outputs directly. 
 
 However, if you are determined to get this output and are comfortable working in R you can get the identical output to what ```categorize_by_function.py``` would output by using an R function shared below. **Please note that this code is not part of the official PICRUSt2 project and is simply shared here in the hopes that it will be helpful.** You can download the R code here: https://www.dropbox.com/s/x3b4996hnxz1dpc/picrust1_categorize_by_func.R?dl=1 and the legacy table of mappings from KOs to BRITE hierarchy here (which is a required input file): https://www.dropbox.com/s/1qei0k5z0lpy73m/picrust1_KO_BRITE_map.tsv?dl=1.
 
 Note that if you use this function you could run a sanity check with a file you run through PICRUSt1 to make sure you are getting the expected output (an example of how to do this is at the bottom of the Rscript).
-
-
 
 ### Why do the stratified pathway abundances not sum to the community-wide abundance when the --per_sequence_contrib option is set?
 
