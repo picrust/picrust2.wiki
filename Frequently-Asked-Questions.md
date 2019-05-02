@@ -1,9 +1,16 @@
 # Questions
+
+### Errors and Warnings
 * [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 1 -n -o /tmp/picrust2_out/16S_predicted -m mp](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-this-error-error-running-this-command-hsppy--i-16s--t-tmpplaced_seqstre--p-1--n--o-tmppicrust2_out16s_predicted--m-mp)
 
 * [Is this message something to worry about: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-this-message-something-to-worry-about-pendingdeprecationwarning-the-matrix-subclass-is-not-the-recommended-way-to-represent-matrices-or-deal-with-linear-algebra)
 
 * [Why am I getting a "Permission denied" error when trying to clone the GitHub repository?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-a-permission-denied-error-when-trying-to-clone-the-github-repository)
+
+### Pathway-level inference
+* [How can I determine KEGG pathway abundances from the predicted KO abundances?]()
+
+* [How can I run categorize_by_function.py like in PICRUSt1?]()
 
 * [Why do the stratified pathway abundances not sum to the community-wide abundance when the --per_sequence_contrib option is set?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-do-the-stratified-pathway-abundances-not-sum-to-the-community-wide-abundance-when-the---per_sequence_contrib-option-is-set)
 
@@ -11,6 +18,7 @@
 
 * [Why aren't all pathways in the abundance output file in the coverage output file?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-arent-all-pathways-in-the-abundance-output-file-in-the-coverage-output-file)
 
+### QIIME2
 * [Is PICRUSt2 developed as part of QIIME2?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-picrust2-developed-as-part-of-qiime2)
 
 * [Does the q2-picrust2 plugin have all the standalone functionalities?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#does-the-q2-picrust2-plugin-have-all-the-standalone-functionalities)
@@ -52,6 +60,21 @@ Try this:
 ```
 git clone https://github.com/picrust/picrust2.git
 ```
+
+### How can I determine KEGG pathway abundances from the predicted KO abundances?
+
+KEGG is a closed source database of gene families and pathways, which means that accessing the latest mappings of gene families to pathways is not possible for many users. The Integrated Microbial Genomes database has distributed KEGG ortholog information for genomes in their database, but not mappings from gene families to pathways.
+
+Nonetheless, you can 
+
+### How can I run categorize_by_function.py like in PICRUSt1?
+The ```categorize_by_function.py``` script collapsed all gene families to **any** pathways that they could potentially be involved in. In other words, all pathways with at least one required gene family present were assumed to be present and gene families contributed equally to all pathways they are within. There are many ways to infer pathway levels from gene family abundances, but I personally dislike this approach since I believe it results in a large proportion of false positive pathways being reported. For this reason, a more stringent pathway prediction pipeline has been implemented in PICRUSt2 (identical to the approach used in HUMAnN2). and ```categorize_by_function.py``` script will not work with PICRUSt2 outputs directly. 
+
+However, if you are determined to get this output and are comfortable working in R you can get the identical output to what ```categorize_by_function.py``` would output by using an R function shared below. **Please note that this code is not part of the official PICRUSt2 project and is simply shared here in the hopes that it will be helpful.** You can download the R code here: https://www.dropbox.com/s/x3b4996hnxz1dpc/picrust1_categorize_by_func.R?dl=1 and the legacy table of mappings from KOs to BRITE hierarchy here (which is a required input file): https://www.dropbox.com/s/1qei0k5z0lpy73m/picrust1_KO_BRITE_map.tsv?dl=1.
+
+Note that if you use this function you could run a sanity check with a file you run through PICRUSt1 to make sure you are getting the expected output (an example of how to do this is at the bottom of the Rscript).
+
+
 
 ### Why do the stratified pathway abundances not sum to the community-wide abundance when the --per_sequence_contrib option is set?
 
