@@ -27,6 +27,8 @@
 
 # Answers
 
+## Errors and Warnings
+
 ### How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 1 -n -o /tmp/picrust2_out/16S_predicted -m mp
 
 If no further error messages are provided then you can try re-running your command with 1 processor. Currently there is an issue where parallelized steps of the PICRUSt2 pipeline are not properly reporting clear error messages. Running these steps with the setting "--threads 1" does enable useful error messages to be returned.
@@ -60,6 +62,7 @@ Try this:
 ```
 git clone https://github.com/picrust/picrust2.git
 ```
+## Pathway-level inference
 
 ### How can I determine KEGG pathway abundances from the predicted KO abundances?
 
@@ -99,6 +102,8 @@ Pathway coverage is an alternative approach to assess how likely a pathway is pr
 ### Why aren't all pathways in the abundance output file in the coverage output file?
 
 Not all pathways identified as present based on abundance will have coverage > 0. This is due to the different approaches used to calculate these two measures. Please see the [What is pathway coverage?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#3-what-is-pathway-coverage) question.
+
+## QIIME2
 
 ### Is PICRUSt2 developed as part of QIIME2?
 
