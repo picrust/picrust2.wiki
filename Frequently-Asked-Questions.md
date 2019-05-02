@@ -8,7 +8,7 @@
 * [Why am I getting a "Permission denied" error when trying to clone the GitHub repository?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-a-permission-denied-error-when-trying-to-clone-the-github-repository)
 
 ### Pathway-level inference
-* [How can I determine KEGG pathway abundances from the predicted KO abundances?]()
+* [How can I determine KEGG pathway abundances from the predicted KO abundances?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-determine-kegg-pathway-abundances-from-the-predicted-ko-abundances)
 
 * [How can I run categorize_by_function.py like in PICRUSt1?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-run-categorize_by_functionpy-like-in-picrust1)
 
@@ -68,7 +68,7 @@ KEGG is a closed source database of gene families and pathways, which means that
 Nonetheless, you can 
 
 ### How can I run categorize_by_function.py like in PICRUSt1?
-The ```categorize_by_function.py``` script collapsed all gene families to **any** pathways that they could potentially be involved in. In other words, all pathways with at least one required gene family present were assumed to be present and gene families contributed equally to all pathways they are within. There are many ways to infer pathway levels from gene family abundances, but I personally dislike this approach since I believe it results in a large proportion of false positive pathways being reported. For this reason, a more stringent pathway prediction pipeline has been implemented in PICRUSt2 (identical to the approach used in HUMAnN2). In addition, ```categorize_by_function.py``` script will not work with PICRUSt2 outputs directly. 
+The ```categorize_by_function.py``` script collapsed all gene families to **any** pathways that they could potentially be involved in. In other words, all pathways with at least one required gene family present were assumed to be present and gene families contributed equally to all pathways they are within. There are many ways to infer pathway levels from gene family abundances, but I personally dislike this approach since I believe it results in a large proportion of false positive pathways being reported. For this reason, a more stringent pathway prediction pipeline has been implemented in PICRUSt2 (identical to the approach used in HUMAnN2). In addition, ```categorize_by_function.py``` script will not work with PICRUSt2 outputs directly. See [How can I determine KEGG pathway abundances from the predicted KO abundances?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-determine-kegg-pathway-abundances-from-the-predicted-ko-abundances) for a different method for inferring KEGG pathways in PICRUSt2.
 
 However, if you are determined to get this output and are comfortable working in R you can get the identical output to what ```categorize_by_function.py``` would output by using an R function shared below. **Please note that this code is not part of the official PICRUSt2 project and is simply shared here in the hopes that it will be helpful.** You can download the R code here: https://www.dropbox.com/s/x3b4996hnxz1dpc/picrust1_categorize_by_func.R?dl=1 and the legacy table of mappings from KOs to BRITE hierarchy here (which is a required input file): https://www.dropbox.com/s/1qei0k5z0lpy73m/picrust1_KO_BRITE_map.tsv?dl=1.
 
