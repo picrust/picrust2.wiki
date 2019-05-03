@@ -79,9 +79,9 @@ While waiting, you can check out the **details** link above for this command.
 ### Step 3: Predict E.C. and KO abundances in sequencing samples and also adjust gene family abundances by 16S sequence abundance ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
 
 ```
-metagenome_pipeline.py -i study_seqs.biom -m 16S_predicted.tsv -f EC_predicted.tsv -p 2 -o EC_metagenome_out
-
+metagenome_pipeline.py -i table.biom -m 16S_predicted.tsv -f EC_predicted.tsv -o EC_metagenome_out
 ```
+
 
 ### Step4: Infer MetaCyc pathway abundances and coverages based on predicted E.C. number abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances))
 
