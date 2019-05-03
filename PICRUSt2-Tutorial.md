@@ -72,6 +72,8 @@ hsp.py -i EC -t placed_seqs.tre -o EC_predicted.tsv -p 2
 hsp.py -i KO -t placed_seqs.tre -o KO_predicted.tsv -p 2
 ```
 
+**Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest. However, we recommend that in practice users use the ```mp``` method (~54 min on 1 thread for this example).**
+
 ### Predict E.C. and KO abundances in sequencing samples (adjusts gene family abundances by 16S sequence abundance) ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
 
 ```
