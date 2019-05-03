@@ -1,6 +1,6 @@
 This tutorial will guide you through using PICRUSt2 on a practice dataset. 
 
-You will need to install picrust2 first, before proceeding. 
+You will need to [install PICRUSt2](https://github.com/picrust/picrust2/wiki/Installation) first, before proceeding. 
 
 Ensure that the PICRUSt2 environment is active:
 
