@@ -29,3 +29,14 @@ You will see three files listed:
 * seqs.fna
 * table.biom
 
+Lets look at each of these. First lets browse the metadata file using the simple text viewer `less`:
+
+    less metadata.tsv
+
+With `less` you can go back to the terminal by typing `q`.
+This file contains the names of each of your samples within the first column and then other metadata about those samples in the other columns. Since these samples were collected from different mammals that is the metadata shown for each sample. How many samples are there?
+
+Ok, lets quickly look at the sequences. Note you can browse each by using up and down arrow keys or by typing the space bar.
+
+    less seqs.fna
+
