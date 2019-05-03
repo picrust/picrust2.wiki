@@ -52,14 +52,12 @@ We can get more information about the rest of the table using this command:
 
 Which sample has the highest sequencing depth?
 
-Ok, lets actually start using PICRUSt.
+Ok, lets actually start using PICRUSt!
 
-First we will place our reads into PICRUSt's reference tree
-### Place amplicon sequence variants (or OTUs) into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
-```
-place_seqs.py -s study_seqs.fna -o placed_seqs.tre --threads 1 \
-              --intermediate placement_working
-```
+### STEP 1: Place amplicon sequence variants (or OTUs) into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
+
+    place_seqs.py -s seqs.fna -o placed_seqs.tre --threads 1 --intermediate placement_working
+
 
 ### Run hidden-state prediction to get 16S copy numbers, E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)).
 
