@@ -74,7 +74,7 @@ hsp.py -i EC -t placed_seqs.tre -o EC_predicted.tsv -p 2 -m pic
 
 While waiting, you can check out the **details** link above for this command. 
 
-### Step 3: Predict E.C. and KO abundances in sequencing samples and also adjust gene family abundances by 16S sequence abundance ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
+### Step 3: Predict E.C. in sequencing samples and also adjust gene family abundances by 16S sequence abundance ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
 
 ```
 metagenome_pipeline.py -i table.biom -m 16S_predicted.tsv -f EC_predicted.tsv -o EC_metagenome_out --strat_out
