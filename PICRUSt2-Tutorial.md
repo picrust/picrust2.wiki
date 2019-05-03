@@ -94,14 +94,13 @@ Now look at the stratified output (notice the extra second column indicating whi
 
 ```
 pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv -o pathways_out -p 2
+pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_strat.tsv -o pathways_out -p 2
 ```
 
 ### Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions))
 
 ```
 add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv -m EC -o EC_metagenome_out/pred_metagenome_unstrat_descrip.tsv
-
-add_descriptions.py -i KO_metagenome_out/pred_metagenome_unstrat.tsv -m KO -o KO_metagenome_out/pred_metagenome_unstrat_descrip.tsv
 
 add_descriptions.py -i pathways_out/path_abun_unstrat.tsv -m METACYC -o pathways_out/path_abun_unstrat_descrip.tsv
 ```
