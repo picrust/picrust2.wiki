@@ -93,7 +93,6 @@ Now look at the stratified output (notice the extra second column indicating whi
 ### Step 4: Infer MetaCyc pathway abundances and coverages based on predicted E.C. number abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances))
 
 ```
-pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv -o pathways_out -p 2
 pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_strat.tsv -o pathways_out -p 2
 ```
 
