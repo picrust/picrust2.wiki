@@ -3,4 +3,12 @@ First, login into the server called vulcan and enter the password given in class
 
     ssh workshop@vulcan.pharmacology.dal.ca
 
+Since everyone is logging in with the same account you need to make a directory just for your work. Replace <your_name> with your first or last name (no spaces please):
+
+    mkdir <your_name>
+
+Now move into your newly created directory:
+
+    cd <your_name>
+
 
