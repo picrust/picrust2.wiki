@@ -56,9 +56,9 @@ Ok, lets actually start using PICRUSt!
 
 ### STEP 1: Place amplicon sequence variants (or OTUs) into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
 
-    place_seqs.py -s seqs.fna -o placed_seqs.tre --threads 2 --intermediate placement_working
+    place_seqs.py -s seqs.fna -o placed_seqs.tre --threads 2 --intermediate placement_working 
 
-So the input into this program is the `seqs.fna` file and the main output is `placed_seqs.tre` which is simply PICRUSt's reference tree with inserted reads from the input file. The `--threads 2` indicates how many processors to use and the last option provides a directory name to place the temporary files created during this process. 
+The input into this script is the `seqs.fna` file and the main output is `placed_seqs.tre` which is simply PICRUSt's reference tree with inserted reads from the input file. There are several extra options (that we could have left out): `--threads 2` indicates how many processors to use, `--intermediate placement_working` provides a directory name to place the temporary files created during this process, and `--print_cmds` indicates that it should show us the commands that it is running in the background. You can checkout the *details* link above for more information about this command. 
 
 ### Run hidden-state prediction to get 16S copy numbers, E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)).
 
