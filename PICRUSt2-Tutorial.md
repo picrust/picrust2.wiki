@@ -110,9 +110,9 @@ This adds function descriptions for EC and pathways directly into the table for 
 That is it! You have completed the PICRUSt tutorial! 
 
 ### Optional: Try looking at your PICRUSt output in STAMP.
-1: Install STAMP on your own computer
+1: Install STAMP on your **own computer**
 Windows: [Download](https://github.com/dparks1134/STAMP/releases/download/v2.1.3/STAMP_2_1_3.exe) and install.
-Mac: Install [MiniConda](https://repo.anaconda.com/miniconda/Miniconda2-latest-MacOSX-x86_64.pkg) first. Then from command line: 
+Mac: Install [MiniConda](https://repo.anaconda.com/miniconda/Miniconda2-latest-MacOSX-x86_64.pkg) first. Then from command line (**DO NOT DO THIS COMMAND ON THE SERVER**): 
 
     conda install -c bioconda stamp
 
