@@ -67,9 +67,9 @@ Note that NSTI values will be added to the 16S prediction table (since the ```-n
 ```
 hsp.py -i 16S -t placed_seqs.tre -o 16S_predicted.tsv -p 2 -n
 
-hsp.py -i EC -t placed_seqs.tre -o EC_predicted.tsv -p 2
+hsp.py -i EC -t placed_seqs.tre -o EC_predicted.tsv -p 2 -m pic
 
-hsp.py -i KO -t placed_seqs.tre -o KO_predicted.tsv -p 2
+hsp.py -i KO -t placed_seqs.tre -o KO_predicted.tsv -p 2 -m pic
 ```
 
 **Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest. However, we recommend that in practice users use the ```mp``` method (~54 min on 1 thread for this example).**
