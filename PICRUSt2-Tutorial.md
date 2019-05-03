@@ -103,16 +103,16 @@ This adds function descriptions for EC and pathways directly into the table for 
 That is it! You have completed the PICRUSt tutorial! 
 
 ### Optional: Try looking at your PICRUSt output in STAMP.
-1: Install STAMP on your **own computer**
-Windows: [Download](https://github.com/dparks1134/STAMP/releases/download/v2.1.3/STAMP_2_1_3.exe) and install.
-Mac: Install [MiniConda](https://repo.anaconda.com/miniconda/Miniconda2-latest-MacOSX-x86_64.pkg) first. Then from command line (**DO NOT DO THIS COMMAND ON THE SERVER**): 
-
+1: Install STAMP (this has to be installed on a local machine, not a server since it has a graphical interface)
+* Windows: [Download](https://github.com/dparks1134/STAMP/releases/download/v2.1.3/STAMP_2_1_3.exe) and install.
+* Mac: Install [MiniConda](https://repo.anaconda.com/miniconda/Miniconda2-latest-MacOSX-x86_64.pkg) first. Then from command line: 
+    conda deactivate
     conda install -c bioconda stamp
 
 Then simply type the following to start:
 
     stamp
 
-2: Download the files `path_abun_unstrat_descrip.tsv` and `metadata.tsv` to your own computer. You can use WinSCP (for Windows) or CyberDuck (for Mac).
+2: If you ran PICRUSt on a remote server you will need to download `path_abun_unstrat_descrip.tsv` and `metadata.tsv` to your own computer. You can use WinSCP (for Windows) or CyberDuck (for Mac).
 
 3: Start up STAMP and load in the `path_abun_unstrat_descrip.tsv` as the **Profile File**, and the `metadata.tsv` file as the **Group metadata file**.
