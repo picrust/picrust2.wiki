@@ -56,9 +56,9 @@ Ok, lets actually start using PICRUSt!
 
 ### STEP 1: Place amplicon sequence variants (or OTUs) into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
 
-    place_seqs.py -s seqs.fna -o placed_seqs.tre --threads 2 --intermediate placement_working --print-cmds
+    place_seqs.py -s seqs.fna -o placed_seqs.tre --threads 2 --print-cmds
 
-The input into this script is the `seqs.fna` file and the main output is `placed_seqs.tre` which is simply PICRUSt's reference tree with inserted reads from the input file. There are several extra options (that we could have left out): `--threads 2` indicates how many processors to use, `--intermediate placement_working` provides a directory name to place the temporary files created during this process, and `--print_cmds` indicates that it should show us the commands that it is running in the background. You can checkout the **details** link above for more information about this command. 
+The input into this script is the `seqs.fna` file and the main output is `placed_seqs.tre` which is simply PICRUSt's reference tree with inserted reads from the input file. There are extra options (that we could have left out): `--threads 2` indicates how many processors to use, and `--print_cmds` indicates that it should show us the commands that it is running in the background. You can checkout the **details** link above for more information about this command. 
 
 ### Step 2: Run hidden-state prediction to get 16S copy numbers, E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)).
 
@@ -77,14 +77,23 @@ While waiting, you can check out the **details** link above for this command.
 ### Step 3: Predict E.C. and KO abundances in sequencing samples and also adjust gene family abundances by 16S sequence abundance ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
 
 ```
-metagenome_pipeline.py -i table.biom -m 16S_predicted.tsv -f EC_predicted.tsv -o EC_metagenome_out
+metagenome_pipeline.py -i table.biom -m 16S_predicted.tsv -f EC_predicted.tsv -o EC_metagenome_out --strat_out
 ```
 
+This command takes in our abundance BIOM table, corrects the abundances by the predicted 16S table predictions, and then outputs the predictions for all of the ECs for each sample. The `--strat_out` option indicates that we also want the stratified output file (taxa contributing to each function). All output files are within the `EC_metagenome_out` directory.
+
+Take a look at the EC predictions with `less` (the `-S` option just turns off line wrapping so it looks better):
+
+    less -S EC_metagenome_out/pred_metagenome_unstrat.tsv
+
+Now look at the stratified output (notice the extra second column indicating which sequence contributes to each EC):
+
+    less -S EC_metagenome_out/pred_metagenome_strat.tsv
 
 ### Step4: Infer MetaCyc pathway abundances and coverages based on predicted E.C. number abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances))
 
 ```
-pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv -o pathways_out --intermediate pathways_working -p 2
+pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv -o pathways_out -p 2
 ```
 
 ### Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions))
