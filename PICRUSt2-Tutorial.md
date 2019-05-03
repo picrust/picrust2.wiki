@@ -23,4 +23,7 @@ Lets see those files listed now:
 
     ls
 
-
+You will see three files listed
+```
+metadata.tsv  seqs.fna  table.biom
+```
