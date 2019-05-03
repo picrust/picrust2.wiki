@@ -15,4 +15,12 @@ PICRUSt2 has already been installed, but you need to activate it before we can s
 
     conda activate picrust2
 
+Now copy the tutorial files that we will be working with to your directory:
+
+    cp ~/files/* ./
+
+Lets see those files listed now:
+
+    ls
+
 
