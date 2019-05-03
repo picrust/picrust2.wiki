@@ -36,7 +36,18 @@ Lets look at each of these. First lets browse the metadata file using the simple
 With `less` you can go back to the terminal by typing `q`.
 This file contains the names of each of your samples within the first column and then other metadata about those samples in the other columns. Since these samples were collected from different mammals that is the metadata shown for each sample. How many samples are there?
 
-Ok, lets quickly look at the sequences. Note you can browse each by using up and down arrow keys or by typing the space bar.
+Ok, lets quickly look at the sequences. Note you can browse each by using up and down arrow keys or by typing the space bar. Take note of the odd sequence ids after the ">" symbol. (Fun fact these are md5sums of the actual sequences!). 
 
     less seqs.fna
 
+The next file is a bit tricky to view since it is a BIOM file which is binary encoded (not easily viewed with a plain text viewer). We can get a sense of what the first few columns and rows look like by using the following command:
+
+    biom head -i table.biom
+
+Notice, that the first column contains those same funky sequence ids. The additional columns represent different samples with the counts representing the number of reads within each of those samples. 
+
+We can get more information about the rest of the table using this command:
+
+    biom summarize-table -i table.biom
+
+Which sample has the highest sequencing depth?
