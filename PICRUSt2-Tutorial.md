@@ -60,16 +60,16 @@ Ok, lets actually start using PICRUSt!
 
 The input into this script is the `seqs.fna` file and the main output is `placed_seqs.tre` which is simply PICRUSt's reference tree with inserted reads from the input file. There are several extra options (that we could have left out): `--threads 2` indicates how many processors to use, `--intermediate placement_working` provides a directory name to place the temporary files created during this process, and `--print_cmds` indicates that it should show us the commands that it is running in the background. You can checkout the **details** link above for more information about this command. 
 
-### Run hidden-state prediction to get 16S copy numbers, E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)).
+### Step 2: Run hidden-state prediction to get 16S copy numbers, E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)).
 
 Note that NSTI values will be added to the 16S prediction table (since the ```-n``` option was given).
 
 ```
-hsp.py -i 16S -t placed_seqs.tre -o 16S_predicted.tsv -p 1 -n
+hsp.py -i 16S -t placed_seqs.tre -o 16S_predicted.tsv -p 2 -n
 
-hsp.py -i EC -t placed_seqs.tre -o EC_predicted.tsv -p 1
+hsp.py -i EC -t placed_seqs.tre -o EC_predicted.tsv -p 2
 
-hsp.py -i KO -t placed_seqs.tre -o KO_predicted.tsv -p 1
+hsp.py -i KO -t placed_seqs.tre -o KO_predicted.tsv -p 2
 ```
 
 ### Predict E.C. and KO abundances in sequencing samples (adjusts gene family abundances by 16S sequence abundance) ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
