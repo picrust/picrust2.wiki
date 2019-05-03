@@ -72,28 +72,21 @@ hsp.py -i EC -t placed_seqs.tre -o EC_predicted.tsv -p 2 -m pic
 hsp.py -i KO -t placed_seqs.tre -o KO_predicted.tsv -p 2 -m pic
 ```
 
-**Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest. However, we recommend that in practice users use the ```mp``` method (~54 min on 1 thread for this example).**
+**Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest and cuts our waiting time in half. However, we recommend that in practice users use the ```mp``` method.**
+
+While waiting, you can check out the **details** link above for this command. 
 
 ### Step 3: Predict E.C. and KO abundances in sequencing samples and also adjust gene family abundances by 16S sequence abundance ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
 
 ```
 metagenome_pipeline.py -i study_seqs.biom -m 16S_predicted.tsv -f EC_predicted.tsv -p 2 -o EC_metagenome_out
 
-
-metagenome_pipeline.py -i study_seqs.biom \
-                       -m 16S_predicted.tsv \
-                       -f KO_predicted.tsv \
-                       -p 2 \
-                       -o KO_metagenome_out
 ```
 
 ### Step4: Infer MetaCyc pathway abundances and coverages based on predicted E.C. number abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances))
 
 ```
-pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv \
-                    -o pathways_out \
-                    --intermediate pathways_working \
-                    -p 2
+pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv -o pathways_out --intermediate pathways_working -p 2
 ```
 
 ### Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions))
