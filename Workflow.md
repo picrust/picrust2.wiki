@@ -34,14 +34,12 @@ hsp.py -i KO -t placed_seqs.tre -o KO_predicted.tsv -p 1
 metagenome_pipeline.py -i study_seqs.biom \
                        -m 16S_predicted.tsv \
                        -f EC_predicted.tsv \
-                       -p 1 \
                        -o EC_metagenome_out
 
 
 metagenome_pipeline.py -i study_seqs.biom \
                        -m 16S_predicted.tsv \
                        -f KO_predicted.tsv \
-                       -p 1 \
                        -o KO_metagenome_out
 ```
 
