@@ -56,7 +56,7 @@ Ok, lets actually start using PICRUSt!
 
 ### STEP 1: Place amplicon sequence variants (or OTUs) into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
 
-    place_seqs.py -s seqs.fna -o placed_seqs.tre --threads 2 --print-cmds
+    place_seqs.py -s seqs.fna -o placed_seqs.tre --threads 2 --print_cmds
 
 The input into this script is the `seqs.fna` file and the main output is `placed_seqs.tre` which is simply PICRUSt's reference tree with inserted reads from the input file. There are extra options (that we could have left out): `--threads 2` indicates how many processors to use, and `--print_cmds` indicates that it should show us the commands that it is running in the background. You can checkout the **details** link above for more information about this command. 
 
