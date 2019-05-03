@@ -25,7 +25,7 @@ Lets see those files listed now:
 
 You will see three files listed:
 
-*metadata.tsv
-*seqs.fna
-*table.biom
+* metadata.tsv
+* seqs.fna
+* table.biom
 
