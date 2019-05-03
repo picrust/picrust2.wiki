@@ -107,3 +107,10 @@ add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv -m EC -o EC
 add_descriptions.py -i pathways_out/path_abun_unstrat.tsv -m METACYC -o pathways_out/path_abun_unstrat_descrip.tsv
 ```
 This adds function descriptions for EC and pathways directly into the table for easier investigation.
+
+That is it! You have completed the PICRUSt tutorial! 
+
+Optional: Try looking at your PICRUSt output in STAMP.
+1: Install STAMP on your own computer
+2: Download the files `path_abun_unstrat_descrip.tsv` and `metadata.tsv` to your own computer.
+3: Start up STAMP and load in the `path_abun_unstrat_descrip.tsv` as the **Profile File**, and the `metadata.tsv` file as the **Group metadata file**.
