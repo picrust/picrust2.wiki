@@ -11,4 +11,8 @@ Now move into your newly created directory:
 
     cd <your_name>
 
+PICRUSt2 has already been installed, but you need to activate it before we can start to use it:
+
+    conda activate picrust2
+
 
