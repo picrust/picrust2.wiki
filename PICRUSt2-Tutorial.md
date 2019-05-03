@@ -1,23 +1,16 @@
 This tutorial will guide you through using PICRUSt2 on a practice dataset. 
-First, login into the server called vulcan and enter the password given in class when prompted:
 
-    ssh workshop@vulcan.pharmacology.dal.ca
+You will need to install picrust2 first, before proceeding. 
 
-Since everyone is logging in with the same account you need to make a directory just for your work. Replace <your_name> with your first or last name (no spaces please):
-
-    mkdir <your_name>
-
-Now move into your newly created directory:
-
-    cd <your_name>
-
-PICRUSt2 has already been installed, but you need to activate it before we can start to use it:
+Ensure that the PICRUSt2 environment is active:
 
     conda activate picrust2
 
 Now copy the tutorial files that we will be working with to your directory:
 
-    cp ~/files/* ./
+    wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/seqs.fna
+    wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/table.biom
+    wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/metadata.tsv
 
 Lets see those files listed now:
 
