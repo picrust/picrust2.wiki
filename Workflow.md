@@ -4,15 +4,14 @@ Note that you can type the option ```-h``` to get a description of each below sc
 
 ### The entire pipeline can be run with this command ([details](https://github.com/picrust/picrust2/wiki/Full-pipeline-script)):
 ```
-picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline \
-                     --threads 1
+picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline -p 1
 ```
 
 If you would like to run each step individually you can also do that using the below commands. Using these commands is useful when you're running into problems using ```picrust2_pipeline.py``` and want to isolate an issue or if you only want to re-run part of the PICRUSt2 pipeline.
 
 ### Place amplicon sequence variants (or OTUs) into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
 ```
-place_seqs.py -s study_seqs.fna -o placed_seqs.tre --threads 1 \
+place_seqs.py -s study_seqs.fna -o placed_seqs.tre -p 1 \
               --intermediate placement_working
 ```
 
