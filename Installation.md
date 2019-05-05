@@ -18,9 +18,9 @@ source activate picrust2
 
 Download the source tarball, untar, and move into directory. You can check that you are downloading the latest release here: https://github.com/picrust/picrust2/releases
 ```
-wget https://github.com/picrust/picrust2/archive/v2.1.2-b.tar.gz
-tar xvzf  v2.1.2-b.tar.gz
-cd picrust2-2.1.2-b/
+wget https://github.com/picrust/picrust2/archive/v2.1.3-b.tar.gz
+tar xvzf  v2.1.3-b.tar.gz
+cd picrust2-2.1.3-b/
 ```
 
 Create and activate the environment (with requirements) and then install PICRUSt2 with pip.
