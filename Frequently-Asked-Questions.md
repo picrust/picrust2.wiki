@@ -5,7 +5,7 @@
 * [How can I get a breakdown of which ASVs are contributing to specific functions?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-get-a-breakdown-of-which-asvs-are-contributing-to-specific-functions)
 
 ### Errors and Warnings
-* [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 1 -n -o /tmp/picrust2_out/16S_predicted -m mp](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-this-error-error-running-this-command-hsppy--i-16s--t-tmpplaced_seqstre--p-1--n--o-tmppicrust2_out16s_predicted--m-mp)
+* [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 2 -n -o /tmp/picrust2_out/16S_predicted -m mp](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-this-error-error-running-this-command-hsppy--i-16s--t-tmpplaced_seqstre--p-2--n--o-tmppicrust2_out16s_predicted--m-mp)
 
 * [Is this message something to worry about: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-this-message-something-to-worry-about-pendingdeprecationwarning-the-matrix-subclass-is-not-the-recommended-way-to-represent-matrices-or-deal-with-linear-algebra)
 
@@ -42,7 +42,7 @@ A different approach would be to look at the predicted genomes of ASVs generated
 
 ## Errors and Warnings
 
-### How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 1 -n -o /tmp/picrust2_out/16S_predicted -m mp
+### How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 2 -n -o /tmp/picrust2_out/16S_predicted -m mp
 
 If no further error messages are provided then you can try re-running your command with 1 processor. Currently there is an issue where parallelized steps of the PICRUSt2 pipeline are not properly reporting clear error messages. Running these steps with the setting "--threads 1" does enable useful error messages to be returned.
 
