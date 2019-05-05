@@ -13,7 +13,7 @@ hsp.py -i KO -t placed_seqs.tre -o KO_predicted -p 1
 
 The input arguments and options are:
 * ```-t TREEFILE```: Newick tree with study sequences placed amongst reference sequences.
-* ```-i TRAIT_OPTION```: Which default pre-calculated count table to use (one of '16S', 'COG', 'EC', 'KO', 'PFAM', 'TIGRFAM')
+* ```-i TRAIT_OPTION```: Which default pre-calculated count table to use (one of '16S', 'COG', 'EC', 'KO', 'PFAM', 'TIGRFAM', 'PHENO')
 * ```-o OUTPUT```: Named of output file containing predicted counts.
 * ```--observed_trait_table TRAIT_COUNTFILE```: Trait file to use if a non-default file is needed (most users should use one of the default trait options above).
 * ```-m METHOD```: Hidden-state prediction method to use, which needs to be one of: maximum parsimony (```mp```), empirical probabilities (```emp_prob```), subtree averaging (```subtree_average```), phylogenetic independent contrast (```pic```), or squared-change parsimony (```scp```).
