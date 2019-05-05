@@ -7,8 +7,7 @@ The standard pipeline will generate metagenome predictions for 16S rRNA gene dat
 The below command will run the full default pipeline on the two input files. EC number and KO metagenomes are predicted as well as MetaCyc pathway abundances and coverages predicted based on the predicted EC number abundances. The nearest-sequenced taxon index (NSTI) will be calculated for each input ASV and by default any ASVs with NSTI > 2 will be excluded from the output by default. Stratified output will only be calculated when the ```--stratified``` option is set, which can greatly increase run-time.
 
 ```
-picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline \
-                     --threads 1
+picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline -p 1
 ```
 
 All of the output files produced by the pipeline (including intermediate files, which can be useful for troubleshooting issues), will be output in ```picrust2_out_pipeline```. Note that these are the default outputs, but if you specify different functional databases or custom reference databases (e.g. non-16S amplicon reference data) then the output will differ.
@@ -32,7 +31,7 @@ All of the output files produced by the pipeline (including intermediate files, 
 
 * ```-o``` PATH - Output folder
 
-* ```--threads``` INT - Number of threads to use (default: 1).
+* ```-p INT```: Number of processes to run in parallel.
 
 * ```--ref_dir DIRECTORY```: Argument specifying non-default reference files to use for sequence placement. There are four expected files in this directory (see below).
 
