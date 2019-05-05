@@ -3,7 +3,7 @@ PICRUSt2 wraps [HMMER](http://hmmer.org/) to place study sequences into a refere
 **Note that your input study sequences need to be on the positive strand!**
 
 ```
-place_seqs.py -s study_seqs.fna -o placed_seqs.tre --threads 1 --intermediate placement_working
+place_seqs.py -s study_seqs.fna -o placed_seqs.tre -p 1 --intermediate placement_working
 ```
 
 The script takes these arguments/options:
@@ -12,7 +12,7 @@ The script takes these arguments/options:
 * ```--ref_dir DIRECTORY```: Argument specifying non-default reference files to use for sequence placement. There are four expected files in this directory (see below).
 * ```-t TREEFILE```: reference tree to use. which is made from the specified reference multiple-sequence alignment (default: default_files/prokaryotic/reference.tre).
 * ```-o TREEFILE```: Output tree with placed study sequences.
-* ```--threads INT```: Number of threads to use.
+* ```-p INT```: Number of processes to run in parallel.
 * ```--intermediate```: Option to specify a folder where intermediate files will be written (otherwise they will not be kept).
 * ```--print_cmds```: Option to specify that wrapped commands will be printed to screen (useful for troubleshooting!).
 
