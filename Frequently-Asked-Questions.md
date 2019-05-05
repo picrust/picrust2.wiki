@@ -1,5 +1,10 @@
 # Questions
 
+### General
+
+* [How can I get a breakdown of which ASVs are contributing to specific functions?]()
+
+
 ### Errors and Warnings
 * [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 1 -n -o /tmp/picrust2_out/16S_predicted -m mp](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-this-error-error-running-this-command-hsppy--i-16s--t-tmpplaced_seqstre--p-1--n--o-tmppicrust2_out16s_predicted--m-mp)
 
@@ -26,6 +31,12 @@
 * [How do I install and run the PICRUSt2 QIIME2 plugin?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-install-and-run-the-picrust2-qiime2-plugin)
 
 # Answers
+
+## General
+
+### How can I get a breakdown of which ASVs are contributing to specific functions?
+
+In PICRUSt1 this was done with the ```metagenome_contributions.py``` script. In PICRUSt2 you will want to generate the stratified output to see these contributions. This will create a table with columns for both functions (e.g. KOs, ECs, pathways) and sequences (i.e. ASVs) along with the abundance within each sample. This stratified output will be produced when the ```--stratified``` option is set with ```picrust2_pipeline.py```. Note that this option can result in very high memory usage depending on the number of ASVs and samples due to the huge tables that can result.
 
 ## Errors and Warnings
 
