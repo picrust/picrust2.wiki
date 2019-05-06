@@ -4,7 +4,7 @@
 
 * [How can I get a breakdown of which ASVs are contributing to specific functions?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-get-a-breakdown-of-which-asvs-are-contributing-to-specific-functions)
 
-* [How can I restrict a FASTA file to be the first field per line?]()
+* [How can I restrict a FASTA file to be the first field per line?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-restrict-a-fasta-file-to-be-the-first-field-per-line)
 
 ### Errors and Warnings
 * [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 2 -n -o /tmp/picrust2_out/16S_predicted -m mp](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-this-error-error-running-this-command-hsppy--i-16s--t-tmpplaced_seqstre--p-2--n--o-tmppicrust2_out16s_predicted--m-mp)
