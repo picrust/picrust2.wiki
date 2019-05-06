@@ -60,7 +60,8 @@ AGAGTGAACCA
 AGGGACAGAAT
 ```
 
-You can use ```awk``` to parse FASTA files this way:
+You can use ```awk``` to parse FASTA files this way:  
+
 ```awk '{print $1 }' FASTA_IN > FASTA_OUT```
 
 Where FASTA_IN and FASTA_OUT are the names of the input and output FASTA files.
