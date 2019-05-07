@@ -15,7 +15,7 @@
   * [Generate metagenome predictions](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#generate-metagenome-predictions)
   * [Pathway-level inference](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#pathway-level-inference)
   * [Add functional descriptions](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#add-functional-descriptions)
-* [Downstream visualization and analysis](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#optional-visualize-the-picrust2-output-in-stamp
+* [Optionally visualize the PICRUSt2 output in STAMP](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#optional-visualize-the-picrust2-output-in-stamp
 )
 
 ## Background
@@ -240,15 +240,15 @@ database. The ```place_seqs.py``` script performs this step, which specifically:
 * Output a treefile with the most likely placement for each ASV as the new tips with [GAPPA](https://github.com/lczech/gappa).
 
 
-You can run these steps with this command:
+You can run these steps with this command (1 minute and 13.8 GB of RAM on 1 processor):
 ```
-place_seqs.py -s seqs.fna -o out.tre -p 1 \
+place_seqs.py -s ../seqs.fna -o out.tre -p 1 \
               --intermediate intermediate/place_seqs
 ```
 
 The required input is the FASTA of the ASV sequences. The key output file is
 ```out.tre```, which is a tree in newick format of your study ASVs and
-reference 16S sequences.
+reference 16S sequences. If you do not have enough RAM to run this command locally you can simply download the expected ```out.tre``` output file [here]().
 
 There are extra options (that we could have left out):
 * `-p 1` indicates how many processors to use.
@@ -261,9 +261,10 @@ intermediate files in ```intermediate/place_seqs/```, which includes the
 JPLACE file (```intermediate/place_seqs/epa_out/epa_result.jplace```) of all
 potential placements per ASV in the tree.
 
+Note that in this case the output tree should be the same every time you run the command. However, **with larger datasets you can run into situations where a single ASV places equally well at many places in the reference tree. This can result in minor variation each time read placement is run meaning it may not be exactly reproducible.** We hope to resolve this issue in a future release.
+
 ### Hidden-state prediction of gene families
-There are numerous possible approaches for inferring what the _likely_ trait
-values
+There are numerous possible approaches for inferring what the _likely_ trait values
 
 Run hidden-state prediction to get 16S copy numbers, and EC number abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)).
 
