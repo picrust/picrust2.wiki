@@ -314,7 +314,7 @@ Take a look at the EC prediction tables with `less` as before.
 less -S EC_metagenome_out/pred_metagenome_unstrat.tsv
 ```
 
-You should see a table like:
+You should see a table like this:
 
 ```
 function        100CHE6KO       101CHE6WT       102CHE6WT       ...
