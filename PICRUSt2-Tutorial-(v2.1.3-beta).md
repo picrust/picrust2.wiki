@@ -386,4 +386,4 @@ stamp
 
 2: If you ran PICRUSt2 on a remote server you will need to download `path_abun_unstrat_descrip.tsv` and `metadata.tsv` to your own computer. You can use WinSCP (for Windows) or CyberDuck (for Mac).
 
-3: Start up STAMP and load in the `path_abun_unstrat_descrip.tsv` as the **Profile File**, and the `metadata.tsv` file as the **Group metadata file**.
+3: Start up STAMP and load in the `path_abun_unstrat_descrip.tsv` as the **Profile File**, and the `metadata.tsv` file as the **Group metadata file**. You can now explore the data overall with heatmaps and ordination tools like PCA or alternatively compare boxplots of the relative abundance of individual predicted pathways.
