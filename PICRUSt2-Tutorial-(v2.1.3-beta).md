@@ -76,7 +76,6 @@ conda create -n picrust2 -c bioconda -c conda-forge picrust2
 conda activate picrust2
 ```
 
-
 ## Tutorial dataset
 For this tutorial we will be looking at a dataset that was originally used in a
 project to determine whether knocking out
@@ -91,7 +90,7 @@ PeerJ](https://peerj.com/articles/5494/).
 
 ### Download data
 
-First, download, unzip, and enter the folder of tutorial files (you can use the [alternative link]() if needed):
+First, download, unzip, and enter the folder of tutorial files:
 ```
 wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S.zip
 unzip chemerin_16S.zip
