@@ -1,13 +1,12 @@
 # UNDER CONSTRUCTION
 
-## Table of Contents
-* [Installation]()
-  * [Minimum requirements to run full tutorial]()
-  * [Install with bioconda]()
 * [Background]()
   * [What is PICRUSt2?]()
   * [How should the PICRUSt2 output be interpreted]()
   * [How to cite PICRUSt2]()
+* [Installation]()
+  * [Minimum requirements to run full tutorial]()
+  * [Install with bioconda]()
 * [Tutorial dataset]()
   * [Download data]()
   * [Data pre-processing]()
@@ -18,23 +17,6 @@
   * [Pathway-level inference]()
   * [Add functional descriptions]()
 * [Downstream visualization and analysis]()
-
-## Installation
-
-### Minimum requirements to run full tutorial
-* Installing miniconda.
-* Note that this is just for Mac OS X and Linux systems (no Windows).
-* Mention RAM requirement and expected run-time (and that faster and options that require less RAM will be recommended throughout).
-* Also mention how users can figure out how much RAM and how many processors they have.
-
-If your computer does not meet the minimum requirements then you can still read through this tutorial for your understanding. However, when running your data you can instead run the [QIIME2 plugin of PICRUSt2](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial) and [use SEPP for read placement](https://github.com/picrust/picrust2/wiki/Swapping-in-SEPP-for-read-placement-with-q2-picrust2). Using this approach is much less memory intensive, but currently there are fewer options available for the QIIME2 plugin.
-
-### Install with bioconda
-The easiest way to install PICRUSt2 is with bioconda:
-```
-conda create -n picrust2 -c bioconda -c conda-forge picrust2
-conda activate picrust2
-```
 
 ## Background
 ### What is PICRUSt2
@@ -77,6 +59,24 @@ In addition, PICRUSt2 wraps a number of tools to generate functional predictions
 
 #### For pathway inference:
  * **MinPath** ([paper](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465), [website](http://omics.informatics.indiana.edu/MinPath/))
+
+## Installation
+
+### Minimum requirements to run full tutorial
+* Installing miniconda.
+* Note that this is just for Mac OS X and Linux systems (no Windows).
+* Mention RAM requirement and expected run-time (and that faster and options that require less RAM will be recommended throughout).
+* Also mention how users can figure out how much RAM and how many processors they have.
+
+If your computer does not meet the minimum requirements then you can still read through this tutorial for your understanding. However, when running your data you can instead run the [QIIME2 plugin of PICRUSt2](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial) and [use SEPP for read placement](https://github.com/picrust/picrust2/wiki/Swapping-in-SEPP-for-read-placement-with-q2-picrust2). Using this approach is much less memory intensive, but currently there are fewer options available for the QIIME2 plugin.
+
+### Install with bioconda
+The easiest way to install PICRUSt2 is with bioconda:
+```
+conda create -n picrust2 -c bioconda -c conda-forge picrust2
+conda activate picrust2
+```
+
 
 ## Tutorial dataset
 For this tutorial we will be looking at a dataset that was originally used in a
