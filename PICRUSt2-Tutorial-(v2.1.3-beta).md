@@ -62,17 +62,19 @@ In addition, PICRUSt2 wraps a number of tools to generate functional predictions
 ## Installation
 
 ### Minimum requirements to run full tutorial
-* Installing miniconda.
-* Note that this is just for Mac OS X and Linux systems (no Windows).
-* Mention RAM requirement and expected run-time (and that faster and options that require less RAM will be recommended throughout).
-* Also mention how users can figure out how much RAM and how many processors they have.
 
-If your computer does not meet the minimum requirements then you can still read through this tutorial for your understanding. However, when running your data you can instead run the [QIIME2 plugin of PICRUSt2](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial) and [use SEPP for read placement](https://github.com/picrust/picrust2/wiki/Swapping-in-SEPP-for-read-placement-with-q2-picrust2). Using this approach is much less memory intensive, but currently there are fewer options available for the QIIME2 plugin.
+PICRUSt2 is only available for Mac OS X and Linux systems (not for Windows). Before running the installation commands below you will need to [install Miniconda](https://docs.conda.io/en/latest/miniconda.html).
+
+To run this tutorial you will need at least 16 GB of RAM, however you can still run through most of this tutorial with less RAM. The key memory-intensive step is the read placement, which you can avoid by simply downloading the expected output file and proceeding with the tutorial. When running your data you can run the [QIIME2 plugin of PICRUSt2](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial) and [use SEPP for read placement](https://github.com/picrust/picrust2/wiki/Swapping-in-SEPP-for-read-placement-with-q2-picrust2). Using this approach is much less memory intensive, but currently there are fewer options available for the QIIME2 plugin.
 
 ### Install with bioconda
-The easiest way to install PICRUSt2 is with bioconda:
+The easiest way to install PICRUSt2 is with bioconda, which will install a new environment which contains all the software needed to run PICRUSt2.
 ```
 conda create -n picrust2 -c bioconda -c conda-forge picrust2
+```
+
+When using ```conda``` you need to specifically activate environments to use them:
+```
 conda activate picrust2
 ```
 
@@ -104,30 +106,7 @@ seqs.fna
 table.biom
 ```
 
-These files are processed datafiles rather than raw reads. We can browse the
-metadata file using the simple text viewer `less`.
-
-```
-less metadata.tsv
-```
-
-You should see this:
-```
-SampleID        Facility        Genotype
-100CHE6KO       PaloAlto        KO
-101CHE6WT       PaloAlto        WT
-102CHE6WT       PaloAlto        WT
-103CHE6KO       PaloAlto        KO
-...
-```
-
-With `less` you can go back to the terminal by typing `q`.
-This file contains the names of each of your samples within the first column
-and then other metadata about those samples in the other columns. Since these
-samples were collected from different mice that is the metadata shown for each
-sample.
-
-We can also take a look at the input FASTA file with `less`.
+These files are processed datafiles rather than raw reads. We can take a look at the input FASTA file with `less` (note that with `less` you can go back to the terminal by typing `q`).
 ```
 less seqs.fna
 ```
@@ -263,45 +242,100 @@ potential placements per ASV in the tree.
 Note that in this case the output tree should be the same every time you run the command. However, **with larger datasets you can run into situations where a single ASV places equally well at many places in the reference tree. This can result in minor variation each time read placement is run meaning it may not be exactly reproducible.** We hope to resolve this issue in a future release.
 
 ### Hidden-state prediction of gene families
-There are numerous possible approaches for inferring what the _likely_ trait values
+There are many approaches for inferring what the _likely_ trait values are for unknown lineages on a phylogenetic tree. PICRUSt2 uses the approaches implemented in the [castor R package](https://cran.r-project.org/package=castor). The script ```hsp.py``` runs this step in PICRUSt2 (see [details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)), which by default will run maximum parsimony. This script predicts the missing genome for each ASV, i.e. it predicts the copy number of gene families for each ASV. Predictions for several gene family databases are possible, but we will restrict predictions to the EC number database to save time. **Note that most users will likely also want to predict KEGG orthologs as well.** We will also predict the copy number of 16S rRNA gene sequences per ASV for reasons that will become clear at the next step!
 
-Run hidden-state prediction to get 16S copy numbers, and EC number abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)).
+The script ```hsp.py``` can also output the nearest-sequenced taxon index (NSTI) values for each ASV (specified by the ```-n``` option), which correspond to the branch length in the tree from the placed ASV to the nearest reference 16S sequence. This metric is a rough guide for how similar an ASV is to an existing reference sequence. Predictions are more accurate for ASVs that have well-characterized close relatives.
 
-Note that NSTI values will be added to the 16S prediction table (since the ```-n``` option was specified).
+Run ```hsp.py```, which will take 4 min and 1 GB of RAM on 1 processor with this dataset. **Note that if you see a "FutureWarning" you can ignore that message.**
+```
+hsp.py -i 16S -t out.tre -o marker_predicted_and_nsti.tsv -p 1 -n
+
+hsp.py -i EC -t out.tre -o EC_predicted.tsv -p 1
+```
+
+The output files of these commands are ```marker_predicted_and_nsti.tsv``` ([download]()) and ```EC_predicted.tsv``` ([download]()). We can take a look at them using ```less -S``` (the `-S` option turns off line wrapping so it is easier to see):
 
 ```
-hsp.py -i 16S -t out.tre -o marker_predicted_and_nsti.tsv -p 1 -n -m pic
-
-hsp.py -i EC -t out.tre -o EC_predicted.tsv -p 1 -m pic
+less -S marker_predicted_and_nsti.tsv
 ```
 
-**Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest and cuts our waiting time in half. However, we recommend that in practice users use the maximum parsimony (```mp```) method.**
+You should see this:
+```
+sequence        16S_rRNA_Count  metadata_NSTI
+20e568023c10eaac834f1c110aacea18        1       0.008994
+23fe12a325dfefcdb23447f43b6b896e        1       0.047617
+288c8176059111c4c7fdfb0cd5afce64        4       0.44977799999999996
+2a45f0b7f68a35504402988bcb8eb7fe        1       0.000101
+343635a5abc8d3b1dbd2b305eb0efe32        4       0.5681
+...
+```
 
+The first column is the name of ASV, followed by the predicted number of 16S copies per ASVs, followed finally by the NSTI value per ASV. When testing several datasets we found that ASVs with a NSTI score above 2 are usually noise. It can be useful to take a look at the distribution of NSTI values for your ASVs to determine how well-characterized your community is overall and whether there are any outliers.
+
+If you take a look at ```EC_predicted.tsv``` you will see a similar table:
+```
+sequence        EC:1.1.1.1      EC:1.1.1.10     EC:1.1.1.100    ...
+20e568023c10eaac834f1c110aacea18        2       0       3    ...
+23fe12a325dfefcdb23447f43b6b896e        0       0       1    ...
+288c8176059111c4c7fdfb0cd5afce64        1       0       1    ...
+...
+```
+
+In this table the predicted copy number of all Enzyme Classification (EC) numbers is shown for each ASV. The NSTI values per ASV are not in this table since we did not specify the ```-n``` option. EC numbers are a type of gene family defined based on the chemical reactions they catalyze. For instance, EC:1.1.1.1 corresponds to [alcohol dehydrogenase](https://enzyme.expasy.org/EC/1.1.1.1). In this tutorial we are focusing on EC numbers since they can be used to infer MetaCyc pathway levels (see below).
 
 ### Generate metagenome predictions
-Predict E.C. in sequencing samples and also adjust gene family abundances by 16S sequence abundance ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
+In the last step we predicted the copy numbers of gene families for each ASV. This output alone can be useful; however, often users are more interested in the predicted gene families weighted by the relative abundance of ASVs in their community. In other words, they are interested in inferring the **metagenomes** of the communities. This output can be produced by plugging in the BIOM table of ASV abundances per samples that we downloaded at the beginning. There are two steps performed at this stage:
+
+* The is read depth per ASV is divided by the predicted 16S copy numbers. This is performed to help control for variation in 16S copy numbers across organisms, which can result in interpretation issues. For instance, imagine an organism with 5 identical copies of the 16S gene that is at the same absolute abundance as an organism with 1 16S gene. The ASV corresponding to the first organism would erroneously be inferred to be at higher relative abundance simply because this organism had more copies of the 16S gene.
+* The normalized ASV read depths per sample are multiplied by the predicted gene family copy numbers per ASV. 
+
+The `metagenome_pipeline.py` script will run these steps ([see details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction)), which should run in ~3 seconds:
 
 ```
-metagenome_pipeline.py -i table.biom -m 16S_predicted.tsv -f EC_predicted.tsv \
-                       -o EC_metagenome_out --strat_out
+metagenome_pipeline.py -i ../table.biom -m marker_predicted_and_nsti.tsv -f EC_predicted.tsv \
+                       -o EC_metagenome_out --strat_out 
 ```
 
-This command takes in our abundance BIOM table, corrects the abundances by the predicted 16S table predictions, and then outputs the predictions for all of the ECs for each sample. The `--strat_out` option indicates that we also want the stratified output file (taxa contributing to each function). All output files are within the `EC_metagenome_out` directory.
+In the above command the `--strat_out` option indicates that we also want the stratified output file (the ASVs contributing to each function). There are several output files created within the `EC_metagenome_out` directory:
+* _EC_metagenome_out/pred_metagenome_unstrat.tsv_ - overall EC number abundances per sample.
+* _EC_metagenome_out/pred_metagenome_strat.tsv_ - EC number abundances per sample stratified by the contributing ASVs.
+* _EC_metagenome_out/seqtab_norm.tsv_ - the ASV abundance table normalized by predicted 16S copy number.
+* _EC_metagenome_out/weighted_nsti.tsv_ - the mean NSTI value per sample (when taking into account the relative abundance of the ASVs). This file can be useful for identifying outlier samples in your dataset. In PICRUSt1 weighted NSTI values 
+< 0.06 and > 0.15 were suggested as good and high, respectively. The cut-offs can be useful for getting a ball-park of how your samples compare to other datasets, but a weighted NSTI score > 0.15 does not necessarily mean that the predictions are meaningless.
 
-Take a look at the EC predictions with `less` (the `-S` option just turns off line wrapping so it looks better):
+
+Take a look at the EC prediction tables with `less` as before.
 
 ```
 less -S EC_metagenome_out/pred_metagenome_unstrat.tsv
 ```
 
-Now look at the stratified output (notice the extra second column indicating which sequence contributes to each EC):
+You should see a table like:
 
 ```
-less -S EC_metagenome_out/pred_metagenome_strat.tsv
+function        100CHE6KO       101CHE6WT       102CHE6WT       ...
+EC:1.1.1.1      1432.0  1967.5  1408.5  ...
+EC:1.1.1.100    2034.0  2748.16 2443.5  ...
+EC:1.1.1.103    0.0     0.0     0.0     ...
 ```
+
+This table is similar to the ASV abundance table except that the rows are gene families rather than ASVs. **It is important to note that this output is not in relative abundance and even if you input a rarified BIOM table the columns of this table will not sum to the same number!**
+
+Now look at the stratified output:
+
+```
+function        sequence        100CHE6KO       101CHE6WT       ...
+EC:1.1.1.1      20e568023c10eaac834f1c110aacea18        52.0    1034.0  ...
+EC:1.1.1.1      288c8176059111c4c7fdfb0cd5afce64        25.5    22.5       ...
+EC:1.1.1.1      2a45f0b7f68a35504402988bcb8eb7fe        0.0     0.0       ...
+...
+```
+
+Notice the additional second column in this table that indicates which ASVs contributes to each EC. This output can be useful if you are interested in identifying which ASVs are the top contributors to a given function.
 
 ### Pathway-level inference
-Infer MetaCyc pathway abundances and coverages based on predicted E.C. number abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances))
+
+The last major step of the PICRUSt2 pipeline is to infer pathway-level abundances with `pathway_pipeline.py` ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances)). Infer MetaCyc pathway abundances and coverages based on predicted E.C. number abundances 
 
 ```
 pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_strat.tsv \
