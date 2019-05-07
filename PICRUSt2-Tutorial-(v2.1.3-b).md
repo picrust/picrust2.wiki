@@ -1,0 +1,338 @@
+# UNDER CONSTRUCTION
+
+## Table of Contents
+* [Installation]()
+  * [Minimum requirements to run full tutorial]()
+  * [Install with bioconda]()
+* [Background]()
+  * [What is PICRUSt2?]()
+  * [How should the PICRUSt2 output be interpreted]()
+  * [How to cite PICRUSt2]()
+* [Tutorial dataset]()
+  * [Download data]()
+  * [Data pre-processing]()
+* [PICRUSt2 pipeline]()
+  * [Place reads into reference tree]()
+  * [Hidden-state prediction of gene families]()
+  * [Generate metagenome predictions]()
+  * [Pathway-level inference]()
+  * [Add functional descriptions]()
+* [Downstream visualization and analysis]()
+
+## Installation
+
+### Minimum requirements to run full tutorial
+* Installing miniconda.
+* Note that this is just for Mac OS X and Linux systems (no Windows).
+* Mention RAM requirement and expected run-time (and that faster and options that require less RAM will be recommended throughout).
+* Also mention how users can figure out how much RAM and how many processors they have.
+
+If your computer does not meet the minimum requirements then you can still read through this tutorial for your understanding. However, when running your data you can instead run the [QIIME2 plugin of PICRUSt2](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial) and [use SEPP for read placement](https://github.com/picrust/picrust2/wiki/Swapping-in-SEPP-for-read-placement-with-q2-picrust2). Using this approach is much less memory intensive, but currently there are fewer options available for the QIIME2 plugin.
+
+### Install with bioconda
+The easiest way to install PICRUSt2 is with bioconda:
+```
+conda create -n picrust2 -c bioconda -c conda-forge picrust2
+conda activate picrust2
+```
+
+## Background
+### What is PICRUSt2
+PICRUSt2 (**P**hylogenetic **I**nvestigation of **C**ommunities by **R**econstruction of **U**nobserved **St**ates) is a software for predicting functional abundances based only on marker gene sequences.
+
+"Function" usually refers to gene families such as KEGG orthologs and Enzyme
+Classification numbers, but predictions can be made for any arbitrary trait.
+Similarly, predictions are typically based on 16S rRNA gene sequencing data,
+but other marker genes can also be used.
+
+The key steps of the PICRUSt2 pipeline are indicated in the below flowchart.
+
+[[images/PICRUSt2_flowchart.png]]
+
+In this tutorial example 16S rRNA gene sequencing data will be used to generate
+predictions for EC numbers and MetaCyc pathways.
+
+### How should the PICRUSt2 output be interpreted
+
+* There are many possible ways to analyze the output of PICRUSt2. However, no matter what approach you use it is important to keep in mind that the data is compositional. One typical approach is to convert the output tables to relative abundance.
+
+### How to cite PICRUSt2
+
+For now you can cite the [original PICRUSt paper](https://www.nature.com/articles/nbt.2676):
+
+Langille, MGI\*, Zaneveld, J\*, Caporaso, JG, McDonald, D, Knights, D, Reyes, JA,
+Clemente, JC, Burkepile, DE, Vega Thurber, RL, Knight, R, Beiko, RG,
+Huttenhower, C. 2013. **Predictive functional profiling of microbial communities
+using 16S rRNA marker gene sequences**. *Nature Biotechnology* 31:814-821 (*Joint first authors).
+
+In addition, PICRUSt2 wraps a number of tools to generate functional predictions from amplicon sequences. **If you use PICRUSt2 you also need to cite the below tools**.
+
+#### For phylogenetic placement of reads:
+* **HMMER** ([website](http://hmmer.org/))
+* **EPA-NG** ([paper](https://academic.oup.com/sysbio/advance-article/doi/10.1093/sysbio/syy054/5079844), [website](https://github.com/Pbdas/epa-ng))
+* **gappa** ([pre-print](https://www.biorxiv.org/content/early/2018/06/14/346353), [website](https://github.com/lczech/gappa)).
+
+#### For hidden state prediction:
+* **castor** ([paper](https://academic.oup.com/bioinformatics/article/34/6/1053/4582279), [website](https://cran.r-project.org/package=castor))
+
+#### For pathway inference:
+ * **MinPath** ([paper](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465), [website](http://omics.informatics.indiana.edu/MinPath/))
+
+## Tutorial dataset
+For this tutorial we will be looking at a dataset that was originally used in a
+project to determine whether knocking out
+the protein [chemerin](https://en.wikipedia.org/wiki/Chemerin) affects gut
+microbial composition. In this mapping file described below the genotypes of
+interest can be seen: wildtype (WT) and knockout (KO). Also of importance are
+the two source facilities: "PaloAlto" and "Dalhousie".
+
+**Note that this dataset has been greatly simplified for this demonstration.**
+For more details on this dataset check out the [publication in
+PeerJ](https://peerj.com/articles/5494/).
+
+### Download data
+
+First, download the required files:
+```
+wget X/metadata.tsv -O metadata.tsv
+wget X/table.biom -O table.biom
+wget X/seqs.fna -O seqs.fna
+```
+
+These files are processed datafiles rather than raw reads. We can browse the
+metadata file using the simple text viewer `less`.
+
+```
+less metadata.tsv
+```
+
+You should see this:
+```
+SampleID        Facility        Genotype
+100CHE6KO       PaloAlto        KO
+101CHE6WT       PaloAlto        WT
+102CHE6WT       PaloAlto        WT
+103CHE6KO       PaloAlto        KO
+...
+```
+
+With `less` you can go back to the terminal by typing `q`.
+This file contains the names of each of your samples within the first column
+and then other metadata about those samples in the other columns. Since these
+samples were collected from different mice that is the metadata shown for each
+sample.
+
+We can also take a look at the input FASTA file with `less`.
+```
+less seqs.fna
+```
+
+You should see:
+```
+>86681c8e9c64b6683071cf185f9e3419
+CGGGCTCAAACGGGGAGTGACTCAGGCAGAGACGCCTGTTTCCCACGGGACACTCCCCGAGGTGCTGCATGGTTGTCGTC
+AGCTCGTGCCGTGAGGTGTCGGCTTAAGTGCCATAACGAGCGCAACCCCCGCGTGCAGTTGCTAACAGATAACGCTGAGG
+ACTCTGCACGGACTGCCGGCGCAAGCCGCGAGGAAGGCGGGGATGACGTCAAATCAGCACGGCCCTTACGTCCGGGGCGA
+CACACGTGTTACAATGGGTGGTACAGCGGGAAGCCAGGCGGCGACGCCGAGCGGAACCCGAAATCCACTCTCAGTTCGGA
+TCGGAGTCTGCAACCCGACTCCGTGAAGCTGGATTCGCTAGTAATCGCGCATCAGCCATGGCGCGGTGAATACGTTCCCG
+>b7b02ffee9c9862f822c7fa87f055090
+AGGTCTTGACATCCAGTGCAAACCTAAGAGATTAGGTGTTCCCTTCGGGGACGCTGAGACAGGTGGTGCATGGCTGTCGT
+CAGCTCGTGTCGTGAGATGTTGGGTTAAGTCCCGCAACGAGCGCAACCCTTGTCATTAGTTGCCATCATTAAGTTGGGCA
+CTCTAATGAGACTGCCGGTGACAAACCGGAGGAAGGTGGGGATGACGTCAAGTCATCATGCCCCTTATGACCTGGGCTAC
+ACACGTGCTACAATGGACGGTACAACGAGAAGCGAACCTGCGAAGGCAAGCGGATCTCTTAAAGCCGTTCTCAGTTCGGA
+CTGTAGGCTGCAACTCGCCTACACGAAGCTGGAATCGCTAGTAATCGCGGATCAGCACGCCGCGGTGAATACGTTCCCGG
+...
+```
+
+This file contains the Amplicon Sequence Variants (ASVs) of 16S rRNA gene
+sequences found across the mouse stool samples. The id of each ASV is written
+on the lines starting with ">", so the id of the first sequence is
+"86681c8e9c64b6683071cf185f9e3419".
+
+These are the ids produced by the deblur
+denoising pipeline so the ids of your dataset may look very different depending
+on what pipeline you ran. For instance, this file could alternatively contain
+Operational Taxonomic Unit (OTU) sequences; PICRUSt2 is agnostic to which
+processing pipeline is used for 16S rRNA gene data. However, this file
+**should not contain raw (i.e. non-denoised/unclustered) read sequences**.
+In addition, the header-line for each sequence (lines starting with ">") should
+only contain the sequence id. If your file has additional information on each
+header-line following the sequence id [see here](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-restrict-a-fasta-file-to-be-the-first-field-per-line).
+
+The next file is a bit tricky to view since it is a BIOM file which is binary
+encoded (not easily viewed with a plain-text viewer). We can get a sense of
+what the first few columns and rows look like by using the following command:
+```
+biom head -i table.biom
+```
+
+You should see:
+```
+# Constructed from biom file
+#OTU ID	100CHE6KO	101CHE6WT	102CHE6WT	103CHE6KO	104CHE6KO
+86681c8e9c64b6683071cf185f9e3419	716.0	699.0	408.0	580.0	958.0
+b7b02ffee9c9862f822c7fa87f055090	51.0	98.0	96.0	91.0	223.0
+663baa27cddeac43b08f428e96650bf5	112.0	29.0	45.0	35.0	75.0
+abd40160e03332710641ee74b1b42816	0.0	0.0	0.0	0.0	0.0
+bac85f511e578b92b4a16264719bdb2d	56.0	4.0	63.0	131.0	90.0
+```
+
+Notice, that the first column ("#OTU ID") contains the ASV ids in the FASTA file above.
+**The first column of this table needs to match the ids in the FASTA file.**
+The additional columns represent different samples with the counts representing
+the number of reads within each of those samples. **Importantly, the input
+table should contain read counts rather than relative abundance.** You can
+input a rarefied table, but that is not required.
+
+We can get more information about the rest of the table using this command:
+```
+biom summarize-table -i table.biom
+```
+
+### Data pre-processing
+
+The input tutorial datafiles have already been pre-processed, but there are a
+few things you should keep in mind for your own data:
+
+* Depending on the pipeline you used to process your raw 16S data there may be many extremely rare ASVs found across your samples. Such rare ASVs typically only add noise to analyses (especially singletons - ASVs found only by 1 read in 1 sample) and should be removed. **Reducing the number of input ASVs will also make PICRUSt2 faster and less memory intensive.**
+
+* Similarly, it is important to check for any low-depth samples that should be removed. These can be identified based on the output of ```biom summarize-table``` above.
+
+* The best minimum cut-offs for excluding ASVs and samples varies by dataset since these cut-offs will differ depending on the overall read depth of your dataset.
+
+* There are many ways to filter a BIOM table, but one easy approach is using QIIME2, which is [described in one of the QIIME2 tutorials](https://docs.qiime2.org/2019.4/tutorials/filtering/#filtering-feature-tables).
+
+## PICRUSt2 pipeline
+Now that we have and understand the data we can run PICRUSt2!
+
+The easiest way to run PICRUSt2 is with the ```picrust2_pipeline.py``` script,
+which you can see [here](https://github.com/picrust/picrust2/wiki/Full-pipeline-script).
+This script automatically will run all of the steps that are described below.
+However, for the purposes of the tutorial we will run each step individually so
+that it is easier to follow.
+
+First make and enter a new folder for writing the PICRUSt2 output files.
+```
+mkdir picrust2_out_pipeline
+cd picrust2_out_pipeline
+```
+
+**When running the below commands you can swap in the number of available cores
+for the 1 in ```-p 1```, which will allow many steps to be run in parallel and
+speed up the pipeline.**
+
+### Place reads into reference tree
+
+The first step of PICRUSt2 is to insert your study ASVs into a reference tree ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement)). By default, this reference tree is
+based on 20,000 16S sequences from genomes in the Integrated Microbial Genomes
+database. The ```place_seqs.py``` script performs this step, which specifically:
+
+* Aligns your study ASVs with a multiple-sequence alignment of reference 16S sequences with [HMMER](http://hmmer.org/).
+
+* Find the most likely placements of your study ASVs in the reference tree with [EPA-NG](https://github.com/Pbdas/epa-ng).
+
+* Output a treefile with the most likely placement for each ASV as the new tips with [GAPPA](https://github.com/lczech/gappa).
+
+
+You can run these steps with this command:
+```
+place_seqs.py -s seqs.fna -o out.tre -p 1 \
+              --intermediate intermediate/place_seqs
+```
+
+The required input is the FASTA of the ASV sequences. The key output file is
+```out.tre```, which is a tree in newick format of your study ASVs and
+reference 16S sequences.
+
+There are extra options (that we could have left out):
+* `-p 1` indicates how many processors to use.
+* `--print_cmds` indicates that it should show us the commands that it is
+running in the background.
+* ```--intermediate intermediate/place_seqs``` indicates where intermediate files should be saved.
+Although only the most likely placement is output for each ASV the intermediate
+files can also be useful for **advanced users**. You can find these
+intermediate files in ```intermediate/place_seqs/```, which includes the
+JPLACE file (```intermediate/place_seqs/epa_out/epa_result.jplace```) of all
+potential placements per ASV in the tree.
+
+### Hidden-state prediction of gene families
+There are numerous possible approaches for inferring what the _likely_ trait
+values
+
+Run hidden-state prediction to get 16S copy numbers, and EC number abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)).
+
+Note that NSTI values will be added to the 16S prediction table (since the ```-n``` option was specified).
+
+```
+hsp.py -i 16S -t out.tre -o marker_predicted_and_nsti.tsv -p 1 -n -m pic
+
+hsp.py -i EC -t out.tre -o EC_predicted.tsv -p 1 -m pic
+```
+
+**Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest and cuts our waiting time in half. However, we recommend that in practice users use the maximum parsimony (```mp```) method.**
+
+
+### Generate metagenome predictions
+Predict E.C. in sequencing samples and also adjust gene family abundances by 16S sequence abundance ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
+
+```
+metagenome_pipeline.py -i table.biom -m 16S_predicted.tsv -f EC_predicted.tsv \
+                       -o EC_metagenome_out --strat_out
+```
+
+This command takes in our abundance BIOM table, corrects the abundances by the predicted 16S table predictions, and then outputs the predictions for all of the ECs for each sample. The `--strat_out` option indicates that we also want the stratified output file (taxa contributing to each function). All output files are within the `EC_metagenome_out` directory.
+
+Take a look at the EC predictions with `less` (the `-S` option just turns off line wrapping so it looks better):
+
+```
+less -S EC_metagenome_out/pred_metagenome_unstrat.tsv
+```
+
+Now look at the stratified output (notice the extra second column indicating which sequence contributes to each EC):
+
+```
+less -S EC_metagenome_out/pred_metagenome_strat.tsv
+```
+
+### Pathway-level inference
+Infer MetaCyc pathway abundances and coverages based on predicted E.C. number abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances))
+
+```
+pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_strat.tsv \
+                    -o pathways_out -p 1
+```
+
+This obtains MetaCyc pathways from the EC predictions using MinPath. Lots of information on the **details** link.
+
+
+### Add functional descriptions
+Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions))
+
+```
+add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv -m EC \
+                    -o EC_metagenome_out/pred_metagenome_unstrat_descrip.tsv
+
+add_descriptions.py -i pathways_out/path_abun_unstrat.tsv -m METACYC \
+                    -o pathways_out/path_abun_unstrat_descrip.tsv
+```
+
+This adds function descriptions for EC and pathways directly into the table for easier investigation.
+
+## Optional: Visualize the PICRUSt2 output in STAMP.
+1: Install STAMP (this has to be installed on a local machine, not a server since it has a graphical interface)
+* Windows: [Download](https://github.com/dparks1134/STAMP/releases/download/v2.1.3/STAMP_2_1_3.exe) and install.
+* Mac or Linux:
+
+```
+conda deactivate
+conda install -c bioconda stamp
+```
+
+Then simply type the following to start:
+```
+stamp
+```
+
+2: If you ran PICRUSt2 on a remote server you will need to download `path_abun_unstrat_descrip.tsv` and `metadata.tsv` to your own computer. You can use WinSCP (for Windows) or CyberDuck (for Mac).
+
+3: Start up STAMP and load in the `path_abun_unstrat_descrip.tsv` as the **Profile File**, and the `metadata.tsv` file as the **Group metadata file**.
