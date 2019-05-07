@@ -26,7 +26,7 @@ cd picrust2-2.1.3-b/
 Create and activate the environment (with requirements) and then install PICRUSt2 with pip.
 ```
 conda env create -f  picrust2-env.yaml
-source activate picrust2
+conda activate picrust2
 pip install --editable .
 ```
 
