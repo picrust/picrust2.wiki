@@ -1,21 +1,22 @@
 # UNDER CONSTRUCTION
 
-* [Background]()
-  * [How to interpret PICRUSt2 output]()
-  * [How to cite PICRUSt2]()
-* [Installation]()
-  * [Minimum requirements to run full tutorial]()
-  * [Install with bioconda]()
-* [Tutorial dataset]()
-  * [Download data]()
-  * [Data pre-processing]()
-* [PICRUSt2 pipeline]()
-  * [Place reads into reference tree]()
-  * [Hidden-state prediction of gene families]()
-  * [Generate metagenome predictions]()
-  * [Pathway-level inference]()
-  * [Add functional descriptions]()
-* [Downstream visualization and analysis]()
+* [Background](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#background)
+  * [How to interpret PICRUSt2 output](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#how-to-interpret-picrust2-output)
+  * [How to cite PICRUSt2](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#how-to-cite-picrust2)
+* [Installation](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#installation)
+  * [Minimum requirements to run full tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#minimum-requirements-to-run-full-tutorial)
+  * [Install with bioconda](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#install-with-bioconda)
+* [Tutorial dataset](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#tutorial-dataset)
+  * [Download data](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#download-data)
+  * [Data pre-processing](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#data-pre-processing)
+* [PICRUSt2 pipeline](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#picrust2-pipeline)
+  * [Place reads into reference tree](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#place-reads-into-reference-tree)
+  * [Hidden-state prediction of gene families](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#hidden-state-prediction-of-gene-families)
+  * [Generate metagenome predictions](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#generate-metagenome-predictions)
+  * [Pathway-level inference](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#pathway-level-inference)
+  * [Add functional descriptions](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#add-functional-descriptions)
+* [Downstream visualization and analysis](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#optional-visualize-the-picrust2-output-in-stamp
+)
 
 ## Background
 PICRUSt2 (**P**hylogenetic **I**nvestigation of **C**ommunities by **R**econstruction of **U**nobserved **St**ates) is a software for predicting functional abundances based only on marker gene sequences.
