@@ -15,7 +15,7 @@
   * [Generate metagenome predictions](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#generate-metagenome-predictions)
   * [Pathway-level inference](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#pathway-level-inference)
   * [Add functional descriptions](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#add-functional-descriptions)
-* [Optionally visualize the PICRUSt2 output in STAMP](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#optional-visualize-the-picrust2-output-in-stamp
+* [Optionally visualize the PICRUSt2 output in STAMP](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#optionally-visualize-the-picrust2-output-in-stamp
 )
 
 ## Background
@@ -363,7 +363,7 @@ add_descriptions.py -i pathways_out/path_abun_unstrat.tsv -m METACYC \
 
 Note that the mapping of function ids to descriptions can also be found in the files within this folder of the PICRUSt2 repository: ```picrust2/picrust2/default_files/description_mapfiles/```.
 
-## Optional: Visualize the PICRUSt2 output in STAMP.
+## Optionally visualize the PICRUSt2 output in STAMP.
 1: Install STAMP (this has to be installed on a local machine, not a server since it has a graphical interface)
 * Windows: [Download](https://github.com/dparks1134/STAMP/releases/download/v2.1.3/STAMP_2_1_3.exe) and install.
 * Mac or Linux:
