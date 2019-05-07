@@ -1,7 +1,7 @@
 # UNDER CONSTRUCTION
 
 * [Background]()
-  * [How should the PICRUSt2 output be interpreted]()
+  * [How to interpret PICRUSt2 output]()
   * [How to cite PICRUSt2]()
 * [Installation]()
   * [Minimum requirements to run full tutorial]()
@@ -32,7 +32,7 @@ The key steps of the PICRUSt2 pipeline are indicated in the below flowchart.
 In this tutorial example 16S rRNA gene sequencing data will be used to generate
 predictions for EC numbers and MetaCyc pathways.
 
-### How should the PICRUSt2 output be interpreted
+### How to interpret PICRUSt2 output
 
 * There are many possible ways to analyze the output of PICRUSt2. However, no matter what approach you use it is important to keep in mind that the data is compositional. One typical approach is to convert the output tables to relative abundance.
 
