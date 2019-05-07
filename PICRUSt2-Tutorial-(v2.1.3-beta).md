@@ -297,10 +297,10 @@ metagenome_pipeline.py -i ../table.biom -m marker_predicted_and_nsti.tsv -f EC_p
 ```
 
 In the above command the `--strat_out` option indicates that we also want the stratified output file (the ASVs contributing to each function). There are several output files created within the `EC_metagenome_out` directory:
-* _EC_metagenome_out/pred_metagenome_unstrat.tsv_ - overall EC number abundances per sample.
-* _EC_metagenome_out/pred_metagenome_strat.tsv_ - EC number abundances per sample stratified by the contributing ASVs.
-* _EC_metagenome_out/seqtab_norm.tsv_ - the ASV abundance table normalized by predicted 16S copy number.
-* _EC_metagenome_out/weighted_nsti.tsv_ - the mean NSTI value per sample (when taking into account the relative abundance of the ASVs). This file can be useful for identifying outlier samples in your dataset. In PICRUSt1 weighted NSTI values 
+* `EC_metagenome_out/pred_metagenome_unstrat.tsv` - overall EC number abundances per sample.
+* `EC_metagenome_out/pred_metagenome_strat.tsv` - EC number abundances per sample stratified by the contributing ASVs.
+* `EC_metagenome_out/seqtab_norm.tsv` - the ASV abundance table normalized by predicted 16S copy number.
+* `EC_metagenome_out/weighted_nsti.tsv` - the mean NSTI value per sample (when taking into account the relative abundance of the ASVs). This file can be useful for identifying outlier samples in your dataset. In PICRUSt1 weighted NSTI values 
 < 0.06 and > 0.15 were suggested as good and high, respectively. The cut-offs can be useful for getting a ball-park of how your samples compare to other datasets, but a weighted NSTI score > 0.15 does not necessarily mean that the predictions are meaningless.
 
 
