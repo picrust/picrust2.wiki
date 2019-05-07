@@ -90,11 +90,18 @@ PeerJ](https://peerj.com/articles/5494/).
 
 ### Download data
 
-First, download the required files:
+First, download, unzip, and enter the folder of tutorial files (you can use the [alternative link]() if needed):
 ```
-wget X/metadata.tsv -O metadata.tsv
-wget X/table.biom -O table.biom
-wget X/seqs.fna -O seqs.fna
+wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S.zip
+unzip chemerin_16S.zip
+cd chemerin_16S
+```
+
+You should see the three files below when you type ```ls -1```:
+```
+metadata.tsv
+seqs.fna
+table.biom
 ```
 
 These files are processed datafiles rather than raw reads. We can browse the
