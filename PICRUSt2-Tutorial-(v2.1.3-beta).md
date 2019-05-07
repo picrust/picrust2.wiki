@@ -41,9 +41,9 @@ predictions for EC numbers and MetaCyc pathways.
 
 For now you can cite the [original PICRUSt paper](https://www.nature.com/articles/nbt.2676):
 
-Langille, MGI\*, Zaneveld, J\*, Caporaso, JG, McDonald, D, Knights, D, Reyes, JA,
-Clemente, JC, Burkepile, DE, Vega Thurber, RL, Knight, R, Beiko, RG,
-Huttenhower, C. 2013. **Predictive functional profiling of microbial communities
+Langille MGI\*, Zaneveld J\*, Caporaso JG, McDonald D, Knights D, Reyes JA,
+Clemente JC, Burkepile DE, Vega Thurber RL, Knight R, Beiko RG,
+Huttenhower C. 2013. **Predictive functional profiling of microbial communities
 using 16S rRNA marker gene sequences**. *Nature Biotechnology* 31:814-821 (*Joint first authors).
 
 In addition, PICRUSt2 wraps a number of tools to generate functional predictions from amplicon sequences. **If you use PICRUSt2 you also need to cite the below tools**.
