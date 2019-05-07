@@ -1,7 +1,6 @@
 # UNDER CONSTRUCTION
 
 * [Background]()
-  * [What is PICRUSt2?]()
   * [How should the PICRUSt2 output be interpreted]()
   * [How to cite PICRUSt2]()
 * [Installation]()
@@ -19,7 +18,6 @@
 * [Downstream visualization and analysis]()
 
 ## Background
-### What is PICRUSt2
 PICRUSt2 (**P**hylogenetic **I**nvestigation of **C**ommunities by **R**econstruction of **U**nobserved **St**ates) is a software for predicting functional abundances based only on marker gene sequences.
 
 "Function" usually refers to gene families such as KEGG orthologs and Enzyme
