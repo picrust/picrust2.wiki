@@ -368,6 +368,8 @@ add_descriptions.py -i pathways_out/path_abun_unstrat.tsv -m METACYC \
 Note that the mapping of function ids to descriptions can also be found in the files within this folder of the PICRUSt2 repository: ```picrust2/picrust2/default_files/description_mapfiles/```.
 
 ## Optionally visualize the PICRUSt2 output in STAMP.
+As mentioned above, there are many possible ways to analyze PICRUSt2 output. 
+
 1: Install STAMP (this has to be installed on a local machine, not a server since it has a graphical interface)
 * Windows: [Download](https://github.com/dparks1134/STAMP/releases/download/v2.1.3/STAMP_2_1_3.exe) and install.
 * Mac or Linux:
