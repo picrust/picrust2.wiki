@@ -35,6 +35,8 @@ predictions for EC numbers and MetaCyc pathways.
 
 ### How to interpret PICRUSt2 output
 
+The most important thing to keep in mind when running PICRUSt2 is that **predictions** of functional potential are output. This data can be useful for generating hypotheses, but 
+ 
 * There are many possible ways to analyze the output of PICRUSt2. However, no matter what approach you use it is important to keep in mind that the data is compositional. One typical approach is to convert the output tables to relative abundance.
 
 ### How to cite PICRUSt2
