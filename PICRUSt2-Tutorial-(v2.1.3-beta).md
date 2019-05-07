@@ -35,9 +35,11 @@ predictions for EC numbers and MetaCyc pathways.
 
 ### How to interpret PICRUSt2 output
 
-The most important thing to keep in mind when running PICRUSt2 is that **predictions** of functional potential are output. This data can be useful for generating hypotheses, but 
- 
-* There are many possible ways to analyze the output of PICRUSt2. However, no matter what approach you use it is important to keep in mind that the data is compositional. One typical approach is to convert the output tables to relative abundance.
+The most important thing to keep in mind when running PICRUSt2 is that **predictions** of functional potential are output. This data can be useful for generating hypotheses, but should always be interpreted cautiously especially when focused on a single function or predictions for a single ASV (or OTU).
+
+The final output tables produced by PICRUSt2 are essentially the read depth per ASV multiplied by the predicted function abundances per ASV. The output is calculated slightly differently depending on the file as described below, but that is the basic idea. Accordingly, the final tables are not output in terms of relative abundance and the abundances per sample will sum to a different number. 
+
+There are many possible ways to analyze the output of PICRUSt2, such as rounding the data and using the [ALDEx2 R package](https://bioconductor.org/packages/release/bioc/html/ALDEx2.html). However, no matter what approach you use it is important to keep in mind that the data is compositional. This means that it would be inappropriate to run a Wilcoxon test (for example) on the output table without first transforming the data somehow (e.g. to relative abundance, centred-log ratio transformation, etc.).
 
 ### How to cite PICRUSt2
 
