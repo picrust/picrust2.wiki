@@ -335,18 +335,23 @@ Notice the additional second column in this table that indicates which ASVs cont
 
 ### Pathway-level inference
 
-The last major step of the PICRUSt2 pipeline is to infer pathway-level abundances with `pathway_pipeline.py` ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances)). Infer MetaCyc pathway abundances and coverages based on predicted E.C. number abundances 
+The last major step of the PICRUSt2 pipeline is to infer pathway-level abundances with `pathway_pipeline.py` ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances)).
 
+By default this script infers MetaCyc pathway abundances based on EC number abundances, although different gene families and pathways can also be optionally specified. This script performs a number of steps *by default*, which are based on the approach implemented in [HUMAnN2](https://bitbucket.org/biobakery/humann2/wiki/Home):
+* Regroups EC numbers to MetaCyc reactions
+* Infers which MetaCyc pathways are present based on these reactions with [MinPath](http://omics.informatics.indiana.edu/MinPath/)
+* Calculates and returns the abundance of pathways identified as present.
+
+You can run these steps with this command, which should take < 2 min and very little RAM with this dataset:
 ```
 pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_strat.tsv \
                     -o pathways_out -p 1
 ```
 
-This obtains MetaCyc pathways from the EC predictions using MinPath. Lots of information on the **details** link.
-
+The output of this script are in the ```pathways_out``` folder. These include both unstratified and stratified MetaCyc pathway abundances, similar to the EC number tables above. **Note that this stratified output was output since a stratified gene family table was input**. This default stratified pathway abundance table represents how much each ASV is contributing to the _community-wide_ pathway abundance and not what the pathway abundance is predicted to be within the predicted genome of that ASV alone. For that output you would need to use the ```--per_sequence_contrib``` option, which is more computationally intensive to run since pathways need to be inferred for each individual ASV. A further discussion of the difference between these stratified pathway outputs is found [here](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-do-the-stratified-pathway-abundances-not-sum-to-the-community-wide-abundance-when-the---per_sequence_contrib-option-is-set).
 
 ### Add functional descriptions
-Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions))
+Finally, it can be useful to have a description of each functional id in the output abundance tables. The below commands will add these descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions)):
 
 ```
 add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv -m EC \
@@ -356,7 +361,7 @@ add_descriptions.py -i pathways_out/path_abun_unstrat.tsv -m METACYC \
                     -o pathways_out/path_abun_unstrat_descrip.tsv
 ```
 
-This adds function descriptions for EC and pathways directly into the table for easier investigation.
+Note that the mapping of function ids to descriptions can also be found in the files within this folder of the PICRUSt2 repository: ```picrust2/picrust2/default_files/description_mapfiles/```.
 
 ## Optional: Visualize the PICRUSt2 output in STAMP.
 1: Install STAMP (this has to be installed on a local machine, not a server since it has a graphical interface)
