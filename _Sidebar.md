@@ -10,7 +10,7 @@
 * [Infer pathway abundances](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances)
 * [Add descriptions](https://github.com/picrust/picrust2/wiki/Add-descriptions)
 
-### [PICRUSt2 Tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial)
+### [PICRUSt2 Tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta))
 
 ### [PICRUSt2 QIIME2 plugin](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial)
 
