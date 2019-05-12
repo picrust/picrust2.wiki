@@ -1,4 +1,4 @@
-This is the streamlined version of the PICRUSt2 tutorial, which focuses on the commands to run. You can find the full tutorial [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)). You can see descriptions of the arguments and options used by each script by typing the script name followed by `--help`.
+This is the streamlined version of the PICRUSt2 tutorial, which focuses on running commands. You can find the full tutorial [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)). You can see descriptions of the arguments and options used by each script by typing the script name followed by `--help`.
 
 ## Installation
 
