@@ -186,7 +186,7 @@ few things you should keep in mind for your own data:
 
 * The best minimum cut-offs for excluding ASVs and samples varies by dataset since these cut-offs will differ depending on the overall read depth of your dataset.
 
-* There are many ways to filter a BIOM table, but one easy approach is using QIIME2, which is [described in one of the QIIME2 tutorials](https://docs.qiime2.org/2019.4/tutorials/filtering/#filtering-feature-tables).
+* There are many ways to filter a BIOM table, but one easy approach is [described in a QIIME2 tutorial](https://docs.qiime2.org/2019.4/tutorials/filtering/#filtering-feature-tables).
 
 ## PICRUSt2 pipeline
 Now that we have and understand the data we can run PICRUSt2!
