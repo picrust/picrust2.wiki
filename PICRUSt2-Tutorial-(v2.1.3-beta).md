@@ -65,7 +65,7 @@ In addition, PICRUSt2 wraps a number of tools to generate functional predictions
 
 ### Minimum requirements to run full tutorial
 
-PICRUSt2 is only available for Mac OS X and Linux systems (not for Windows). Before running the installation commands below you will need to [install Miniconda](https://docs.conda.io/en/latest/miniconda.html).
+PICRUSt2 is only available for Mac OS X and Linux systems (not for Windows unless you are running a Linux emulator). Before running the installation commands below you will need to [install Miniconda](https://docs.conda.io/en/latest/miniconda.html).
 
 To run this tutorial you will need at least 16 GB of RAM, however you can still run through most of this tutorial with less RAM. The key memory-intensive step is the read placement, which you can avoid by simply downloading the expected output file and proceeding with the tutorial. When running your data you can run the [QIIME2 plugin of PICRUSt2](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial) and [use SEPP for read placement](https://github.com/picrust/picrust2/wiki/Swapping-in-SEPP-for-read-placement-with-q2-picrust2). Using this approach is much less memory intensive, but currently there are fewer options available for the QIIME2 plugin.
 
