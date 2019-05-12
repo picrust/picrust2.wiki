@@ -288,8 +288,8 @@ In this table the predicted copy number of all Enzyme Classification (EC) number
 ### Generate metagenome predictions
 In the last step we predicted the copy numbers of gene families for each ASV. This output alone can be useful; however, often users are more interested in the predicted gene families weighted by the relative abundance of ASVs in their community. In other words, they are interested in inferring the **metagenomes** of the communities. This output can be produced by plugging in the BIOM table of ASV abundances per samples that we downloaded at the beginning. There are two steps performed at this stage:
 
-* The is read depth per ASV is divided by the predicted 16S copy numbers. This is performed to help control for variation in 16S copy numbers across organisms, which can result in interpretation issues. For instance, imagine an organism with 5 identical copies of the 16S gene that is at the same absolute abundance as an organism with 1 16S gene. The ASV corresponding to the first organism would erroneously be inferred to be at higher relative abundance simply because this organism had more copies of the 16S gene.
-* The normalized ASV read depths per sample are multiplied by the predicted gene family copy numbers per ASV. 
+* The read depth per ASV is divided by the predicted 16S copy numbers. This is performed to help control for variation in 16S copy numbers across organisms, which can result in interpretation issues. For instance, imagine an organism with 5 identical copies of the 16S gene that is at the same absolute abundance as an organism with 1 16S gene. The ASV corresponding to the first organism would erroneously be inferred to be at higher relative abundance simply because this organism had more copies of the 16S gene.
+* The ASV read depths per sample (after normalizing by 16S copy number) are multiplied by the predicted gene family copy numbers per ASV. 
 
 The `metagenome_pipeline.py` script will run these steps ([see details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction)), which should run in ~3 seconds:
 
