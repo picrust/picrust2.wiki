@@ -1,4 +1,4 @@
-The PICRUSt2 beta version is available as a standalone version or as a QIIME2 plugin. Both versions will work on Linux and Mac OS X. Note that to use this program on Windows you would first need to install a Linux emulator.
+The PICRUSt2 beta version is available as a standalone version or as a QIIME2 plugin. Both versions will work on Linux and Mac OS X. To use this program on Windows you would first need to install a Linux emulator.
 
 Note that there are fewer options currently available for the QIIME2 plugin, but it is easier to run on personal computers (in particular there are lower memory requirements and it will run on Mac laptops). A tutorial on this QIIME2 plugin is available [here](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial) and the alternative installation instructions for installation and use of PICRUSt2 with this plugin are [here](https://library.qiime2.org/plugins/q2-picrust2/13/).
 
