@@ -20,7 +20,7 @@ place_seqs.py -s study_seqs.fna -o placed_seqs.tre -p 1 \
 Note that NSTI values will be added to the 16S prediction table (since the ```-n``` option was given).
 
 ```
-hsp.py -i 16S -t placed_seqs.tre -o 16S_predicted.tsv -p 1 -n
+hsp.py -i 16S -t placed_seqs.tre -o marker_nsti_predicted.tsv -p 1 -n
 
 hsp.py -i EC -t placed_seqs.tre -o EC_predicted.tsv -p 1
 
@@ -31,13 +31,13 @@ hsp.py -i KO -t placed_seqs.tre -o KO_predicted.tsv -p 1
 
 ```
 metagenome_pipeline.py -i study_seqs.biom \
-                       -m 16S_predicted.tsv \
+                       -m marker_nsti_predicted.tsv \
                        -f EC_predicted.tsv \
                        -o EC_metagenome_out
 
 
 metagenome_pipeline.py -i study_seqs.biom \
-                       -m 16S_predicted.tsv \
+                       -m marker_nsti_predicted.tsv \
                        -f KO_predicted.tsv \
                        -o KO_metagenome_out
 ```
