@@ -3,11 +3,11 @@ PICRUSt2 wraps the [castor R package](https://cran.r-project.org/web/packages/ca
 Hidden-state prediction for 16S copy, E.C. numbers, and KO abundances per-genome can be run with these commands:
 
 ```
-hsp.py -i 16S -t placed_seqs.tre -o 16S_predicted -p 1 -n
+hsp.py -i 16S -t placed_seqs.tre -o marker_nsti_predicted.tsv -p 1 -n
 
-hsp.py -i EC -t placed_seqs.tre -o EC_predicted -p 1
+hsp.py -i EC -t placed_seqs.tre -o EC_predicted.tsv -p 1
 
-hsp.py -i KO -t placed_seqs.tre -o KO_predicted -p 1
+hsp.py -i KO -t placed_seqs.tre -o KO_predicted.tsv -p 1
 ```
 
 
