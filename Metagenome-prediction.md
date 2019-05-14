@@ -4,13 +4,13 @@ Below are examples of how this command is run to get metagenome predictions for 
 
 ```
 metagenome_pipeline.py -i study_seqs.biom \
-                       -m 16S_predicted.tsv \
+                       -m marker_nsti_predicted.tsv \
                        -f EC_predicted.tsv \
                        -o EC_metagenome_out
 
 
 metagenome_pipeline.py -i study_seqs.biom \
-                       -m 16S_predicted.tsv \
+                       -m marker_nsti_predicted.tsv \
                        -f KO_predicted.tsv \
                        -o KO_metagenome_out
 ```
