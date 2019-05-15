@@ -16,6 +16,8 @@
 * [Optionally visualize the PICRUSt2 output in STAMP](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.3-beta)#optionally-visualize-the-picrust2-output-in-stamp
 )
 
+All past and present official PICRUSt2 tutorials are listed [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorials). Make sure you are looking at the correct version of the tutorial.
+
 ## Background
 PICRUSt2 (**P**hylogenetic **I**nvestigation of **C**ommunities by **R**econstruction of **U**nobserved **St**ates) is a software for predicting functional abundances based only on marker gene sequences.
 
