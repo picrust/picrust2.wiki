@@ -13,15 +13,15 @@ picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeli
 All of the output files produced by the pipeline (including intermediate files, which can be useful for troubleshooting issues), will be output in ```picrust2_out_pipeline```. Note that these are the default outputs, but if you specify different functional databases or custom reference databases (e.g. non-16S amplicon reference data) then the output will differ.
 
 **The key output files are**:
-* ```EC_metagenome_out``` - Folder containing unstratified EC number metagenome predictions (```pred_metagenome_unstrat.tsv```), sequence table normalized by predicted 16S copy number abundances (```seqtab_norm.tsv```), and the per-sample NSTI values weighted by the abundance of each ASV (```weighted_nsti.tsv```).
+* ```EC_metagenome_out``` - Folder containing unstratified EC number metagenome predictions (```pred_metagenome_unstrat.tsv.gz```), sequence table normalized by predicted 16S copy number abundances (```seqtab_norm.tsv.gz```), and the per-sample NSTI values weighted by the abundance of each ASV (```weighted_nsti.tsv.gz```).
 * ```KO_metagenome_out``` - As ```EC_metagenome_out``` above, but for KO metagenomes.
 * ```pathways_out``` - Folder containing predicted pathway abundances and coverages per-sample, based on predicted EC number abundances.
 
 **Additional output files, which can be useful for advanced users are**:
-* ```EC_predicted.tsv``` - Predicted EC number copy numbers per ASV.
+* ```EC_predicted.tsv.gz``` - Predicted EC number copy numbers per ASV.
 * ```intermediate``` - Folder containing intermediate MinPath files and files used for sequence placement pipeline (including JPLACE file: ```intermediate/place_seqs/epa_out/epa_result.jplace```).
-* ```KO_predicted.tsv``` - As ```EC_predicted.tsv``` above, but for KO predictions.
-* ```marker_nsti_predicted.tsv``` - Predicted 16S copy numbers and NSTI per ASV.
+* ```KO_predicted.tsv.gz``` - As ```EC_predicted.tsv.gz``` above, but for KO predictions.
+* ```marker_nsti_predicted.tsv.gz``` - Predicted 16S copy numbers and NSTI per ASV.
 * ```out.tre``` - Tree of reference and study 16S sequences.
 
 ### Options:
@@ -49,6 +49,8 @@ All of the output files produced by the pipeline (including intermediate files, 
 
 * ```--no_regroup``` - Do not regroup input gene families to reactions as specified in the regrouping mapfile. This option should only be used if you are using custom reference and/or mapping files.
 
+* `--metagenome_contrib` - Output long-form gzipped table called "metagenome_contrib.tsv.gz" that breaks down how each input ASV is contributing to each predicted gene family. Note that the column names of this file refers to OTUs for backwards compatability.
+
 * ```--stratified``` - Flag to indicate that stratified tables should be generated at all steps (will increase run-time).
 
 * ```-a``` {hmmalign,papara} - Which program to use for aligning query sequences to reference MSA prior to EPA-NG step (default: hmmalign).
@@ -61,7 +63,7 @@ All of the output files produced by the pipeline (including intermediate files, 
 
 * ```-m``` {mp,emp_prob,pic,scp,subtree_average} - HSP method to use."mp": predict discrete traits using max parsimony. "emp_prob": predict discrete traits based on empirical state probabilities across tips. "subtree_average": predict continuous traits using subtree averaging. "pic": predict continuous traits with phylogentic independent contrast. "scp": reconstruct continuous traits using squared-change parsimony (default: mp).
 
-* ```--skip_nsti``` - Do not calculate nearest-sequenced taxon index (NSTI), which is added as a column in the predicted marker-gene copy-number table by default (```marker_nsti_predicted.tsv```).
+* ```--skip_nsti``` - Do not calculate nearest-sequenced taxon index (NSTI), which is added as a column in the predicted marker-gene copy-number table by default (```marker_nsti_predicted.tsv.gz```).
 
 * ```--no_gap_fill``` - Do not perform gap filling before predicting pathway abundances (Gap filling is on otherwise by default).
 
@@ -70,5 +72,7 @@ All of the output files produced by the pipeline (including intermediate files, 
 * ```--skip_minpath``` -Do not run MinPath to identify which pathways are present as a first pass (MinPath is run by default).
 
 * ```--per_sequence_contrib``` - Option to specify that stratified abundances should be reported in terms of the contribution by each predicted genome rather than how much each genome is contributing to the overall community abundance. In other words, pathway abundances will be calculated for each individual predicted genome. Stratified coverages will only be reported when this option is used (and ```--coverage``` is set).
+
+* `--remove_intermediate` - Remove the intermediate outfiles of the sequence placement and pathway inference steps.
 
 * ```--verbose``` - If specified, print out wrapped commands to screen.
