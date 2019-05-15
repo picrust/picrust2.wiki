@@ -8,14 +8,14 @@ There are two default mapfiles used by this script. These files are specified by
 
 Use this command to run MinPath on the outputted predicted gene families to get unstratified pathway abundances  (of pathways found in prokaryotes):
 ```
-pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv \
+pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz \
                     -o pathways_out \
                     --intermediate minpath_working \
                     -p 1
 ```
 
 The input arguments and options to this command are:
-* ```-i metagenome_out/pred_metagenome_strat.tsv``` - Stratified or unstratified output of ```metagenome_pipeline.py```
+* ```-i metagenome_out/pred_metagenome_strat.tsv.gz``` - Stratified or unstratified output of ```metagenome_pipeline.py```
 * ```-m MINPATH_MAPFILE``` - path to mapfile of gene families to pathways of interest (default: ```default_files/pathway_mapfiles/metacyc_path2rxn_struc_filt_pro.txt```).
 * ```-o pathway_out``` - Output folder to write final pathway abundance tables.
 * ```--intermediate``` - Optional folder where intermediate files will be written (otherwise the intermediate files will not be kept).
@@ -26,5 +26,5 @@ The input arguments and options to this command are:
 * ```--regroup_map``` - Mapfile to use for regrouping input gene family abundances to reactions (default: ```default_files/pathway_mapfiles/ec_level4_to_metacyc_rxn.tsv```)
 * ```-p INT``` - Number of processes to run in parallel.
 * ```--per_sequence_contrib``` - Option to specify that stratified abundances should be reported in terms of the contribution by each predicted genome rather than how much each genome is contributing to the overall community abundance. In other words, pathway abundances will be calculated for each individual predicted genome. Both ```--per_sequence_abun``` and ```--per_sequence_function``` need to be specified when this option is set. Stratified coverages will only be reported when this option is used (and ```--coverage``` is set).
-* ```--per_sequence_abun``` - Path to sequence abundance table normalized by marker-gene abundances (file output by ```metagenome_pipeline.py``` step named "seqtab_norm.tsv" by default).
-* ```--per_sequence_function``` - Path to predicted gene family abundance per sequence (main output file of hidden-state prediction step named "EC_predicted.tsv" by default).
+* ```--per_sequence_abun``` - Path to sequence abundance table normalized by marker-gene abundances (file output by ```metagenome_pipeline.py``` step named "seqtab_norm.tsv.gz" by default).
+* ```--per_sequence_function``` - Path to predicted gene family abundance per sequence (main output file of hidden-state prediction step named "EC_predicted.tsv.gz" by default).
