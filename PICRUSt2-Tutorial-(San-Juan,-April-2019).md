@@ -1,4 +1,4 @@
-This tutorial will guide you through using PICRUSt2 on a practice dataset. 
+This tutorial will guide you through using PICRUSt2 on a practice dataset. This is an old workflow of PICRUSt2 meant for v2.1.2-b. You can see all the official PICRUSt2 tutorials [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorials).
 
 You will need to [install PICRUSt2](https://github.com/picrust/picrust2/wiki/Installation) first, before proceeding. 
 
