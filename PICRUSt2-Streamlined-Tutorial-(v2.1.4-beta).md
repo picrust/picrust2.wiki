@@ -157,7 +157,7 @@ The output files of these commands are ```marker_predicted_and_nsti.tsv.gz``` ([
 
 
 ### Generate metagenome predictions
-The `metagenome_pipeline.py` script will output tables of gene family predictions per sample ([see details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction)), which should run in ~3 seconds:
+The `metagenome_pipeline.py` script will output tables of gene family predictions per sample ([see details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction)), which should run in ~5 seconds:
 
 ```
 metagenome_pipeline.py -i ../table.biom -m marker_predicted_and_nsti.tsv.gz -f EC_predicted.tsv.gz \
