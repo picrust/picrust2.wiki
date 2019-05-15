@@ -172,7 +172,7 @@ the number of reads within each of those samples. **Importantly, the input
 table should contain read counts rather than relative abundance.** You can
 input a rarefied table, but that is not required.
 
-We can get more information about the rest of the table using this command:
+We can get more information about the rest of the table by using this command:
 ```
 biom summarize-table -i table.biom
 ```
