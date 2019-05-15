@@ -257,10 +257,10 @@ hsp.py -i 16S -t out.tre -o marker_predicted_and_nsti.tsv.gz -p 1 -n
 hsp.py -i EC -t out.tre -o EC_predicted.tsv.gz -p 1
 ```
 
-The output files of these commands are ```marker_predicted_and_nsti.tsv.gz``` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/marker_predicted_and_nsti.tsv)) and ```EC_predicted.tsv.gz``` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_predicted.tsv)). We can take a look at them using ```less -S``` (the `-S` option turns off line wrapping so it is easier to see):
+The output files of these commands are ```marker_predicted_and_nsti.tsv.gz``` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/marker_predicted_and_nsti.tsv)) and ```EC_predicted.tsv.gz``` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_predicted.tsv)). **Note that these files are gzip compressed to save space.** We can take a look at them using `zless -S` (`zless` is like `less`, but for gzipped files and the `-S` option turns off line wrapping so it is easier to see):
 
 ```
-less -S marker_predicted_and_nsti.tsv.gz
+zless -S marker_predicted_and_nsti.tsv.gz
 ```
 
 You should see this:
@@ -298,21 +298,22 @@ The `metagenome_pipeline.py` script will run these steps ([see details](https://
 
 ```
 metagenome_pipeline.py -i ../table.biom -m marker_predicted_and_nsti.tsv.gz -f EC_predicted.tsv.gz \
-                       -o EC_metagenome_out --strat_out 
+                       -o EC_metagenome_out --strat_out --metagenome_contrib
 ```
 
-In the above command the `--strat_out` option indicates that we also want the stratified output file (the ASVs contributing to each function). There are several output files created within the `EC_metagenome_out` directory:
-* `EC_metagenome_out/pred_metagenome_unstrat.tsv` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_metagenome_out/pred_metagenome_unstrat.tsv)) - overall EC number abundances per sample.
-* `EC_metagenome_out/pred_metagenome_strat.tsv` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_metagenome_out/pred_metagenome_strat.tsv)) - EC number abundances per sample stratified by the contributing ASVs.
-* `EC_metagenome_out/seqtab_norm.tsv` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_metagenome_out/seqtab_norm.tsv)) - the ASV abundance table normalized by predicted 16S copy number.
-* `EC_metagenome_out/weighted_nsti.tsv` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_metagenome_out/weighted_nsti.tsv)) - the mean NSTI value per sample (when taking into account the relative abundance of the ASVs). This file can be useful for identifying outlier samples in your dataset. In PICRUSt1 weighted NSTI values 
+In the above command `--metagenome_contrib` indicates that the long-form table of how each ASV is contributing EC numbers in each sample is output. The `--strat_out` option indicates that the stratified output file, which is a wide table with many 0s indicating how ASVs contribute ECs, will also be output. These tables are two different ways of seeing the breakdown of how ASVs contribute gene families. The full stratified output table can use a lot of memory and disk space as the number of ASVs and samples increases so for most purposes you will likely just want to specify `--metagenome_contrib`. There are several output files created within the `EC_metagenome_out` directory:
+* `EC_metagenome_out/pred_metagenome_unstrat.tsv.gz` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_metagenome_out/pred_metagenome_unstrat.tsv)) - overall EC number abundances per sample.
+* `EC_metagenome_out/pred_metagenome_strat.tsv.gz` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_metagenome_out/pred_metagenome_strat.tsv)) - EC number abundances per sample stratified by the contributing ASVs.
+* `EC_metagenome_out/metagenome_contrib.tsv.gz` ([download]()) - A table breaking down how the ASVs contribute to gene family abundances in each sample. Note that this table is a more memory efficient and is an alternative format to the stratified table above.
+* `EC_metagenome_out/seqtab_norm.tsv.gz` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_metagenome_out/seqtab_norm.tsv)) - the ASV abundance table normalized by predicted 16S copy number.
+* `EC_metagenome_out/weighted_nsti.tsv.gz` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_metagenome_out/weighted_nsti.tsv)) - the mean NSTI value per sample (when taking into account the relative abundance of the ASVs). This file can be useful for identifying outlier samples in your dataset. In PICRUSt1 weighted NSTI values 
 < 0.06 and > 0.15 were suggested as good and high, respectively. The cut-offs can be useful for getting a ball-park of how your samples compare to other datasets, but a weighted NSTI score > 0.15 does not necessarily mean that the predictions are meaningless.
 
 
 Take a look at the EC prediction tables with `less` as before.
 
 ```
-less -S EC_metagenome_out/pred_metagenome_unstrat.tsv
+zless -S EC_metagenome_out/pred_metagenome_unstrat.tsv.gz
 ```
 
 You should see a table like this:
@@ -349,7 +350,7 @@ By default this script infers MetaCyc pathway abundances based on EC number abun
 
 You can run these steps with this command, which should take < 2 min and very little RAM with this dataset:
 ```
-pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_strat.tsv \
+pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_strat.tsv.gz \
                     -o pathways_out -p 1
 ```
 
@@ -359,11 +360,11 @@ The output of this script are in the ```pathways_out``` folder. These include bo
 Finally, it can be useful to have a description of each functional id in the output abundance tables. The below commands will add these descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions)):
 
 ```
-add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv -m EC \
-                    -o EC_metagenome_out/pred_metagenome_unstrat_descrip.tsv
+add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz -m EC \
+                    -o EC_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
 
-add_descriptions.py -i pathways_out/path_abun_unstrat.tsv -m METACYC \
-                    -o pathways_out/path_abun_unstrat_descrip.tsv
+add_descriptions.py -i pathways_out/path_abun_unstrat.tsv.gz -m METACYC \
+                    -o pathways_out/path_abun_unstrat_descrip.tsv.gz
 ```
 
 Note that the mapping of function ids to descriptions can also be found in the files within this folder of the PICRUSt2 repository: ```picrust2/picrust2/default_files/description_mapfiles/```.
@@ -385,6 +386,6 @@ Then simply type the following to start:
 stamp
 ```
 
-2: If you ran PICRUSt2 on a remote server you will need to download `path_abun_unstrat_descrip.tsv` and `metadata.tsv` to your own computer. You can use WinSCP (for Windows) or CyberDuck (for Mac).
+2: If you ran PICRUSt2 on a remote server you will need to download and uncompress `path_abun_unstrat_descrip.tsv.gz` and `metadata.tsv` to your own computer. You can use WinSCP (for Windows) or CyberDuck (for Mac).
 
 3: Start up STAMP and load in the `path_abun_unstrat_descrip.tsv` as the **Profile File**, and the `metadata.tsv` file as the **Group metadata file**. You can now explore the data overall with heatmaps and ordination tools like PCA or alternatively compare boxplots of the relative abundance of individual predicted pathways.
