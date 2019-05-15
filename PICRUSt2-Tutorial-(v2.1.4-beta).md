@@ -339,6 +339,18 @@ EC:1.1.1.1      2a45f0b7f68a35504402988bcb8eb7fe        0.0     0.0       ...
 
 Notice the additional second column in this table that indicates which ASVs contributes to each EC. This output can be useful if you are interested in identifying which ASVs are the top contributors to a given function.
 
+Lastly an alternative way of looking at the stratified gene families was specified by the `--metagenome_contrib` option, which writes the contributions of each ASV to the file `EC_metagenome_out/metagenome_contrib.tsv.gz`. Take a look at this file and you should see:
+
+```
+Sample  Gene    OTU     OTUAbundanceInSample    GeneCountPerGenome      CountContributedByOTU
+100CHE6KO       EC:1.1.1.1      20e568023c10eaac834f1c110aacea18        1.9607843137254901      2       3.9215686274509802
+100CHE6KO       EC:1.1.1.1      288c8176059111c4c7fdfb0cd5afce64        1.9230769230769231      1       1.9230769230769231
+100CHE6KO       EC:1.1.1.1      343635a5abc8d3b1dbd2b305eb0efe32        1.206636500754148       1       1.206636500754148
+...
+```
+
+This filetype was recently added to PICRUSt2 and can be used to several programs like [BURRITO](http://borenstein-lab.github.io/burrito/) and [MIMOSA](https://github.com/borenstein-lab/MIMOSA). The **relative abundance** (in terms of % after normalizing by 16S copy number) of each OTU per sample is under the `OTUAbundanceInSample` and the predicted copy number of each gene family is under `GeneCountPerGenome`. The last column, `CountContributedByOTU`, is simply the multiplication of these two columns. Note that the column names refer to "OTUs" simply for backwards compatibility - the labels under the `OTU` column in this case are actually ASVs. This "long-form" table is much more memory efficient to work with than the stratified table above.
+
 ### Pathway-level inference
 
 The last major step of the PICRUSt2 pipeline is to infer pathway-level abundances with `pathway_pipeline.py` ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances)).
