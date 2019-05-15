@@ -250,17 +250,17 @@ There are many approaches for inferring what the _likely_ trait values are for u
 
 The script ```hsp.py``` can also output the nearest-sequenced taxon index (NSTI) values for each ASV (specified by the ```-n``` option), which correspond to the branch length in the tree from the placed ASV to the nearest reference 16S sequence. This metric is a rough guide for how similar an ASV is to an existing reference sequence. Predictions are more accurate for ASVs that have well-characterized close relatives.
 
-Run ```hsp.py```, which will take 4 min and 1 GB of RAM on 1 processor with this dataset. **Note that if you see a "FutureWarning" you can ignore that message.**
+Run ```hsp.py```, which will take 4 min and 1 GB of RAM on 1 processor with this dataset.
 ```
-hsp.py -i 16S -t out.tre -o marker_predicted_and_nsti.tsv -p 1 -n
+hsp.py -i 16S -t out.tre -o marker_predicted_and_nsti.tsv.gz -p 1 -n
 
-hsp.py -i EC -t out.tre -o EC_predicted.tsv -p 1
+hsp.py -i EC -t out.tre -o EC_predicted.tsv.gz -p 1
 ```
 
-The output files of these commands are ```marker_predicted_and_nsti.tsv``` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/marker_predicted_and_nsti.tsv)) and ```EC_predicted.tsv``` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_predicted.tsv)). We can take a look at them using ```less -S``` (the `-S` option turns off line wrapping so it is easier to see):
+The output files of these commands are ```marker_predicted_and_nsti.tsv.gz``` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/marker_predicted_and_nsti.tsv)) and ```EC_predicted.tsv.gz``` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_predicted.tsv)). We can take a look at them using ```less -S``` (the `-S` option turns off line wrapping so it is easier to see):
 
 ```
-less -S marker_predicted_and_nsti.tsv
+less -S marker_predicted_and_nsti.tsv.gz
 ```
 
 You should see this:
@@ -276,7 +276,7 @@ sequence        16S_rRNA_Count  metadata_NSTI
 
 The first column is the name of ASV, followed by the predicted number of 16S copies per ASVs, followed finally by the NSTI value per ASV. When testing several datasets we found that ASVs with a NSTI score above 2 are usually noise. It can be useful to take a look at the distribution of NSTI values for your ASVs to determine how well-characterized your community is overall and whether there are any outliers.
 
-If you take a look at ```EC_predicted.tsv``` you will see a similar table:
+If you take a look at ```EC_predicted.tsv.gz``` you will see a similar table:
 ```
 sequence        EC:1.1.1.1      EC:1.1.1.10     EC:1.1.1.100    ...
 20e568023c10eaac834f1c110aacea18        2       0       3    ...
@@ -297,7 +297,7 @@ In the last step we predicted the copy numbers of gene families for each ASV. Th
 The `metagenome_pipeline.py` script will run these steps ([see details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction)), which should run in ~3 seconds:
 
 ```
-metagenome_pipeline.py -i ../table.biom -m marker_predicted_and_nsti.tsv -f EC_predicted.tsv \
+metagenome_pipeline.py -i ../table.biom -m marker_predicted_and_nsti.tsv.gz -f EC_predicted.tsv.gz \
                        -o EC_metagenome_out --strat_out 
 ```
 
