@@ -294,7 +294,7 @@ In the last step we predicted the copy numbers of gene families for each ASV. Th
 
 * The ASV read depths per sample (after normalizing by 16S copy number) are multiplied by the predicted gene family copy numbers per ASV. 
 
-The `metagenome_pipeline.py` script will run these steps ([see details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction)), which should run in ~5 seconds:
+The `metagenome_pipeline.py` script will run these steps ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction)), which should run in ~5 seconds:
 
 ```
 metagenome_pipeline.py -i ../table.biom -m marker_predicted_and_nsti.tsv.gz -f EC_predicted.tsv.gz \
