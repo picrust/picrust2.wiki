@@ -9,7 +9,7 @@ To run this tutorial you will need at least 16 GB of RAM, however you can still 
 ### Install with bioconda
 The easiest way to install PICRUSt2 is with bioconda, which will install a new environment which contains all the software needed to run PICRUSt2.
 ```
-conda create -n picrust2 -c bioconda -c conda-forge picrust2
+conda create -n picrust2 -c bioconda -c conda-forge picrust2=2.1.4_b
 ```
 
 When using ```conda``` you need to specifically activate environments to use them:
