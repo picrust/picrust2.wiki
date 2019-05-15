@@ -43,6 +43,8 @@ All of the output files produced by the pipeline (including intermediate files, 
 
 * ```--pathway_map``` MAP - MinPath mapfile. The default mapfile maps MetaCyc reactions to prokaryotic pathways (default: picrust2/default_files/pathway_mapfiles/metacyc_path2rxn_struc_filt_pro.txt).
 
+* `--reaction_func` STR  - Functional database to use as reactions for inferring pathway abundances (default: EC). This should be either the short-form of the database as specified in `--in_traits`, or the path to the file as would be specified for `--custom_trait_tables`. Note that when functions besides the default EC numbers are used typically the `--no_regroup` option would also be set.
+
 * ```--no_pathways``` - Flag to indicate that pathways should NOT be inferred (otherwise they will be inferred by default). Predicted E.C. number abundances are used to infer pathways when default reference files are used.
 
 * ```--regroup_map``` ID_MAP - Mapfile of ids to regroup gene families to before running MinPath. The default mapfile is for regrouping E. C. numbers to MetaCyc reactions (default: picrust2/default_files/pathway_mapfiles/ec_level4_to_metacyc_rxn.tsv).
