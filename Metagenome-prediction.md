@@ -4,21 +4,21 @@ Below are examples of how this command is run to get metagenome predictions for 
 
 ```
 metagenome_pipeline.py -i study_seqs.biom \
-                       -m marker_nsti_predicted.tsv \
-                       -f EC_predicted.tsv \
+                       -m marker_nsti_predicted.tsv.gz \
+                       -f EC_predicted.tsv.gz \
                        -o EC_metagenome_out
 
 
 metagenome_pipeline.py -i study_seqs.biom \
-                       -m marker_nsti_predicted.tsv \
-                       -f KO_predicted.tsv \
+                       -m marker_nsti_predicted.tsv.gz \
+                       -f KO_predicted.tsv.gz \
                        -o KO_metagenome_out
 ```
 
 The input arguments/options are:
 * ```-i STUDY.biom``` - Tab-delimited table, BIOM, or mothur shared file containing counts of study variants across all samples.
-* ```-m MARKER_PREDICTED.tsv``` - Output predicted 16S copy numbers (or other marker) for all study sequences.
-* ```-f FUNC_PREDICTED.tsv``` - Output predicted functional abundances for all study sequences.
+* ```-m MARKER_PREDICTED.tsv.gz``` - Output predicted 16S copy numbers (or other marker) for all study sequences.
+* ```-f FUNC_PREDICTED.tsv.gz``` - Output predicted functional abundances for all study sequences.
 * ```--max_nsti INT``` - Max NSTI values per study sequence (sequences with values above this cut-off will be removed). Default: 2.
 * ```--strat_out``` - Flag to indicate that stratified output should also be generated.
 * ```min_reads INT``` - Min number of reads an ASV must have to NOT be collapsed into "RARE" category. Default: 1.
