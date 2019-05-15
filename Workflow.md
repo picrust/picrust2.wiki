@@ -20,32 +20,32 @@ place_seqs.py -s study_seqs.fna -o placed_seqs.tre -p 1 \
 Note that NSTI values will be added to the 16S prediction table (since the ```-n``` option was given).
 
 ```
-hsp.py -i 16S -t placed_seqs.tre -o marker_nsti_predicted.tsv -p 1 -n
+hsp.py -i 16S -t placed_seqs.tre -o marker_nsti_predicted.tsv.gz -p 1 -n
 
-hsp.py -i EC -t placed_seqs.tre -o EC_predicted.tsv -p 1
+hsp.py -i EC -t placed_seqs.tre -o EC_predicted.tsv.gz -p 1
 
-hsp.py -i KO -t placed_seqs.tre -o KO_predicted.tsv -p 1
+hsp.py -i KO -t placed_seqs.tre -o KO_predicted.tsv.gz -p 1
 ```
 
 ### Predict E.C. and KO abundances in sequencing samples (adjusts gene family abundances by 16S sequence abundance) ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
 
 ```
 metagenome_pipeline.py -i study_seqs.biom \
-                       -m marker_nsti_predicted.tsv \
-                       -f EC_predicted.tsv \
+                       -m marker_nsti_predicted.tsv.gz \
+                       -f EC_predicted.tsv.gz \
                        -o EC_metagenome_out
 
 
 metagenome_pipeline.py -i study_seqs.biom \
-                       -m marker_nsti_predicted.tsv \
-                       -f KO_predicted.tsv \
+                       -m marker_nsti_predicted.tsv.gz \
+                       -f KO_predicted.tsv.gz \
                        -o KO_metagenome_out
 ```
 
 ### Infer MetaCyc pathway abundances and coverages based on predicted E.C. number abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances))
 
 ```
-pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv \
+pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz \
                     -o pathways_out \
                     --intermediate pathways_working \
                     -p 1
@@ -54,12 +54,12 @@ pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv \
 ### Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions))
 
 ```
-add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv -m EC \
-                    -o EC_metagenome_out/pred_metagenome_unstrat_descrip.tsv
+add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz -m EC \
+                    -o EC_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
 
-add_descriptions.py -i KO_metagenome_out/pred_metagenome_unstrat.tsv -m KO \
-                    -o KO_metagenome_out/pred_metagenome_unstrat_descrip.tsv
+add_descriptions.py -i KO_metagenome_out/pred_metagenome_unstrat.tsv.gz -m KO \
+                    -o KO_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
 
-add_descriptions.py -i pathways_out/path_abun_unstrat.tsv -m METACYC \
-                    -o pathways_out/path_abun_unstrat_descrip.tsv
+add_descriptions.py -i pathways_out/path_abun_unstrat.tsv.gz -m METACYC \
+                    -o pathways_out/path_abun_unstrat_descrip.tsv.gz
 ```
