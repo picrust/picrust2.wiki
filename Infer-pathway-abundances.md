@@ -17,6 +17,7 @@ pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz \
 The input arguments and options to this command are:
 * ```-i metagenome_out/pred_metagenome_strat.tsv.gz``` - Stratified or unstratified output of ```metagenome_pipeline.py```
 * ```-m MINPATH_MAPFILE``` - path to mapfile of gene families to pathways of interest (default: ```default_files/pathway_mapfiles/metacyc_path2rxn_struc_filt_pro.txt```).
+* `--reaction_func` STR  - Functional database to use as reactions for inferring pathway abundances (default: EC). This should be either the short-form of the database as specified in `--in_traits`, or the path to the file as would be specified for `--custom_trait_tables`. Note that when functions besides the default EC numbers are used typically the `--no_regroup` option would also be set.
 * ```-o pathway_out``` - Output folder to write final pathway abundance tables.
 * ```--intermediate``` - Optional folder where intermediate files will be written (otherwise the intermediate files will not be kept).
 * ```--coverage``` - Calculate pathway coverages as well as abundances, which are an alternative way to identify which pathway are present. Note that these values are experimental and only useful for advanced users. Coverage is also calculated using the same approach as HUMAnN2.
