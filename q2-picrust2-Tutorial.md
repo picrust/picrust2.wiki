@@ -6,13 +6,12 @@ The basic PICRUSt2 plugin for [QIIME2](https://qiime2.org/) is [available here](
 
 Running the full PICRUSt2 pipeline requires **at least 16 GB of RAM (and often more)**. This is a much higher memory requirement than used for PICRUSt1, since predictions are no longer pre-calculated for a particular 16S rRNA gene database. Instead, the genome prediction steps are run for every dataset. 
 
-**To avoid the increased memory requirements** you can use an alternative read placement approach, which is typically the most memory-intensive step of PICRUSt2. [See here for details](https://github.com/picrust/picrust2/wiki/Swapping-in-SEPP-for-read-placement-with-q2-picrust2).
-
 There are two pipelines for running PICRUSt2 in q2-picrust2:
-1. Default pipeline that involves running sequence placement with EPA-NG.
-2. Modified pipeline that reads in placed sequences from another tool (e.g. ```q2-fragment-insertion```).
+1. Default pipeline that involves running sequence placement with EPA-NG. **The tutorial and instructions below will focus on this approach.**
 
-**The tutorial and instructions below will focus on the first approach and will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.** We'll focus on this pipeline since EPA-NG is currently only available for Linux systems and increases the memory requirements, whereas by using the ```q2-fragment-insertion``` pipeline data can be run on a Mac laptop.
+2. Modified pipeline that reads in placed sequences from another tool (e.g. ```q2-fragment-insertion```). **To avoid the increased memory requirements** you can use this pipeline to use an alternative read placement approach, which is typically the most memory-intensive step of PICRUSt2. [See here for details](https://github.com/picrust/picrust2/wiki/Swapping-in-SEPP-for-read-placement-with-q2-picrust2).
+
+
 
 ### q2-picrust2 Running Example
 
