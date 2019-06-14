@@ -20,7 +20,7 @@ PICRUSt2 wraps a number of tools to generate functional predictions from amplico
 ### For phylogenetic placement of reads:
 * **HMMER** ([website](http://hmmer.org/))
 * **EPA-NG** ([paper](https://academic.oup.com/sysbio/advance-article/doi/10.1093/sysbio/syy054/5079844), [website](https://github.com/Pbdas/epa-ng))
-* **gappa** ([pre-print](https://www.biorxiv.org/content/early/2018/06/14/346353), [website](https://github.com/lczech/gappa)).
+* **gappa** ([paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0217050), [website](https://github.com/lczech/gappa)).
 
 ### For hidden state prediction:
 * **castor** ([paper](https://academic.oup.com/bioinformatics/article/34/6/1053/4582279), [website](https://cran.r-project.org/package=castor))
