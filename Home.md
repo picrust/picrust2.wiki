@@ -1,4 +1,4 @@
-PICRUSt2 (**P**hylogenetic **I**nvestigation of **C**ommunities by **R**econstruction of **U**nobserved **St**ates) is a software for predicting functional abundances based only on marker gene sequences.
+PICRUSt2 (**P**hylogenetic **I**nvestigation of **C**ommunities by **R**econstruction of **U**nobserved **St**ates) is a software for predicting functional abundances based only on marker gene sequences. Check out the pre-print [here](https://www.biorxiv.org/content/10.1101/672295v1).
 
 "Function" usually refers to gene families such as KEGG orthologs and Enzyme Classification numbers, but predictions can be made for any arbitrary trait. Similarly, predictions are typically based on 16S rRNA gene sequencing data, but other marker genes can also be used. 
 
@@ -15,7 +15,7 @@ PICRUSt2 includes these and other improvements over the original version:
 [[images/PICRUSt2_flowchart.png]]
 
 ## Citations
-PICRUSt2 wraps a number of tools to generate functional predictions from amplicon sequences. **If you use PICRUSt2 you also need to cite the below tools**.
+PICRUSt2 wraps a number of tools to generate functional predictions from amplicon sequences. **The citation for PICRUSt2 is currently [this pre-print](https://www.biorxiv.org/content/10.1101/672295v1). However, if you use PICRUSt2 you also need to cite the below tools**.
 
 ### For phylogenetic placement of reads:
 * **HMMER** ([website](http://hmmer.org/))
