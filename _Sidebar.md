@@ -14,5 +14,9 @@
 
 ### [PICRUSt2 QIIME2 plugin](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial)
 
+### [Key Limitations](https://github.com/picrust/picrust2/wiki/Key-Limitations)
+
+### [Validation with paired metagenomes](https://github.com/picrust/picrust2/wiki/Validation-with-paired-metagenomes)
+
 ### [FAQ](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions)
 
