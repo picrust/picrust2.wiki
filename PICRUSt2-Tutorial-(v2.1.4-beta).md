@@ -35,7 +35,7 @@ predictions for EC numbers and MetaCyc pathways.
 
 ### How to interpret PICRUSt2 output
 
-The most important thing to keep in mind when running PICRUSt2 is that **predictions** of functional potential are output. This data can be useful for generating hypotheses, but should always be interpreted cautiously especially when focused on a single function or predictions for a single ASV (or OTU). **You should read through the [key limitations of metagenome inference](https://github.com/picrust/picrust2/wiki/Key-Limitations)** before proceeding. 
+The most important thing to keep in mind when running PICRUSt2 is that **predictions** of functional potential are output. This data can be useful for generating hypotheses, but should always be interpreted cautiously especially when focused on a single function or predictions for a single ASV (or OTU). **You should read through the [key limitations of metagenome inference](https://github.com/picrust/picrust2/wiki/Key-Limitations) before proceeding.**
 
 The final output tables produced by PICRUSt2 are essentially the read depth per ASV multiplied by the predicted function abundances per ASV. The output is calculated slightly differently depending on the file as described below, but that is the basic idea. Accordingly, the final tables are not output in terms of relative abundance and the abundances per sample will sum to a different number. 
 
