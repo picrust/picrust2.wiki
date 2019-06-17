@@ -1,4 +1,4 @@
-There are several limitations to keep in mind when analyzing PICRUSt2 output, which are mainly related to predictions being limited to the gene contents of existing reference genomes. If you are 
+There are several limitations to keep in mind when analyzing PICRUSt2 output, which are mainly related to predictions being limited to the gene contents of existing reference genomes.
 
 * The accuracy on any given sample type will depend heavily on the availability of appropriate reference genomes. You can partially assess this problem by computing the per-ASV and sample-weighted nearest-sequenced taxon index (NSTI) values, which will give you a rough idea of how well-represented your ASVs are by the reference database (see [tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.4-beta))). However, **16S rRNA gene sequences do not typically enable resolution of strain variation within a species.** Strains of prokaryotic species can vary in gene content to remarkable degrees so the predictions should always be taken with a grain of salt.
 
