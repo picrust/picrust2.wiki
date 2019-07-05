@@ -68,6 +68,14 @@ You can use ```awk``` to parse FASTA files this way:
 
 Where FASTA_IN and FASTA_OUT are the names of the input and output FASTA files.
 
+### Should I rarefy or transform the predictions after running PICRUSt2?
+
+The output predictions are very similar to the input format of read counts in that they are compositional data. This means that you definitely need to control for the compositionally somehow and you cannot just perform standard tests (like a t-test) on the raw abundances output.
+
+You could use a tool explicitly meant for compositional data (see these articles for the motivation and possible approaches: https://www.nature.com/articles/s41467-019-10656-5 and https://www.frontiersin.org/articles/10.3389/fmicb.2017.02224/full). However, It is currently controversial in the field which approach is best to use.
+
+Rarefying each sample’s predicted function abundances to the same count would in practice be very similar to transforming the data to % (unless there is high variance in read depth across your samples). I typically do not rarefy sequencing data and instead just ensure that all samples have passed a minimum depth threshold of ~4000 reads (before running PICRUSt2 - visualizing rarefaction curves can help you choose a threshold). Either way, you will want to use a tool that treats relative abundances appropriately instead of using an approach like Wilcoxon or t-tests on the relative abundances.
+
 ## Errors and Warnings
 
 ### How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 2 -n -o /tmp/picrust2_out/16S_predicted -m mp
