@@ -13,8 +13,6 @@
   * [Generate metagenome predictions](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.4-beta)#generate-metagenome-predictions)
   * [Pathway-level inference](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.4-beta)#pathway-level-inference)
   * [Add functional descriptions](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.4-beta)#add-functional-descriptions)
-* [Optionally visualize the PICRUSt2 output in STAMP](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.4-beta)#optionally-visualize-the-picrust2-output-in-stamp
-)
 
 All past and present official PICRUSt2 tutorials are listed [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorials). Make sure you are looking at the correct version of the tutorial.
 
