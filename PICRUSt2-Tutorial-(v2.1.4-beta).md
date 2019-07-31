@@ -388,7 +388,7 @@ conda deactivate
 conda install -c bioconda stamp
 ```
 
-Then simply type the following to start:
+Then simply type the following to start (try `STAMP` if the below command fails):
 ```
 stamp
 ```
