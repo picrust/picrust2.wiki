@@ -376,23 +376,4 @@ add_descriptions.py -i pathways_out/path_abun_unstrat.tsv.gz -m METACYC \
 
 Note that the mapping of function ids to descriptions can also be found in the files within this folder of the PICRUSt2 repository: ```picrust2/picrust2/default_files/description_mapfiles/```.
 
-## Optionally visualize the PICRUSt2 output in STAMP
-As mentioned above, there are many possible ways to analyze the PICRUSt2 output. [STAMP](http://kiwi.cs.dal.ca/Software/STAMP) is one tool that can be used that requires no background in scripting languages. **This tool is very useful for visualizing microbiome data, but note that there are better alternatives for conducting statistical tests with compositional data** (such as the [ALDEx2 R package](https://bioconductor.org/packages/release/bioc/html/ALDEx2.html)).
-
-1: Install STAMP (this has to be installed on a local machine, not a server since it has a graphical interface).
-* Windows: [Download](https://github.com/dparks1134/STAMP/releases/download/v2.1.3/STAMP_2_1_3.exe) and install.
-* Mac or Linux:
-
-```
-conda deactivate
-conda install -c bioconda stamp
-```
-
-Then simply type the following to start (try `STAMP` if the below command fails):
-```
-stamp
-```
-
-2: If you ran PICRUSt2 on a remote server you will need to download and uncompress `path_abun_unstrat_descrip.tsv.gz` and `metadata.tsv` to your own computer. You can use WinSCP (for Windows) or CyberDuck (for Mac).
-
-3: Start up STAMP and load in the `path_abun_unstrat_descrip.tsv` as the **Profile File**, and the `metadata.tsv` file as the **Group metadata file**. You can now explore the data overall with heatmaps and ordination tools like PCA or alternatively compare boxplots of the relative abundance of individual predicted pathways.
+As mentioned above, there are many possible ways to analyze the PICRUSt2 output. [STAMP](http://kiwi.cs.dal.ca/Software/STAMP) is one tool that can be used that requires no background in scripting languages. **This tool is very useful for visualizing microbiome data, but note that there are better alternatives for conducting statistical tests with compositional data** (such as the [ALDEx2 R package](https://bioconductor.org/packages/release/bioc/html/ALDEx2.html)). If you would like to try out STAMP for visualizing the PICRUSt2 output, see [here](https://github.com/picrust/picrust2/wiki/STAMP-example).
