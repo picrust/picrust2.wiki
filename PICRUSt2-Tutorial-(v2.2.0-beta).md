@@ -328,33 +328,33 @@ sample  function        taxon   taxon_abun      taxon_rel_abun  genome_function_
 100CHE6KO       EC:1.1.1.1      20e568023c10eaac834f1c110aacea18        26.0    1.9607843137254901      2       52.0    3.9215686274509802
 100CHE6KO       EC:1.1.1.1      288c8176059111c4c7fdfb0cd5afce64        25.5    1.9230769230769231      1       25.5    1.9230769230769231
 100CHE6KO       EC:1.1.1.1      343635a5abc8d3b1dbd2b305eb0efe32        16.0    1.206636500754148       1       16.0    1.206636500754148
-...
 ```
 
 The columns of this file are:
 
-* sample - The sample ID.
+* **sample** - The sample ID.
 
-* function - Function ID (typically gene family or pathway).
+* **function** - Function ID (typically gene family or pathway).
 
-* taxon - Taxon ID (typically an ASV ID).
+* **taxon** - Taxon ID (typically an ASV ID).
 
-* taxon_abun - Abundance of this taxon in the sample. If abundances were normalized by marker gene abundance this will be the normalized abundance, but NOT in terms of relative abundance.
+* **taxon_abun** - Abundance of this taxon in the sample. If abundances were normalized by marker gene abundance this will be the normalized abundance, but NOT in terms of relative abundance.
 
-* taxon_rel_abun - This is the same as the "taxon_abun" column, but in terms of relative abundance (so that the sum of all taxa abundances per sample is 100).
+* **taxon_rel_abun** - This is the same as the "taxon_abun" column, but in terms of relative abundance (so that the sum of all taxa abundances per sample is 100).
 
-* genome_function_count - Predicted copy number of this function per taxon.
+* **genome_function_count** - Predicted copy number of this function per taxon.
 
-* taxon_function_abun - Multiplication of taxon_abun column by genome_function_count column.
+* **taxon_function_abun** - Multiplication of "taxon_abun" column by "genome_function_count" column.
 
-* taxon_rel_function_abun - Multiplication of taxon_function_abun column by genome_function_count column.
+* **taxon_rel_function_abun** - Multiplication of "taxon_rel_abun" column by "genome_function_count" column.
 
-One thing to watch out for is that if you want to input this table of ASV contributions to another tool you should not use the `--min_reads` and `--min_samples` option to collapse rare ASVs to the  `RARE` category since treating rare taxa as a single taxon would likely be inappropriate (this will not happen by default).
+One thing to watch out for is that if you want to input this table of ASV contributions to another tool you should not use the `--min_reads` and `--min_samples` option to collapse rare ASVs to the  `RARE` category since treating rare taxa as a single taxon would likely be inappropriate for many analyses (this will not happen by default).
 
 This filetype was recently added to PICRUSt2 and is similar to the input required for several programs like [BURRITO](http://borenstein-lab.github.io/burrito/) and [MIMOSA](https://github.com/borenstein-lab/MIMOSA). These tools expect the legacy format of this table output by PICRUSt1. To generate this file in legacy format you can run:
-`
+
+```
 convert_table.py EC_metagenome_out/pred_metagenome_contrib.tsv.gz -c contrib_to_legacy -o EC_metagenome_out/pred_metagenome_contrib.legacy.tsv.gz
-`
+```
 
 ### Pathway-level inference
 
