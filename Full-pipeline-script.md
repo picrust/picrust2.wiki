@@ -73,7 +73,7 @@ All of the output files produced by the pipeline (including intermediate files, 
 
 * ```--skip_minpath``` -Do not run MinPath to identify which pathways are present as a first pass (MinPath is run by default).
 
-* ```--per_sequence_contrib``` - Option to specify that stratified abundances should be reported in terms of the contribution by each predicted genome rather than how much each genome is contributing to the overall community abundance. In other words, pathway abundances will be calculated for each individual predicted genome. Stratified coverages will only be reported when this option is used (and ```--coverage``` is set).
+* ```--per_sequence_contrib``` - Option to specify that stratified abundances should be reported in terms of the contribution by each predicted genome rather than how much each genome is contributing to the overall community abundance. In other words, pathway abundances will be calculated for each individual predicted genome. Stratified coverages will only be reported when this option is used (and ```--coverage``` is set). **As of v2.2.0-b**, unstratified pathway abundances based on the community-wide pathway abundances and also based on the per-sequence pathway abundances will be output when this option is used.
 
 * ```--wide_table``` -Output wide-format stratified table of metagenome
                         predictions when `--strat_out` is set. This is the
