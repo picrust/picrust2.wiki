@@ -23,6 +23,7 @@ The input arguments/options are:
 
 * ```min_reads INT``` - Min number of reads an ASV must have to NOT be collapsed into "RARE" category. Default: 1.
 * ```min_samples INT``` - Min number of samples an ASV must be in to NOT be collapsed into "RARE" category. Default: 1.
+* `--metagenome_contrib` - Output long-form gzipped table called "metagenome_contrib.tsv.gz" that breaks down how each input ASV is contributing to each predicted gene family. Note that the column names of this file refers to OTUs for backwards compatability (**Note this option was only present in v2.1.4-b and as of v2.2.0-b this is the default stratified output format**).
 * ```--strat_out``` - Flag to indicate that stratified output should also be generated.
 * ```--wide_table``` -Output wide-format stratified table of metagenome
                         predictions when `--strat_out` is set. This is the
