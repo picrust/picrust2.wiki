@@ -28,3 +28,8 @@ The input arguments and options to this command are:
 * ```--per_sequence_contrib``` - Option to specify that stratified abundances should be reported in terms of the contribution by each predicted genome rather than how much each genome is contributing to the overall community abundance. In other words, pathway abundances will be calculated for each individual predicted genome. Both ```--per_sequence_abun``` and ```--per_sequence_function``` need to be specified when this option is set. Stratified coverages will only be reported when this option is used (and ```--coverage``` is set).
 * ```--per_sequence_abun``` - Path to sequence abundance table normalized by marker-gene abundances (file output by ```metagenome_pipeline.py``` step named "seqtab_norm.tsv.gz" by default).
 * ```--per_sequence_function``` - Path to predicted gene family abundance per sequence (main output file of hidden-state prediction step named "EC_predicted.tsv.gz" by default).
+* ```--wide_table``` - Flag to specify that wide-format stratified table
+                        should be output rather than metagenome contribution
+                        table. This is the deprecated method of generating
+                        stratified tables since it is extremely memory
+                        intensive (default: False).
