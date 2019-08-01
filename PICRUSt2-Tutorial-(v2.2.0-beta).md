@@ -1,4 +1,4 @@
-* [Background](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.4-beta)#background)
+* [Background](#background)
   * [How to interpret PICRUSt2 output](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.4-beta)#how-to-interpret-picrust2-output)
   * [How to cite PICRUSt2](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.4-beta)#how-to-cite-picrust2)
 * [Installation](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.4-beta)#installation)
