@@ -353,7 +353,9 @@ One thing to watch out for is that if you want to input this table of ASV contri
 This filetype was recently added to PICRUSt2 and is similar to the input required for several programs like [BURRITO](http://borenstein-lab.github.io/burrito/) and [MIMOSA](https://github.com/borenstein-lab/MIMOSA). These tools expect the legacy format of this table output by PICRUSt1. To generate this file in legacy format you can run:
 
 ```
-convert_table.py EC_metagenome_out/pred_metagenome_contrib.tsv.gz -c contrib_to_legacy -o EC_metagenome_out/pred_metagenome_contrib.legacy.tsv.gz
+convert_table.py EC_metagenome_out/pred_metagenome_contrib.tsv.gz \
+                 -c contrib_to_legacy \
+                 -o EC_metagenome_out/pred_metagenome_contrib.legacy.tsv.gz
 ```
 
 ### Pathway-level inference
