@@ -51,7 +51,7 @@ All of the output files produced by the pipeline (including intermediate files, 
 
 * ```--no_regroup``` - Do not regroup input gene families to reactions as specified in the regrouping mapfile. This option should only be used if you are using custom reference and/or mapping files.
 
-* `--metagenome_contrib` - Output long-form gzipped table called "metagenome_contrib.tsv.gz" that breaks down how each input ASV is contributing to each predicted gene family. Note that the column names of this file refers to OTUs for backwards compatability.
+* `--metagenome_contrib` - Output long-form gzipped table called "metagenome_contrib.tsv.gz" that breaks down how each input ASV is contributing to each predicted gene family. Note that the column names of this file refers to OTUs for backwards compatability (**Note this option was only present in v2.1.4-b and as of v2.2.0-b this is the default stratified output format**).
 
 * ```--stratified``` - Flag to indicate that stratified tables should be generated at all steps (will increase run-time).
 
@@ -74,6 +74,17 @@ All of the output files produced by the pipeline (including intermediate files, 
 * ```--skip_minpath``` -Do not run MinPath to identify which pathways are present as a first pass (MinPath is run by default).
 
 * ```--per_sequence_contrib``` - Option to specify that stratified abundances should be reported in terms of the contribution by each predicted genome rather than how much each genome is contributing to the overall community abundance. In other words, pathway abundances will be calculated for each individual predicted genome. Stratified coverages will only be reported when this option is used (and ```--coverage``` is set).
+
+* ```--wide_table``` -Output wide-format stratified table of metagenome
+                        predictions when `--strat_out` is set. This is the
+                        deprecated method of generating stratified tables
+                        since it is extremely memory intensive. The stratified
+                        outfile is named `pred_metagenome_strat.tsv.gz` when
+                        this option is set (**added in v2.2.0-b**).
+* ```--skip_norm``` - Skip normalizing sequence abundances by predicted
+                        marker gene copy numbers (typically 16S rRNA genes).
+                        This step will be performed automatically unless this
+                        option is specified (**added in v2.2.0-b**).
 
 * `--remove_intermediate` - Remove the intermediate outfiles of the sequence placement and pathway inference steps.
 
