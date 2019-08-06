@@ -8,7 +8,7 @@
 
 * [Should I rarefy or transform the predictions after running PICRUSt2?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#should-i-rarefy-or-transform-the-predictions-after-running-picrust2)
 
-* [How can I run a custom or non-default database (such as the fungi 18S and ITS databases)?]()
+* [How can I run a custom or non-default database (such as the fungi 18S and ITS databases)?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-run-a-custom-or-non-default-database-such-as-the-fungi-18s-and-its-databases)
 
 
 ### Errors and Warnings
