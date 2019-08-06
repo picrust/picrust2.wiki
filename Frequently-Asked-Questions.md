@@ -91,7 +91,7 @@ Secondly, you need to specify the reference trait tables when running the hidden
 
 Note that if you are running `picrust2_pipeline.py` you would need to specify these two tables with the `--custom_trait_tables` and `--marker_gene_table` options. When running `picrust2_pipeline.py` you would also need to specify the EC number table with the `--reaction_func` option to specify that this table should be used for reconstructing pathway abundances in the next step.
 
-Finally, when inferring pathway abundances (`pathway_pipeline.py`) you would need to `change the pathway mapfile to be for pathways found in fungi only (the default is for MetaCyc pathways found in prokaryotes only). You can do this by setting `--pathway_map /home/gavin/github_repos/picrust_repos/picrust2/picrust2/default_files/pathway_mapfiles/metacyc_path2rxn_struc_filt_fungi.txt`.
+Finally, when inferring pathway abundances (`pathway_pipeline.py`) you would need to change the pathway mapfile to be for pathways found in fungi only (the default is for MetaCyc pathways found in prokaryotes only). You can do this by setting `--pathway_map /home/gavin/github_repos/picrust_repos/picrust2/picrust2/default_files/pathway_mapfiles/metacyc_path2rxn_struc_filt_fungi.txt`.
 
 Depending on what gene family to pathway mapping you would like to use you may also need to either change the mapfile for regrouping gene families to reactions (`--regroup_map`, which maps from EC numbers to MetaCyc reactions by default) or turn off the regrouping step with `--no_regroup`.
 
