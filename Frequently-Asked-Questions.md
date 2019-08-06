@@ -135,7 +135,9 @@ git clone https://github.com/picrust/picrust2.git
 
 ### How do I troubleshoot "ValueError: No sequence ids overlap between all three of the input files."?
 
-The most likely reason for this error is that your sequence ids are being interpreted differently depending on the input file. In particular, it's likely that in one object they are being interpreted as strings and as numbers in a different object. If so, this is a bug that will be addressed soon. For now you can best address it by simply prepending a string (like "seq") to the beginning of all of your sequence ids.
+If your sequence ids are numbers the most likely reason for this error is that your sequence ids are being interpreted differently depending on the input file. In particular, it's likely that in one object they are being interpreted as strings and as numbers in a different object. If so, this is a bug that will be addressed soon. For now you can best address it by simply prepending a string (like "seq") to the beginning of all of your sequence ids.
+
+If your sequence ids are already strings then this means that the tables are either malformed, the ids contain hidden characters or spaces in certain files, or that truly no ids overlap between the files, which could be due to inputting the wrong abundance table and FASTA at the first step of the pipeline.
 
 ## Pathway-level inference
 
