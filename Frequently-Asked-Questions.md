@@ -8,6 +8,9 @@
 
 * [Should I rarefy or transform the predictions after running PICRUSt2?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#should-i-rarefy-or-transform-the-predictions-after-running-picrust2)
 
+* [How can I run a custom or non-default database (such as the fungi 18S and ITS databases)?]()
+
+
 ### Errors and Warnings
 * [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 2 -n -o /tmp/picrust2_out/16S_predicted -m mp](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-this-error-error-running-this-command-hsppy--i-16s--t-tmpplaced_seqstre--p-2--n--o-tmppicrust2_out16s_predicted--m-mp)
 
@@ -75,6 +78,22 @@ The output predictions are very similar to the input format of read counts in th
 You could use a tool explicitly meant for compositional data (see these articles for the motivation and possible approaches: https://www.nature.com/articles/s41467-019-10656-5 and https://www.frontiersin.org/articles/10.3389/fmicb.2017.02224/full). However, It is currently controversial in the field which approach is best to use.
 
 Rarefying each sample’s predicted function abundances to the same count would in practice be very similar to transforming the data to % (unless there is high variance in read depth across your samples). I typically do not rarefy sequencing data and instead just ensure that all samples have passed a minimum depth threshold of ~4000 reads (before running PICRUSt2 - visualizing rarefaction curves can help you choose a threshold). Either way, you will want to use a tool that treats relative abundances appropriately instead of using an approach like Wilcoxon or t-tests on the relative abundances.
+
+### How can I run a custom or non-default database (such as the fungi 18S and ITS databases)?
+
+PICRUSt2 is intended to be able to easily incorporate custom databases for predictions. For example, fungal predictions are available for EC numbers based on 18S and ITS amplicons. In our [pre-print](https://www.biorxiv.org/content/10.1101/672295v1) we showed that these predictions perform **slightly** better than random. It is more challenging to evaluate fungi predictions with metagenomes with high proportions of prokaryotic DNA, but nonetheless it is important to realize that these predictions appear to be **substantially lower accuracy than predictions for 16S data**. Advanced users may still find these predictions useful, but we emphasize that the results must be taken with a grain of salt and we do not think this database will be useful for all users.
+
+Nonetheless, we will give examples of how to point to non-default database files by pointing to the fungal database. Importantly, these options could be changed in the `picrust2_pipeline.py` script (which wraps all of the key scripts), but the individual scripts will be referred to below.
+
+First, at the `place_seqs.py` step you need to specify a non-default reference database with the `--ref_dir` option. So this would be `--ref_dir picrust2/picrust2/default_files/fungi/fungi_ITS` to point to the fungal ITS files. The format of the required files in this directory is described [here](https://github.com/picrust/picrust2/wiki/Sequence-placement#using-custom-reference-files).
+
+Secondly, you need to specify the reference trait tables when running the hidden-state-prediction step (`hsp.py`). You can specify these tables one at a time when running this command with `--observed_trait_table`. For example, you would specify `--observed_trait_table picrust2/picrust2/default_files/fungi/ec_ITS_counts.txt.gz` to specify the EC numbers and `--observed_trait_table picrust2/picrust2/default_files/fungi/ITS_counts.txt.gz` to specify the ITS copy number for the fungi ITS database (with two separate `hsp.py` commands).
+
+Note that if you are running `picrust2_pipeline.py` you would need to specify these two tables with the `--custom_trait_tables` and `--marker_gene_table` options. When running `picrust2_pipeline.py` you would also need to specify the EC number table with the `--reaction_func` option to specify that this table should be used for reconstructing pathway abundances in the next step.
+
+Finally, when inferring pathway abundances (`pathway_pipeline.py`) you would need to `change the pathway mapfile to be for pathways found in fungi only (the default is for MetaCyc pathways found in prokaryotes only). You can do this by setting `--pathway_map /home/gavin/github_repos/picrust_repos/picrust2/picrust2/default_files/pathway_mapfiles/metacyc_path2rxn_struc_filt_fungi.txt`.
+
+Depending on what gene family to pathway mapping you would like to use you may also need to either change the mapfile for regrouping gene families to reactions (`--regroup_map`, which maps from EC numbers to MetaCyc reactions by default) or turn off the regrouping step with `--no_regroup`.
 
 ## Errors and Warnings
 
