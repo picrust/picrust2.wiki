@@ -16,7 +16,7 @@ qiime alignment mafft --i-sequences deblur_output/rep_seqs_filt.qza \
                       --o-alignment tree_out/rep_seqs_filt_aligned.qza
 ```
 
-### 4.2 Filtering multiple-sequence alignment
+### Filtering multiple-sequence alignment
 
 Variable positions in the alignment need to be masked before FastTree is run, which can be done with this command:
 
@@ -25,7 +25,7 @@ qiime alignment mask --i-alignment tree_out/rep_seqs_filt_aligned.qza \
   --o-masked-alignment tree_out/rep_seqs_filt_aligned_masked.qza
 ```
 
-### 4.3 Running FastTree
+### Running FastTree
 
 Finally FastTree can be run on this masked multiple-sequence alignment:
 
@@ -35,7 +35,7 @@ qiime phylogeny fasttree --i-alignment tree_out/rep_seqs_filt_aligned_masked.qza
                          --o-tree tree_out/rep_seqs_filt_aligned_masked_tree
 ```
 
-### 4.4 Add root to tree
+### Add root to tree
 
 FastTree returns an unrooted tree. One basic way to add a root to a tree is to add it add it at the midpoint of the largest tip-to-tip distance in the tree, which is done with this command:
 
@@ -44,7 +44,7 @@ qiime phylogeny midpoint-root --i-tree tree_out/rep_seqs_filt_aligned_masked_tre
                               --o-rooted-tree tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza
 ```
 
-### 4.5 Re-name file
+### Re-name file
 
 To keep this output filename consistent with the SOP you can simply make a copy of this output tree.
 
