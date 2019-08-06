@@ -18,7 +18,7 @@
 
 * [Why am I getting a "Permission denied" error when trying to clone the GitHub repository?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-a-permission-denied-error-when-trying-to-clone-the-github-repository)
 
-* [How do I troubleshoot "ValueError: No sequence ids overlap between all three of the input files."?]()
+* [How do I troubleshoot "ValueError: No sequence ids overlap between all three of the input files."?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-valueerror-no-sequence-ids-overlap-between-all-three-of-the-input-files)
 
 ### Pathway-level inference
 * [How can I determine KEGG pathway abundances from the predicted KO abundances?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-determine-kegg-pathway-abundances-from-the-predicted-ko-abundances)
@@ -135,7 +135,7 @@ git clone https://github.com/picrust/picrust2.git
 
 ### How do I troubleshoot "ValueError: No sequence ids overlap between all three of the input files."?
 
-The most likely reason for this error is that your sequence ids are being interpreted differently depending on the input file. In particular, it's likely that in one object they are being interpreted as strings and as numbers in a different object. If so, this is a bug that will be addressed in a future release. For now you can best address it by simply prepending a string (like "seq") to the beginning of all of your sequence ids.
+The most likely reason for this error is that your sequence ids are being interpreted differently depending on the input file. In particular, it's likely that in one object they are being interpreted as strings and as numbers in a different object. If so, this is a bug that will be addressed soon. For now you can best address it by simply prepending a string (like "seq") to the beginning of all of your sequence ids.
 
 ## Pathway-level inference
 
