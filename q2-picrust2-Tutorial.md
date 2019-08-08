@@ -47,7 +47,8 @@ qiime picrust2 full-pipeline \
    --output-dir q2-picrust2_output \
    --p-threads 1 \
    --p-hsp-method pic \
-   --p-max-nsti 2
+   --p-max-nsti 2 \
+   --verbose
 ```
 **Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest. However, we recommend that in practice users use the ```mp``` method (~54 min on 1 thread for this example).**
 
