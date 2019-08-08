@@ -48,7 +48,8 @@ qiime picrust2 custom-tree-pipeline --i-table mammal_biom.qza \
                                     --output-dir q2-picrust2_output \
                                     --p-threads 1 \
                                     --p-hsp-method pic \
-                                    --p-max-nsti 2
+                                    --p-max-nsti 2 \
+                                    --verbose
 ```
 
 The output artifacts of this command are the red boxes in the flowchart [here](https://github.com/picrust/picrust2/wiki). In addition, MetaCyc pathway coverages will also be output, which could help advanced users interpret the pathway completeness, but will not be used by most users.
