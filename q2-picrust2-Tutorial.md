@@ -61,7 +61,7 @@ These output files in (```q2-picrust2_output```) are:
 
 The artifacts are all of type ```FeatureTable[Frequency]```, which means they can be used with QIIME2 plugins that process and analyze these datatypes.
 
-For instance, you can get a summary of the pathway abundance file with this command, which you can view like any QIIME2 visualization.
+For instance, you can get summary information regarding the pathway abundance file (but note that the actual pathway abundance table itself is `q2-picrust2_output/pathway_abundance.qza`) with this command, which you can view like any QIIME2 visualization.
 
 ```
 qiime feature-table summarize \
