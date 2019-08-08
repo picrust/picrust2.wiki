@@ -41,12 +41,13 @@ These files correspond to the ASV count table, ASV sequences, and metadata for t
 
 You can run the full PICRUSt2 pipeline with the below command (should take ~25 min and 14 GB of RAM - this will be much faster if you can set more threads).
 ```
-qiime picrust2 full-pipeline --i-table mammal_biom.qza \
-                             --i-seq mammal_seqs.qza \
-                             --output-dir q2-picrust2_output \
-                             --p-threads 1 \
-                             --p-hsp-method pic \
-                             --p-max-nsti 2
+qiime picrust2 full-pipeline \
+   --i-table mammal_biom.qza \
+   --i-seq mammal_seqs.qza \
+   --output-dir q2-picrust2_output \
+   --p-threads 1 \
+   --p-hsp-method pic \
+   --p-max-nsti 2
 ```
 **Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest. However, we recommend that in practice users use the ```mp``` method (~54 min on 1 thread for this example).**
 
