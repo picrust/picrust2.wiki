@@ -62,7 +62,9 @@ The artifacts are all of type ```FeatureTable[Frequency]```, which means they ca
 For instance, you can get a summary of the pathway abundance file with this command, which you can view like any QIIME2 visualization.
 
 ```
-qiime feature-table summarize --i-table q2-picrust2_output/pathway_abundance.qza --o-visualization q2-picrust2_output/pathway_abundance.qzv
+qiime feature-table summarize \
+   --i-table q2-picrust2_output/pathway_abundance.qza \
+   --o-visualization q2-picrust2_output/pathway_abundance.qzv
 ```
 
 You should see a table like the one below, which describes the total pathway abundance per-sample (as well as other useful summaries). Note that this isn't the final result (that would be the ```FeatureTable[Frequency]``` files created above) you would analyze and is instead just a way to get some basic descriptions of the data.
@@ -74,7 +76,12 @@ You should see a table like the one below, which describes the total pathway abu
 The above metagenome predictions can be integrated into a number of QIIME2 analysis. For instance, you can quickly calculate diversity metrics based on these tables. The minimum sample pathway abundance found above was 239231, so we will rarify to this cut-off when calculating the core diversity metrics:
 
 ```
-qiime diversity core-metrics --i-table q2-picrust2_output/pathway_abundance.qza --p-sampling-depth 239231 --m-metadata-file mammal_metadata.tsv --output-dir pathabun_core_metrics_out --p-n-jobs 1
+qiime diversity core-metrics \
+   --i-table q2-picrust2_output/pathway_abundance.qza \
+   --p-sampling-depth 239231 \
+   --m-metadata-file mammal_metadata.tsv \
+   --output-dir pathabun_core_metrics_out \
+   --p-n-jobs 1
 ```
 
 Take a look at ```pathabun_core_metrics_out/bray_curtis_emperor.qzv``` in the QIIME2 viewer. You should see a ordination plot like this, which shows how the clear difference between this dataset is between carnivores and rodents:
@@ -84,13 +91,15 @@ Take a look at ```pathabun_core_metrics_out/bray_curtis_emperor.qzv``` in the QI
 The final output QZA files are QIIME2 ```FeatureTable[Frequency]``` files, which can be used with existing QIIME2 programs. If you want to use the tables outside of QIIME2 you can run this command to convert the pathway abundance table to BIOM format:
 
 ```
-qiime tools export --input-path q2-picrust2_output/pathway_abundance.qza \
-                   --output-path pathabun_exported
+qiime tools export \
+   --input-path q2-picrust2_output/pathway_abundance.qza \
+   --output-path pathabun_exported
 ```
 
 This command will convert a BIOM file to plain-text:
 ```
-biom convert -i pathabun_exported/feature-table.biom \
-             -o pathabun_exported/feature-table.biom.tsv \
-             --to-tsv
+biom convert \
+   -i pathabun_exported/feature-table.biom \
+   -o pathabun_exported/feature-table.biom.tsv \
+   --to-tsv
 ```
