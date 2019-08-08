@@ -69,7 +69,7 @@ qiime feature-table summarize \
    --o-visualization q2-picrust2_output/pathway_abundance.qzv
 ```
 
-You should see a table like the one below, which describes the total pathway abundance per-sample (as well as other useful summaries). Note that this isn't the final result (that would be the ```FeatureTable[Frequency]``` files created above) you would analyze and is instead just a way to get some basic descriptions of the data.
+You should see a table like the one below, which describes the total pathway abundance per-sample (as well as other useful summaries). This was created with the qiime2 2019.7 version of the plugin, which differs slightly from early versions. Note that this isn't the final result (that would be the ```FeatureTable[Frequency]``` files created above) you would analyze and is instead just a way to get some basic descriptions of the data.
 
 [[images/pathabun_summary_screenshot.png]]
 
