@@ -20,7 +20,7 @@
 
 * [How do I troubleshoot "ValueError: No sequence ids overlap between all three of the input files."?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-valueerror-no-sequence-ids-overlap-between-all-three-of-the-input-files)
 
-* [Why am I getting the error "SyntaxError: invalid syntax"?]()
+* [Why am I getting the error "SyntaxError: invalid syntax"?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-the-error-syntaxerror-invalid-syntax)
 
 ### Pathway-level inference
 * [How can I determine KEGG pathway abundances from the predicted KO abundances?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-determine-kegg-pathway-abundances-from-the-predicted-ko-abundances)
