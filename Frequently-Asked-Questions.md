@@ -20,6 +20,8 @@
 
 * [How do I troubleshoot "ValueError: No sequence ids overlap between all three of the input files."?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-valueerror-no-sequence-ids-overlap-between-all-three-of-the-input-files)
 
+* [Why am I getting the error "SyntaxError: invalid syntax"?]()
+
 ### Pathway-level inference
 * [How can I determine KEGG pathway abundances from the predicted KO abundances?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-determine-kegg-pathway-abundances-from-the-predicted-ko-abundances)
 
@@ -138,6 +140,10 @@ git clone https://github.com/picrust/picrust2.git
 If your sequence ids are numbers the most likely reason for this error is that your sequence ids are being interpreted differently depending on the input file. In particular, it's likely that in one object they are being interpreted as strings and as numbers in a different object. If so, this is a bug that will be addressed soon. For now you can best address it by simply prepending a string (like "seq") to the beginning of all of your sequence ids.
 
 If your sequence ids are already strings then this means that the tables are either malformed, the ids contain hidden characters or spaces in certain files, or that truly no ids overlap between the files, which could be due to inputting the wrong abundance table and FASTA at the first step of the pipeline.
+
+### Why am I getting the error "SyntaxError: invalid syntax"?
+
+The most likely reason you're getting this error is that you're running Python 2 rather than Python 3, which is required for PICRUSt2. One major difference in Python 3 compared to Python 2 is that `print` is now a function, which means that often syntax errors related to this incompatibility will include a print statement. This would certainly be the first thing to check if you run into this error.
 
 ## Pathway-level inference
 
