@@ -143,7 +143,7 @@ If your sequence ids are already strings then this means that the tables are eit
 
 ### Why am I getting the error "SyntaxError: invalid syntax"?
 
-The most likely reason you're getting this error is that you're running Python 2 rather than Python 3, which is required for PICRUSt2. One major difference in Python 3 compared to Python 2 is that `print` is now a function, which means that often syntax errors related to this incompatibility will include a print statement. This would certainly be the first thing to check if you run into this error.
+The most likely reason you're getting this error is that you're running Python 2 rather than Python 3, which is required for PICRUSt2. One major difference in Python 3 compared to Python 2 is that `print` is now a function, which means that often syntax errors related to this incompatibility will refer to the print function. This would certainly be the first thing to check if you run into this error.
 
 ## Pathway-level inference
 
