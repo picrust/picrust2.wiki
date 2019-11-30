@@ -22,6 +22,8 @@
 
 * [Why am I getting the error "SyntaxError: invalid syntax"?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-the-error-syntaxerror-invalid-syntax)
 
+* [Why am I getting this error: "Stopping - no ASV ids overlap between input FASTA and sequence abundance table"]
+
 ### Pathway-level inference
 * [How can I determine KEGG pathway abundances from the predicted KO abundances?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-determine-kegg-pathway-abundances-from-the-predicted-ko-abundances)
 
@@ -144,6 +146,18 @@ If your sequence ids are already strings then this means that the tables are eit
 ### Why am I getting the error "SyntaxError: invalid syntax"?
 
 The most likely reason you're getting this error is that you're running Python 2 rather than Python 3, which is required for PICRUSt2. One major difference in Python 3 compared to Python 2 is that `print` is now a function, which means that often syntax errors related to this incompatibility will refer to the print function. This would certainly be the first thing to check if you run into this error.
+
+### Why am I getting this error: "Stopping - no ASV ids overlap between input FASTA and sequence abundance table"
+
+When you get this error it means that the sequence ids in your input FASTA file of ASVs does not match the ASV ids in the input BIOM table.
+
+This can be difficult to troubleshoot if you don't know that BIOM files can be convert to simple text files, which can be done with this command:
+
+```
+biom convert -i BIOM -o BIOM.tsv --to-tsv
+```
+
+You can then compare the ids in the first column of this table to the headerlines in the input FASTA file to see how they differ. One common reason for them to differ is that there may be additional info besides the sequence id on each headerline. See [this section of the FAQ](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-restrict-a-fasta-file-to-be-the-first-field-per-line) for how to parse just the beginning of each line in a FASTA, which can usually fix this problem.
 
 ## Pathway-level inference
 
