@@ -157,7 +157,7 @@ This can be difficult to troubleshoot if you don't know that BIOM files can be c
 biom convert -i BIOM -o BIOM.tsv --to-tsv
 ```
 
-You can then compare the ids in the first column of this table to the headerlines in the input FASTA file to see how they differ. One common reason for them to differ is that there may be additional info besides the sequence id on each headerline. See [this section of the FAQ](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-restrict-a-fasta-file-to-be-the-first-field-per-line) for how to parse just the beginning of each line in a FASTA, which can usually fix this problem.
+You can then compare the ids in the first column of this table to the headerlines in the input FASTA file to see how they differ. One common reason for them to differ is that there may be additional info besides the sequence id on each FASTA headerline. See [this section of the FAQ](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-restrict-a-fasta-file-to-be-the-first-field-per-line) for how to parse just the beginning of each line in a FASTA, which can usually fix this problem.
 
 ## Pathway-level inference
 
