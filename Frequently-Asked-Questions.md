@@ -22,7 +22,7 @@
 
 * [Why am I getting the error "SyntaxError: invalid syntax"?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-the-error-syntaxerror-invalid-syntax)
 
-* [Why am I getting this error: "Stopping - no ASV ids overlap between input FASTA and sequence abundance table"]
+* [Why am I getting this error: "Stopping - no ASV ids overlap between input FASTA and sequence abundance table"](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-this-error-stopping---no-asv-ids-overlap-between-input-fasta-and-sequence-abundance-table)
 
 ### Pathway-level inference
 * [How can I determine KEGG pathway abundances from the predicted KO abundances?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-determine-kegg-pathway-abundances-from-the-predicted-ko-abundances)
