@@ -147,7 +147,7 @@ If your sequence ids are already strings then this means that the tables are eit
 
 The most likely reason you're getting this error is that you're running Python 2 rather than Python 3, which is required for PICRUSt2. One major difference in Python 3 compared to Python 2 is that `print` is now a function, which means that often syntax errors related to this incompatibility will refer to the print function. This would certainly be the first thing to check if you run into this error.
 
-### Why am I getting this error: "Stopping - no ASV ids overlap between input FASTA and sequence abundance table"
+### Why am I getting this error: "Stopping - no ASV ids overlap between input FASTA and sequence abundance table"?
 
 When you get this error it means that the sequence ids in your input FASTA file of ASVs do not match the ASV ids in the input BIOM table.
 
