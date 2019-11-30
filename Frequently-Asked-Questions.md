@@ -151,7 +151,7 @@ The most likely reason you're getting this error is that you're running Python 2
 
 When you get this error it means that the sequence ids in your input FASTA file of ASVs do not match the ASV ids in the input BIOM table.
 
-This can be difficult to troubleshoot if you don't know that BIOM files can be convert to simple text files, which can be done with this command:
+This can be difficult to troubleshoot if you don't know that BIOM files can be converted to a simple text format, which can be done with this command:
 
 ```
 biom convert -i BIOM -o BIOM.tsv --to-tsv
