@@ -10,6 +10,7 @@
 
 * [How can I run a custom or non-default database (such as the fungi 18S and ITS databases)?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-run-a-custom-or-non-default-database-such-as-the-fungi-18s-and-its-databases)
 
+* [How should I visualize PICRUSt2 data?]()
 
 ### Errors and Warnings
 * [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 2 -n -o /tmp/picrust2_out/16S_predicted -m mp](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-this-error-error-running-this-command-hsppy--i-16s--t-tmpplaced_seqstre--p-2--n--o-tmppicrust2_out16s_predicted--m-mp)
@@ -100,6 +101,15 @@ Note that if you are running `picrust2_pipeline.py` you would need to specify th
 Finally, when inferring pathway abundances (`pathway_pipeline.py`) you would need to change the pathway mapfile to be for pathways found in fungi only (the default is for MetaCyc pathways found in prokaryotes only). You can do this by setting `--map /home/gavin/github_repos/picrust_repos/picrust2/picrust2/default_files/pathway_mapfiles/metacyc_path2rxn_struc_filt_fungi.txt`.
 
 Depending on what gene family to pathway mapping you would like to use you may also need to either change the mapfile for regrouping gene families to reactions (`--regroup_map`, which maps from EC numbers to MetaCyc reactions by default) or turn off the regrouping step with `--no_regroup`.
+
+### How should I visualize PICRUSt2 data?
+
+Users typically plot the relative abundances of gene families between sample groupings, much like would be done for a gene profile from actual shotgun metagenomics data. You can get some ideas for plots you can make with this kind of data by looking at the [HUMAnN2 tutorial](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-humann2_barplot) and [BURRITO](http://borenstein-lab.github.io/burrito/).
+
+The output is a compositional datatype so you can also make similar plots that you would make for a table of taxonomic abundances, like a PCoA representing inter-sample distances and boxplots of individual features’ relative abundances between groups.
+
+In terms of exploring the data in general, I personally prefer making plots in R and with ggplot2. One possible alternative is to use [STAMP](http://kiwi.cs.dal.ca/Software/STAMP), which is a user-friendly tol for visualizing microbiome data (although sometimes this tool can be difficult to install on Macs).
+
 
 ## Errors and Warnings
 
