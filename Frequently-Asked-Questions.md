@@ -10,7 +10,7 @@
 
 * [How can I run a custom or non-default database (such as the fungi 18S and ITS databases)?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-run-a-custom-or-non-default-database-such-as-the-fungi-18s-and-its-databases)
 
-* [How should I visualize PICRUSt2 data?]()
+* [How should I visualize PICRUSt2 data?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-should-i-visualize-picrust2-data)
 
 ### Errors and Warnings
 * [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 2 -n -o /tmp/picrust2_out/16S_predicted -m mp](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-this-error-error-running-this-command-hsppy--i-16s--t-tmpplaced_seqstre--p-2--n--o-tmppicrust2_out16s_predicted--m-mp)
