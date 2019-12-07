@@ -140,6 +140,8 @@ In addition, the header-line for each sequence (lines starting with ">") should
 only contain the sequence id. If your file has additional information on each
 header-line following the sequence id [see here](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-restrict-a-fasta-file-to-be-the-first-field-per-line).
 
+The one restriction is that the input ASVs should cover the same section of the marker gene (i.e. correspond to the same variable region of the 16S rRNA gene in this case). Ideally the input ASVs should all be the same length, because **if your input ASVs are of substantially varying lengths (or correspond to non-homologous sections of the marker gene) this can result in different placements in the reference tree compared to if ASVs were placed independently.** If your data does not fit this description then you can always use an alternative method for making a tree of study and reference sequences and simply skip the first step of this pipeline.
+
 The next file is a bit tricky to view since it is a BIOM file which is binary
 encoded (not easily viewed with a plain-text viewer). We can get a sense of
 what the first few columns and rows look like by using the following command:
