@@ -8,7 +8,7 @@ You can see a description of the PICRUSt2 command by running:
 ```
 qiime picrust2 custom-tree-pipeline --help
 ```
-The required inputs are ```--i-table``` and ```--i-tree```, which need to correspond to QIIME2 artifacts of types FeatureTable[Frequency] and Phylogeny[Rooted], respectively. The Feature Table needs to contain the abundances of ASVs (i.e. a BIOM table) and the tree file needs to contain the ASVs placed into the PICRUSt2 reference tree. **Note that these ASVs should cover the same homologous region of the marker gene and be extremely similar in length.**
+The required inputs are ```--i-table``` and ```--i-tree```, which need to correspond to QIIME2 artifacts of types FeatureTable[Frequency] and Phylogeny[Rooted], respectively. The Feature Table needs to contain the abundances of ASVs (i.e. a BIOM table) and the tree file needs to contain the ASVs placed into the PICRUSt2 reference tree.
 
 We will be using test files from the PICRUSt2 tutorial for this example. You can download these files using the below commands:
 ```
