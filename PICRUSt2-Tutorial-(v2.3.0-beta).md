@@ -14,7 +14,7 @@
   * [Pathway-level inference](#pathway-level-inference)
   * [Add functional descriptions](#add-functional-descriptions)
 
-All past and present official PICRUSt2 tutorials are listed [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorials).
+Past PICRUSt2 tutorials are listed [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorials).
 
 ## Background
 PICRUSt2 (**P**hylogenetic **I**nvestigation of **C**ommunities by **R**econstruction of **U**nobserved **St**ates) is a software for predicting functional abundances based only on marker gene sequences.
