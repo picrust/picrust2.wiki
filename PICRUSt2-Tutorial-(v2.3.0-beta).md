@@ -364,7 +364,7 @@ convert_table.py EC_metagenome_out/pred_metagenome_contrib.tsv.gz \
 
 The last major step of the PICRUSt2 pipeline is to infer pathway-level abundances with `pathway_pipeline.py` ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances)).
 
-By default this script infers MetaCyc pathway abundances based on EC number abundances, although different gene families and pathways can also be optionally specified. This script performs a number of steps *by default*, which are based on the approach implemented in [HUMAnN2](https://bitbucket.org/biobakery/humann2/wiki/Home):
+By default this script infers MetaCyc pathway abundances based on EC number abundances, although different gene families and pathways can also be optionally specified. This script performs a number of steps *by default*, which are meant to be as similar as possible to the approach implemented in [HUMAnN2](https://bitbucket.org/biobakery/humann2/wiki/Home):
 * Regroups EC numbers to MetaCyc reactions.
 * Infers which MetaCyc pathways are present based on these reactions with [MinPath](http://omics.informatics.indiana.edu/MinPath/).
 * Calculates and returns the abundance of pathways identified as present.
