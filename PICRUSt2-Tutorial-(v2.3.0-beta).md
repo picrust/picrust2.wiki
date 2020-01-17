@@ -170,8 +170,6 @@ We can get more information about the rest of the table by using this command:
 biom summarize-table -i table.biom
 ```
 
-![#f03c15](https://placehold.it/15/f03c15/000000?text=+) **Note that for your own data you should make sure that your sequence ids are strings (like the ids above) and not numeric since sometimes this can cause problems (this issue should be resolved soon). One way to address this problem is to prepend a string like _seq_ to the start of all of your sequence ids.** ![#f03c15](https://placehold.it/15/f03c15/000000?text=+)
-
 ### Data pre-processing
 
 The input tutorial datafiles have already been pre-processed, but there are a
