@@ -18,7 +18,6 @@ PICRUSt2 includes these and other improvements over the original version:
 PICRUSt2 wraps a number of tools to generate functional predictions from amplicon sequences. **The citation for PICRUSt2 is currently [this pre-print](https://www.biorxiv.org/content/10.1101/672295v1). However, if you use PICRUSt2 you also need to cite the below tools**.
 
 ### For phylogenetic placement of reads:
-* **HMMER** ([website](http://hmmer.org/))
 * **EPA-NG** ([paper](https://academic.oup.com/sysbio/advance-article/doi/10.1093/sysbio/syy054/5079844), [website](https://github.com/Pbdas/epa-ng))
 * **gappa** ([paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0217050), [website](https://github.com/lczech/gappa)).
 
