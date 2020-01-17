@@ -28,6 +28,8 @@ The key steps of the PICRUSt2 pipeline are indicated in the below flowchart.
 
 [[images/PICRUSt2_flowchart.png]]
 
+"ASVs" refers to Amplicon Sequence Variants, which are the marker gene sequences (typically 16S rRNA gene sequences).
+
 In this tutorial example 16S rRNA gene sequencing data will be used to generate
 predictions for EC numbers and MetaCyc pathways.
 
