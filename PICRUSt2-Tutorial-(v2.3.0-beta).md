@@ -252,7 +252,7 @@ hsp.py -i 16S -t out.tre -o marker_predicted_and_nsti.tsv.gz -p 1 -n
 hsp.py -i EC -t out.tre -o EC_predicted.tsv.gz -p 1
 ```
 
-The output files of these commands are ```marker_predicted_and_nsti.tsv.gz``` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/marker_predicted_and_nsti.tsv.gz)) and ```EC_predicted.tsv.gz``` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_predicted.tsv.gz)). **Note that these files are gzip compressed to save space.** We can take a look at them using `zless -S` (`zless` is like `less`, but for gzipped files and the `-S` option turns off line wrapping so it is easier to see):
+The output files of these commands are ```marker_predicted_and_nsti.tsv.gz``` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/marker_predicted_and_nsti.tsv.gz)) and ```EC_predicted.tsv.gz``` ([download](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S_output/EC_predicted.tsv.gz)). **Note that these files are gzip compressed to save space.** We can take a look at them using `zless -S` (`zless` is like `less`, but for gzipped files, and the `-S` option turns off line wrapping so it is easier to see):
 
 ```
 zless -S marker_predicted_and_nsti.tsv.gz
