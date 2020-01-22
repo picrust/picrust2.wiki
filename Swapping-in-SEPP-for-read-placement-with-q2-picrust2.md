@@ -27,14 +27,15 @@ These files correspond to the ASV count table, ASV sequences, and metadata for t
 
 To place the ASVs we will first run ```q2-fragment-insertion``` against the PICRUSt2 reference multiple-sequence alignment and phylogeny. Note that using this sequence placement approach differs from the default PICRUSt2 pipeline, but is easier to integrate with the QIIME2 framework. **Note that you need to place your ASVs into the PICRUSt2 reference files - if you place your ASVs into the default SEPP reference files you will get downstream errors. The reference file used here is the same ones you would use with your own data**. Download the reference file and place the study sequences into the tree:
 ```
-wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/picrust2_default_sepp_ref.qza -O picrust2_default_sepp_ref.qza 
+wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/picrust2_default_sepp_ref.qza \
+     -O picrust2_default_sepp_ref.qza 
  
 qiime fragment-insertion sepp --i-representative-sequences mammal_seqs.qza \
                               --p-threads 1 \
                               --i-reference-database picrust2_default_sepp_ref.qza \
                               --output-dir tutorial_placed_out
 ```
-Note that with older versions of q2-fragment-insertion you will need to specify the reference [tree](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/reference.tre.qza) and [multiple-sequence alignment](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/reference.fna.qza) separately.
+Note that in QIIME 2 versions prior to 2019.10 that the q2-fragment-insertion options are different. For these versions you will need to specify the reference [tree](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/reference.tre.qza) and [multiple-sequence alignment](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/reference.fna.qza) separately.
 
 Now that we have our placed ASVs we can run ```qiime picrust2 custom-tree-pipeline```. The main options currently available in this plugin allow you to change the number of threads (```--p-threads```), the hidden-state prediction (HSP) method (```--p-hsp-method```), and the maximum NSTI value (```--p-max-nsti```). Note that there are many more options available for the [standalone PICRUSt2 version]((https://github.com/picrust/picrust2/wiki/Full-pipeline-script)), which you could run outside of QIIME 2. 
 
