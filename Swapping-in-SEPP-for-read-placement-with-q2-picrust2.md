@@ -58,6 +58,5 @@ These output files in (```q2-picrust2_output```) are:
 * ```ec_metagenome.qza``` - EC metagenome predictions (rows are EC numbers and columns are samples).
 * ```ko_metagenome.qza``` - KO metagenome predictions (rows are KOs and columns are samples).
 * ```pathway_abundance.qza``` - MetaCyc pathway abundance predictions (rows are pathways and columns are samples).
-* ```pathway_coverage.qza``` - MetaCyc pathway predicted coverages (rows are pathways and columns are samples).
 
-The artifacts are all of type ```FeatureTable[Frequency]```, which means they can be used with QIIME2 plugins that process and analyze these datatypes. Please see the main q2-picrust2 tutorial for examples of how to get quick summaries of the data and how to export the output to a table.
+The artifacts are all of type ```FeatureTable[Frequency]```, which means they can be used with QIIME2 plugins that process and analyze these datatypes. Please see the [main q2-picrust2 tutorial](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial) for examples of how to get quick summaries of the data and how to export the output to a table.
