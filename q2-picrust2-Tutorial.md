@@ -90,7 +90,7 @@ Take a look at ```pathabun_core_metrics_out/bray_curtis_emperor.qzv``` in the QI
 
 [[images/pathabun_pcoa_screenshot.png]]
 
-The final output QZA files are QIIME2 ```FeatureTable[Frequency]``` files, which can be used with existing QIIME2 programs. If you want to use the tables outside of QIIME2 you can run this command to convert the pathway abundance table to BIOM format:
+The final output QZA files are QIIME 2 ```FeatureTable[Frequency]``` files, which can be used with existing QIIME 2 programs. Users are typically most interested in the predicted KEGG orthologs and MetaCyc pathways. If you want to use the tables outside of QIIME 2 you can convert the files to be BIOM format. For example, you can run this command to convert the pathway abundance table to BIOM format:
 
 ```
 qiime tools export \
@@ -98,7 +98,8 @@ qiime tools export \
    --output-path pathabun_exported
 ```
 
-This command will convert a BIOM file to plain-text:
+
+This command will convert a BIOM file to plain-text, which for the pathway abundance table would look like this:
 ```
 biom convert \
    -i pathabun_exported/feature-table.biom \
