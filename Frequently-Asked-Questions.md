@@ -171,6 +171,15 @@ You can then compare the ids in the first column of this table to the headerline
 
 ## Pathway-level inference
 
+### How are the MetaCyc pathway abundances calculated?
+
+Pathway abundances are calculated as the harmonic mean of the key reaction abundances in a sample (the distinction of "key" reactions is for structured pathways like MetaCyc, which have both optional and key reactions). This approach is used to keep the output as similar as possible to HUMAnN2.
+
+The MetaCyc reaction abundances are based on the predicted EC number abundances (the mapping file `ec_level4_to_metacyc_rxn.tsv` shows how they are linked). Note that mainly the EC numbers and MetaCyc reactions are 1:1 links, but not all.
+
+Because the MetaCyc reactions are based on regrouping the predicted EC numbers the resulting pathway predictions also partially correspond to the original read counts. To understand this, it's important understand how the EC gene family abundances are calculated per ASV: by default, the read depth per ASV is divided by the predicted number of 16S rRNA genes and then multiplied by the predicted copy number of each EC number.
+
+
 ### How can I determine KEGG pathway abundances from the predicted KO abundances?
 
 KEGG is a closed source database of gene families and pathways, which means that accessing the latest mappings of gene families to pathways is not possible for many users. The Integrated Microbial Genomes database has distributed KEGG ortholog information for genomes in their database, but not mappings from gene families to pathways. Since researchers are not consistently using the most recent mappings of gene families to pathways this can cause a lot of confusion, which is why the focus of pathway-level predictions has shifted to MetaCyc pathways in PICRUSt2
