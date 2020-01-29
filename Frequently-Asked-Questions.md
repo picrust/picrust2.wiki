@@ -26,6 +26,8 @@
 * [Why am I getting this error: "Stopping - no ASV ids overlap between input FASTA and sequence abundance table"?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-this-error-stopping---no-asv-ids-overlap-between-input-fasta-and-sequence-abundance-table)
 
 ### Pathway-level inference
+* [How are the MetaCyc pathway abundances calculated?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-are-the-metacyc-pathway-abundances-calculated)
+
 * [How can I determine KEGG pathway abundances from the predicted KO abundances?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-determine-kegg-pathway-abundances-from-the-predicted-ko-abundances)
 
 * [How can I run categorize_by_function.py like in PICRUSt1?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-run-categorize_by_functionpy-like-in-picrust1)
