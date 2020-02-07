@@ -2,7 +2,7 @@ _Below are major bug reports and announcements cross-posted from the google grou
 
 ### Bug report: Very poorly aligning input sequences not treated correctly prior to v2.3.0-b 
 
-[Original post](https://groups.google.com/forum/#!topic/picrust-users/PMT1i3e80dY)
+[Original post](https://groups.google.com/forum/#!topic/picrust-users/PMT1i3e80dY)  
 Date: 2020-02-07
 
 It's come to my attention that input sequences for PICRUSt2 that do not align at all to the reference sequences can nonetheless be placed very close to the tips of the reference tree (and so would have low nearest-sequence taxon index [NSTI] values). This was resolved in v2.3.0-b, but I just realized that if anyone had input a dataset of sequences that all matched poorly to the reference sequences then the pipeline would have finished running anyway.
