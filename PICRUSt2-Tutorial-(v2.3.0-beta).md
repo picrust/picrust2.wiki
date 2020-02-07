@@ -138,7 +138,7 @@ processing pipeline is used for 16S rRNA gene data. However, this file
 **should not contain raw (i.e. non-denoised/unclustered) read sequences**.
 In addition, the header-line for each sequence (lines starting with ">") should
 only contain the sequence id. If your file has additional information on each
-header-line following the sequence id [see here](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-restrict-a-fasta-file-to-be-the-first-field-per-line).
+header-line following the sequence id [see here](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-restrict-a-fasta-file-to-be-the-first-field-per-line). Lastly, **these sequences should be on the positive strand of the 16S rRNA gene**.
 
 The next file is a bit tricky to view since it is a BIOM file which is binary
 encoded (not easily viewed with a plain-text viewer). We can get a sense of
