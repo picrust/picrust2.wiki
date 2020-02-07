@@ -2,7 +2,7 @@
 
 ### [Major bug reports and announcements](https://github.com/picrust/picrust2/wiki/Major-Bug-Reports-and-Announcements)
 
-### [Key Limitations](https://github.com/picrust/picrust2/wiki/Key-Limitations)
+### [Key limitations](https://github.com/picrust/picrust2/wiki/Key-Limitations)
 
 ### [Installation](https://github.com/picrust/picrust2/wiki/Installation)
 
