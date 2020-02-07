@@ -11,5 +11,7 @@ This appears to only happen for sequences that don't match the 16S rRNA gene at 
 
 **This bug shouldn't affect most datasets, but if you ran PICRUSt2 prior to v2.3.0-b with input sequences from a non-standard pipeline (or with sequencing data corresponding to the negative strand of the 16S rRNA gene) then you should re-run the place_seqs.py step to make sure this bug didn't affect your results.**
 
-Sorry for the inconvenience
+Sorry for the inconvenience,
+
+Gavin
 
