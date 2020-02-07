@@ -1,5 +1,9 @@
 ### [Home](https://github.com/picrust/picrust2/wiki)
 
+### [Major bug reports and announcements](https://github.com/picrust/picrust2/wiki/Major-Bug-Reports-and-Announcements)
+
+### [Key Limitations](https://github.com/picrust/picrust2/wiki/Key-Limitations)
+
 ### [Installation](https://github.com/picrust/picrust2/wiki/Installation)
 
 ### [Workflow](https://github.com/picrust/picrust2/wiki/Workflow)
@@ -13,8 +17,6 @@
 ### [Tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.3.0-beta))
 
 ### [QIIME2 plugin](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial)
-
-### [Key Limitations](https://github.com/picrust/picrust2/wiki/Key-Limitations)
 
 ### [Validation with paired metagenomes](https://github.com/picrust/picrust2/wiki/Validation-with-paired-metagenomes)
 
