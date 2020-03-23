@@ -107,5 +107,5 @@ biom convert \
    --to-tsv
 ```
 
-At this point many users are interested in identifying significantly different functions between sample groups. You should **be aware that results based on differential abundance testing can vary substantially between shotgun metagenomics sequencing data and amplicon-based metagenome predictions based on the sample samples.** This is especially true for community-wide pathway predictions. Please check out [this post](https://github.com/picrust/picrust2/wiki/Major-Bug-Reports-and-Announcements#updated-biorxiv-pre-print-and-major-caveats-highlighted) and our [pre-print](https://www.biorxiv.org/content/10.1101/672295v2) for more details.
+At this point many users are interested in identifying significantly different functions between sample groups. You should **be aware that results based on differential abundance testing can vary substantially between shotgun metagenomics sequencing data and amplicon-based metagenome predictions based on the same samples.** This is especially true for community-wide pathway predictions. Please check out [this post](https://github.com/picrust/picrust2/wiki/Major-Bug-Reports-and-Announcements#updated-biorxiv-pre-print-and-major-caveats-highlighted) and our [pre-print](https://www.biorxiv.org/content/10.1101/672295v2) for more details.
 
