@@ -38,6 +38,8 @@
 
 * [Why aren't all pathways in the abundance output file in the coverage output file?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-arent-all-pathways-in-the-abundance-output-file-in-the-coverage-output-file)
 
+* [Why are certain MetaCyc pathways missing from the reference file?]
+
 ### QIIME2
 * [Is PICRUSt2 developed as part of QIIME2?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-picrust2-developed-as-part-of-qiime2)
 
@@ -220,6 +222,11 @@ Pathway coverage is an alternative approach to assess how likely a pathway is pr
 ### Why aren't all pathways in the abundance output file in the coverage output file?
 
 Not all pathways identified as present based on abundance will have coverage > 0. This is due to the different approaches used to calculate these two measures. Please see the [What is pathway coverage?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#3-what-is-pathway-coverage) question.
+
+### Why are certain MetaCyc pathways missing from the reference file?
+
+Many MetaCyc pathways have only been identified in eukaryotes and so are not present in the default PICRUSt2 pathway database. In addition, pathways based on only three or fewer reactions was excluded (in line with the same files used by HUMAnN2).
+
 
 ## QIIME2
 
