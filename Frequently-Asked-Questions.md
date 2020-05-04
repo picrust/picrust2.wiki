@@ -4,7 +4,7 @@
 
 * [How can I get a breakdown of which ASVs are contributing to specific functions?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-get-a-breakdown-of-which-asvs-are-contributing-to-specific-functions)
 
-* [How can I access the reference files?]()
+* [How can I access the reference files?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-access-the-reference-files)
 
 * [How can I restrict a FASTA file to be the first field per line?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-restrict-a-fasta-file-to-be-the-first-field-per-line)
 
