@@ -38,7 +38,7 @@
 
 * [Why aren't all pathways in the abundance output file in the coverage output file?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-arent-all-pathways-in-the-abundance-output-file-in-the-coverage-output-file)
 
-* [Why are certain MetaCyc pathways missing from the reference file?]
+* [Why are certain MetaCyc pathways missing from the reference file?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-are-certain-metacyc-pathways-missing-from-the-reference-file)
 
 ### QIIME2
 * [Is PICRUSt2 developed as part of QIIME2?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-picrust2-developed-as-part-of-qiime2)
