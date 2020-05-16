@@ -7,10 +7,10 @@ Next, install the latest version of PICRUSt2 (see installation side-bar for more
 conda install -c bioconda -c conda-forge picrust2
 ```
 
-Next, download and install the q2-picrust2 plugin:
+Next, download and install the q2-picrust2 plugin. Do this by first determining the latest release posted [here](https://github.com/gavinmdouglas/q2-picrust2/releases). Download the latest release, decompress the file, and enter it on the command-line with `cd`.
+
+When in the folder (which should contain `setup.py`) run this command to install the plugin into the current conda environment:
 ```
-git clone https://github.com/gavinmdouglas/q2-picrust2.git
-cd q2-picrust2/
 pip install -e .
 ```
 
