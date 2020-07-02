@@ -14,6 +14,8 @@
 
 * [How should I visualize PICRUSt2 data?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-should-i-visualize-picrust2-data)
 
+* [How should I analyze the PICRUSt2 output?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-should-i-analyze-the-picrust2-output)
+
 ### Errors and Warnings
 * [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 2 -n -o /tmp/picrust2_out/16S_predicted -m mp](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-this-error-error-running-this-command-hsppy--i-16s--t-tmpplaced_seqstre--p-2--n--o-tmppicrust2_out16s_predicted--m-mp)
 
@@ -119,6 +121,12 @@ Users typically plot the relative abundances of gene families between sample gro
 The output is a compositional datatype so you can also make similar plots that you would make for a table of taxonomic abundances, like a PCoA representing inter-sample distances and boxplots of individual features’ relative abundances between groups.
 
 In terms of exploring the data in general, I personally prefer making plots in R and with ggplot2. One possible alternative is to use [STAMP](http://kiwi.cs.dal.ca/Software/STAMP), which is a user-friendly tol for visualizing microbiome data (although sometimes this tool can be difficult to install on Macs).
+
+### How should I analyze the PICRUSt2 output?
+
+There aren't any easy answers for this question unfortunately - how to best analyze microbiome sequencing data in general is still a very open question and there are many differing opinions. This question becomes even more challenging when you are dealing with functional predictions which have higher levels of noise than functional profiles based on actual metagenomics sequencing. You can see in Figure 2 of the PICRUSt2 manuscript that we compare how the interpretation of significant functions differs between metagenome inference pipeline and it can sometimes differ a lot. Different differential abundance tools also result in very different sets of significant functions as well, which you can see in the supplementary materials and described in the main-text.
+
+That is all to say that we have not been able to figure out a single best practice differential abundance workflow for analyzing this data that clearly provides more reliable results compared to other workflows. Also, despite higher concordance between predicted data and matching metagenomics data than random unfortunately there can be a lot of variation in results between the chosen differential abundance workflow. This is crucial to keep in mind whenever you are performing differential abundance testing on this kind of data.
 
 
 ## Errors and Warnings
