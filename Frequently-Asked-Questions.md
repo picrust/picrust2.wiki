@@ -193,7 +193,7 @@ You can then compare the ids in the first column of this table to the headerline
 
 ### Why am I getting the error "Stopping - all X input sequences aligned poorly to reference sequences"?
 
-This occurs when your inputs sequences align really poorly to the reference sequences. The most common issue is that there are multiple fields in the FASTA header line, which causes problem with the programs that PICRUSt2 runs for this alignment step. [See this quick fix for this problem]().
+This occurs when your inputs sequences align really poorly to the reference sequences. The most common issue is that there are multiple fields in the FASTA header line, which causes problem with the programs that PICRUSt2 runs for this alignment step. [See this quick fix for this problem](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-restrict-a-fasta-file-to-be-the-first-field-per-line).
 
 If that's not the problem then you should make sure your input sequences are on the *positive strand* and correspond to the appropriate amplicon region.
 
