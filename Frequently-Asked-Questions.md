@@ -29,6 +29,8 @@
 
 * [Why am I getting this error: "Stopping - no ASV ids overlap between input FASTA and sequence abundance table"?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-this-error-stopping---no-asv-ids-overlap-between-input-fasta-and-sequence-abundance-table)
 
+* [Why am I getting the error "Stopping - all X input sequences aligned poorly to reference sequences"?]()
+
 ### Pathway-level inference
 * [How are the MetaCyc pathway abundances calculated?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-are-the-metacyc-pathway-abundances-calculated)
 
@@ -188,6 +190,12 @@ biom convert -i BIOM -o BIOM.tsv --to-tsv
 ```
 
 You can then compare the ids in the first column of this table to the headerlines in the input FASTA file to see how they differ. One common reason for them to differ is that there may be additional info besides the sequence id on each FASTA headerline. See [this section of the FAQ](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-restrict-a-fasta-file-to-be-the-first-field-per-line) for how to parse just the beginning of each line in a FASTA, which can usually fix this problem.
+
+### Why am I getting the error "Stopping - all X input sequences aligned poorly to reference sequences"?
+
+This occurs when your inputs sequences align really poorly to the reference sequences. The most common issue is that there are multiple fields in the FASTA header line, which causes problem with the programs that PICRUSt2 runs for this alignment step. [See this quick fix for this problem]().
+
+If that's not the problem then you should make sure your input sequences are on the *positive strand* and correspond to the appropriate amplicon region.
 
 ## Pathway-level inference
 
