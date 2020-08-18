@@ -44,6 +44,8 @@
 
 * [Why are certain MetaCyc pathways missing from the reference file?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-are-certain-metacyc-pathways-missing-from-the-reference-file)
 
+* [What does genome function count mean for the stratified pathway output table?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#what-does-genome_function_count-mean-for-the-stratified-pathway-output-table)
+
 ### QIIME2
 * [Is PICRUSt2 developed as part of QIIME2?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-picrust2-developed-as-part-of-qiime2)
 
