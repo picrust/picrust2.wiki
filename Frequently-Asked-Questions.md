@@ -241,6 +241,11 @@ Not all pathways identified as present based on abundance will have coverage > 0
 
 Many MetaCyc pathways have only been identified in eukaryotes and so are not present in the default PICRUSt2 pathway database. In addition, pathways based on only three or fewer reactions was excluded (in line with the same files used by HUMAnN2).
 
+### What does genome_function_count mean for the stratified pathway output table?
+
+In the default usage, the column "genome_function_count" is simply the contribution of the taxon to the community-wide pathway abundance (which is in "taxon_function_abun") divided by that taxon's abundance (which is in taxon_abun).
+
+For the default usage the values in "taxon_function_abun" are calculated by determining what proportion of the overall pathway abundance is contributed by each individual taxon (which is based on the total number of genes encoded by that taxon that are involved in that pathway).
 
 ## QIIME2
 
