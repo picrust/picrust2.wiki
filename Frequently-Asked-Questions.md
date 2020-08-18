@@ -29,7 +29,7 @@
 
 * [Why am I getting this error: "Stopping - no ASV ids overlap between input FASTA and sequence abundance table"?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-this-error-stopping---no-asv-ids-overlap-between-input-fasta-and-sequence-abundance-table)
 
-* [Why am I getting the error "Stopping - all X input sequences aligned poorly to reference sequences"?]()
+* [Why am I getting the error "Stopping - all X input sequences aligned poorly to reference sequences"?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-the-error-stopping---all-x-input-sequences-aligned-poorly-to-reference-sequences)
 
 ### Pathway-level inference
 * [How are the MetaCyc pathway abundances calculated?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-are-the-metacyc-pathway-abundances-calculated)
