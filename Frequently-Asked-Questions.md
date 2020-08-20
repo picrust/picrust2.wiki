@@ -48,6 +48,8 @@
 
 * [What does genome function count mean for the stratified pathway output table?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#what-does-genome_function_count-mean-for-the-stratified-pathway-output-table)
 
+* [What is the difference between the default and --per_sequence_contrib pathway output?]()
+
 ### QIIME2
 * [Is PICRUSt2 developed as part of QIIME2?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-picrust2-developed-as-part-of-qiime2)
 
@@ -256,6 +258,17 @@ Many MetaCyc pathways have only been identified in eukaryotes and so are not pre
 In the default usage, the column "genome_function_count" is simply the contribution of the taxon to the community-wide pathway abundance (which is in "taxon_function_abun") divided by that taxon's abundance (which is in taxon_abun).
 
 For the default usage the values in "taxon_function_abun" are calculated by determining what proportion of the overall pathway abundance is contributed by each individual taxon (which is based on the total number of genes encoded by that taxon that are involved in that pathway).
+
+### What is the difference between the default and --per_sequence_contrib pathway output?
+
+The default stratified pathway output gives the contribution of the ASVs to the *overall* community pathway abundance, which essentially assumes that all genes across the ASVs are shared (as though there were universal cross-feeding). This is done because it's the standard way to analyze pathways from shotgun metagenomics data.
+
+This means that under the default usage an amplicon sequence variant (ASV) could be a large contributor to the community-wide pathway abundance because it encodes multiple copies of genes in the pathway and is at high relative abundance. However, this does not mean that the ASV encodes a sufficient number of genes to infer that pathway present in that ASV alone.
+
+The `--per_sequence_contrib` option is needed to determine that, because it instead predicts the pathway abundance for each ASV indivdiually based solely on the genes found within each predicted genome (i.e. assuming no cross-feeding at all).
+
+This means you might get different sets of ASVs called as positive for different pathways based on default stratified output and the `--per_sequence_contrib` approach.
+
 
 ## QIIME2
 
