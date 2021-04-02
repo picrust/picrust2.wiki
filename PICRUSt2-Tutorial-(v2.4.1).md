@@ -49,6 +49,7 @@ In addition, PICRUSt2 wraps a number of tools to generate functional predictions
 * **HMMER** ([website](http://hmmer.org/))
 * **EPA-NG** ([paper](https://academic.oup.com/sysbio/advance-article/doi/10.1093/sysbio/syy054/5079844), [website](https://github.com/Pbdas/epa-ng))
 * **gappa** ([paper](https://academic.oup.com/bioinformatics/advance-article/doi/10.1093/bioinformatics/btaa070/5722201), [website](https://github.com/lczech/gappa))
+* **SEPP** ([paper](https://www.worldscientific.com/doi/abs/10.1142/9789814366496_0024), [website](https://github.com/smirarab/sepp))
 
 #### For hidden state prediction:
 * **castor** ([paper](https://academic.oup.com/bioinformatics/article/34/6/1053/4582279), [website](https://cran.r-project.org/package=castor))
@@ -67,7 +68,7 @@ To run this tutorial you will need at least 16 GB of RAM, however you can still 
 ### Install with bioconda
 The easiest way to install PICRUSt2 is with bioconda, which will install a new environment which contains all the software needed to run PICRUSt2.
 ```
-conda create -n picrust2 -c bioconda -c conda-forge picrust2=2.3.0_b
+conda create -n picrust2 -c bioconda -c conda-forge picrust2=2.4.1
 ```
 
 When using ```conda``` you need to specifically activate environments to use them:
