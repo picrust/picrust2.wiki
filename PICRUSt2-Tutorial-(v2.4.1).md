@@ -63,8 +63,6 @@ In addition, PICRUSt2 wraps a number of tools to generate functional predictions
 
 PICRUSt2 is only available for Mac OS X and Linux systems (not for Windows unless you are running a Linux emulator). Before running the installation commands below you will need to [install Miniconda](https://docs.conda.io/en/latest/miniconda.html).
 
-To run this tutorial you will need at least 16 GB of RAM, however you can still run through most of this tutorial with less RAM. The key memory-intensive step is the read placement, which you can avoid by simply downloading the expected output file and proceeding with the tutorial. When running your data you can run the [QIIME2 plugin of PICRUSt2](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial) and [use SEPP for read placement](https://github.com/picrust/picrust2/wiki/Swapping-in-SEPP-for-read-placement-with-q2-picrust2). Using this approach is much less memory intensive, but currently there are fewer options available for the QIIME2 plugin.
-
 ### Install with bioconda
 The easiest way to install PICRUSt2 is with bioconda, which will install a new environment which contains all the software needed to run PICRUSt2.
 ```
@@ -211,12 +209,11 @@ database. The ```place_seqs.py``` script performs this step, which specifically:
 
 * Aligns your study ASVs with a multiple-sequence alignment of reference 16S sequences with [HMMER](http://hmmer.org/).
 
-* Find the most likely placements of your study ASVs in the reference tree with [EPA-NG](https://github.com/Pbdas/epa-ng).
+* Finds the most likely placements of your study ASVs in the reference tree with [EPA-NG](https://github.com/Pbdas/epa-ng) or [SEPP](https://github.com/smirarab/sepp).
 
-* Output a treefile with the most likely placement for each ASV as the new tips with [GAPPA](https://github.com/lczech/gappa).
+* Outputs a treefile with the most likely placement for each ASV as the new tips with [GAPPA](https://github.com/lczech/gappa).
 
-
-You can run these steps with this command (1 minute and 13.8 GB of RAM on 1 processor):
+You can run these steps with this command (1 minute and 13.8 GB of RAM on 1 processor. **Note if you do not have sufficient RAM** to run this command you can specify that SEPP should be used instead of EPA-ng, which you can do with the `-t sepp` option).
 ```
 place_seqs.py -s ../seqs.fna -o out.tre -p 1 \
               --intermediate intermediate/place_seqs
