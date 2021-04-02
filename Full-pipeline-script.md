@@ -33,6 +33,8 @@ All of the output files produced by the pipeline (including intermediate files, 
 
 * ```-p INT```: Number of processes to run in parallel.
 
+* ```-t epa-ng|sepp```: Placement tool to use when placing sequences into reference tree. One of "epa-ng" or "sepp" must be input (default: ```epa-ng```)
+
 * ```--ref_dir DIRECTORY```: Argument specifying non-default reference files to use for sequence placement. There are four expected files in this directory (see below).
 
 * ```--in_traits``` IN_TRAITS - Comma-delimited list (with no spaces) of which gene families to predict from this set: COG, EC, KO, PFAM, TIGRFAM. Note that EC numbers will always be predicted unless --no_pathways is set (default: EC,KO).
@@ -51,8 +53,6 @@ All of the output files produced by the pipeline (including intermediate files, 
 
 * ```--no_regroup``` - Do not regroup input gene families to reactions as specified in the regrouping mapfile. This option should only be used if you are using custom reference and/or mapping files.
 
-* `--metagenome_contrib` - Output long-form gzipped table called "metagenome_contrib.tsv.gz" that breaks down how each input ASV is contributing to each predicted gene family. Note that the column names of this file refers to OTUs for backwards compatability (**Note this option was only present in v2.1.4-b and as of v2.2.0-b this is the default stratified output format**).
-
 * ```--stratified``` - Flag to indicate that stratified tables should be generated at all steps (will increase run-time).
 
 * ```-a``` {hmmalign,papara} - Which program to use for aligning query sequences to reference MSA prior to EPA-NG step (default: hmmalign).
@@ -64,6 +64,8 @@ All of the output files produced by the pipeline (including intermediate files, 
 * ```--min_samples``` INT - Minimum number of samples that an ASV needs to be identfied within. ASVs below this cut-off will be counted as part of the "RARE" category in the stratified output (default: 1).
 
 * ```-m``` {mp,emp_prob,pic,scp,subtree_average} - HSP method to use."mp": predict discrete traits using max parsimony. "emp_prob": predict discrete traits based on empirical state probabilities across tips. "subtree_average": predict continuous traits using subtree averaging. "pic": predict continuous traits with phylogentic independent contrast. "scp": reconstruct continuous traits using squared-change parsimony (default: mp).
+
+* ```-e float``` - Setting for maximum parisomony hidden-state prediction. Specifies weighting transition costs by the inverse length of edge lengths. If 0, then edge lengths do not influence predictions. Must be a non-negative real-valued number (default: 0.5).
 
 * ```--skip_nsti``` - Do not calculate nearest-sequenced taxon index (NSTI), which is added as a column in the predicted marker-gene copy-number table by default (```marker_nsti_predicted.tsv.gz```).
 
