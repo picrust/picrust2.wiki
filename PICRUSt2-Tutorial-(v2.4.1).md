@@ -225,8 +225,6 @@ reference 16S sequences. If you do not have enough RAM to run this command local
 
 There are extra options (that we could have left out):
 * `-p 1` indicates how many processors to use.
-* `--print_cmds` indicates that it should show us the commands that it is
-running in the background.
 * ```--intermediate intermediate/place_seqs``` indicates where intermediate files should be saved.
 Although only the most likely placement is output for each ASV the intermediate
 files can also be useful for **advanced users**. You can find these
@@ -240,6 +238,8 @@ In addition, different ASV placements can sometimes occur when different input A
 
 ### Hidden-state prediction of gene families
 There are many approaches for inferring what the _likely_ trait values are for unknown lineages on a phylogenetic tree. PICRUSt2 uses the approaches implemented in the [castor R package](https://cran.r-project.org/package=castor). The script ```hsp.py``` runs this step in PICRUSt2 (see [details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)), which by default will run maximum parsimony. This script predicts the missing genome for each ASV, i.e. it predicts the copy number of gene families for each ASV. Predictions for several gene family databases are possible, but we will restrict predictions to the EC number database to save time. **Note that most users will likely also want to predict KEGG orthologs as well.** We will also predict the copy number of 16S rRNA gene sequences per ASV for reasons that will become clear at the next step!
+
+How much waiting to give to branch lengths vs just using the topology can be tweaked with by changing the 
 
 The script ```hsp.py``` can also output the nearest-sequenced taxon index (NSTI) values for each ASV (specified by the ```-n``` option), which correspond to the branch length in the tree from the placed ASV to the nearest reference 16S sequence. This metric is a rough guide for how similar an ASV is to an existing reference sequence. Predictions are more accurate for ASVs that have well-characterized close relatives.
 
