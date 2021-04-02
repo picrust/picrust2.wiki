@@ -1,4 +1,4 @@
-PICRUSt2 wraps [HMMER](http://hmmer.org/) to place study sequences into a reference multiple-sequence alignment and then places these sequences into the reference phylogeny with [EPA-NG](https://github.com/Pbdas/epa-ng#build-instructions). **The "study sequences" referred to will be the representative OTUs and/or ASVs under the typical workflow.** The tool [GAPPA](https://github.com/lczech/gappa) is used to convert the resulting ```.jplace``` object into newick format.
+PICRUSt2 wraps [HMMER](http://hmmer.org/) to place study sequences into a reference multiple-sequence alignment and then places these sequences into the reference phylogeny with [EPA-NG](https://github.com/Pbdas/epa-ng) or [SEPP](https://github.com/smirarab/sepp). **The "study sequences" referred to will be the representative OTUs and/or ASVs under the typical workflow.** The tool [GAPPA](https://github.com/lczech/gappa) is used to convert the resulting ```.jplace``` object into newick format.
 
 **Note that your input study sequences need to be on the positive strand!**
 
@@ -11,6 +11,7 @@ The script takes these arguments/options:
 * ```-s FASTA```: your study sequences (i.e. FASTA of amplicon sequence variants or operational taxonomic units)
 * ```--ref_dir DIRECTORY```: Argument specifying non-default reference files to use for sequence placement. There are four expected files in this directory (see below).
 * ```-o TREEFILE```: Output tree with placed study sequences.
+* ```-t epa-ng|sepp```: Placement tool to use when placing sequences into reference tree. One of "epa-ng" or "sepp" must be input (default: ```epa-ng```)
 * ```-p INT```: Number of processes to run in parallel.
 * ```--intermediate```: Option to specify a folder where intermediate files will be written (otherwise they will not be kept).
 * ```--chunk_size```: Number of query seqs to read in at once for EPA-NG (default: 5000).
