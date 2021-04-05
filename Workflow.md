@@ -63,3 +63,7 @@ add_descriptions.py -i KO_metagenome_out/pred_metagenome_unstrat.tsv.gz -m KO \
 add_descriptions.py -i pathways_out/path_abun_unstrat.tsv.gz -m METACYC \
                     -o pathways_out/path_abun_unstrat_descrip.tsv.gz
 ```
+
+### Shuffling predictions
+
+An optional additional step is to shuffle the ASV labels in the genome prediction tables (i.e. the outputs of `hsp.py`). Any analyses based on these shuffled tables can then be compared with analyses based on the actual data to check if there is more signal in the unshuffled data. See [here](https://github.com/picrust/picrust2/wiki/Generating-shuffled-predictions) for more details.
