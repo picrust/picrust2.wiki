@@ -13,6 +13,7 @@
 * [Metagenome prediction](https://github.com/picrust/picrust2/wiki/Metagenome-prediction)
 * [Infer pathway abundances](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances)
 * [Add descriptions](https://github.com/picrust/picrust2/wiki/Add-descriptions)
+* [Comparing with shuffled predictions](https://github.com/picrust/picrust2/wiki/Generating-shuffled-predictions)
 
 #### [Tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.4.1))
 
