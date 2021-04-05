@@ -1,4 +1,4 @@
-It can be helpful to compare the PICRUSt2 output tables with tables based on shuffling the predictions across all ASVs. The script `shuffle_predictions.py` was added in v2.4.0 to make this task easier. This script randomizes the ASV labels for all predicted genomes (so all the same individual predicted genomes are the same - they just are linked to different ASV abundances across samples).
+It can be helpful to compare the PICRUSt2 output tables with tables based on shuffling the predictions across all amplicon sequence variants (ASVs). The script `shuffle_predictions.py` was added in v2.4.0 to make this task easier. This script randomizes the ASV labels for all predicted genomes (so all the same individual predicted genomes are the same - they just are linked to different ASV abundances across samples).
 
 This is how you could run the command with the tutorial data:
 
