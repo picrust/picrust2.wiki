@@ -243,7 +243,7 @@ How much waiting to give to branch lengths vs just using the topology can be twe
 
 The script ```hsp.py``` can also output the nearest-sequenced taxon index (NSTI) values for each ASV (specified by the ```-n``` option), which correspond to the branch length in the tree from the placed ASV to the nearest reference 16S sequence. This metric is a rough guide for how similar an ASV is to an existing reference sequence. Predictions are more accurate for ASVs that have well-characterized close relatives.
 
-Run ```hsp.py```, which will take 4 min and 1 GB of RAM on 1 processor with this dataset.
+Run ```hsp.py```, which will take 5 min and 1.2 GB of RAM on 1 processor with this dataset.
 ```
 hsp.py -i 16S -t out.tre -o marker_predicted_and_nsti.tsv.gz -p 1 -n
 
@@ -324,10 +324,10 @@ This table is similar to the ASV abundance table except that the rows are gene f
 Now look at the stratified output:
 
 ```
-sample  function        taxon   taxon_abun      taxon_rel_abun  genome_function_count   taxon_function_abun     taxon_rel_function_abun
-100CHE6KO       EC:1.1.1.1      20e568023c10eaac834f1c110aacea18        26.0    1.9607843137254901      2       52.0    3.9215686274509802
-100CHE6KO       EC:1.1.1.1      288c8176059111c4c7fdfb0cd5afce64        25.5    1.9230769230769231      1       25.5    1.9230769230769231
-100CHE6KO       EC:1.1.1.1      343635a5abc8d3b1dbd2b305eb0efe32        16.0    1.206636500754148       1       16.0    1.206636500754148
+sample  function        taxon   taxon_abun      taxon_rel_abun  genome_function_count   taxon_function_abun     taxon_rel_function_abun    norm_taxon_function_contrib 
+100CHE6KO       EC:1.1.1.1      20e568023c10eaac834f1c110aacea18        26.0    1.9607843137254901      2       52.0    3.9215686274509802    0.036312849162011177
+100CHE6KO       EC:1.1.1.1      288c8176059111c4c7fdfb0cd5afce64        25.5    1.9230769230769231      1       25.5    1.9230769230769231    0.0178072625698324
+100CHE6KO       EC:1.1.1.1      343635a5abc8d3b1dbd2b305eb0efe32        16.0    1.206636500754148       1       16.0    1.206636500754148    0.0111731843575419
 ```
 
 The columns of this file are:
