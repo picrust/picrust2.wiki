@@ -348,6 +348,8 @@ The columns of this file are:
 
 * **taxon_rel_function_abun** - Multiplication of "taxon_rel_abun" column by "genome_function_count" column.
 
+* **norm_taxon_function_contrib** - Proportional relative abundance of the taxon_function_abun column per function and sample. I.e., it is what proportion of the specified function is contributed by that particular taxon in the sample.
+
 One thing to watch out for is that if you want to input this table of ASV contributions to another tool you should not use the `--min_reads` and `--min_samples` option to collapse rare ASVs to the  `RARE` category since treating rare taxa as a single taxon would likely be inappropriate for many analyses (this will not happen by default).
 
 This filetype was recently added to PICRUSt2 and is similar to the input required for several programs like [BURRITO](http://borenstein-lab.github.io/burrito/) and [MIMOSA](https://github.com/borenstein-lab/MIMOSA). These tools expect the legacy format of this table output by PICRUSt1. To generate this file in legacy format you can run:
