@@ -36,4 +36,4 @@ for i in {1..5}; do
 done   
 ```
 
-This is an example of how to run `shuffle_predictions
+These shuffled tables are especially helpful to get a baseline for how the predicted functional data differentiates samples (e.g. based on ordination or differential abundance testing) when the predicted ASV genomes are assigned randomly. 
