@@ -41,7 +41,7 @@ There are many possible ways to analyze the output of PICRUSt2, such as rounding
 
 ### How to cite PICRUSt2
 
-For now you can cite the [PICRUSt2 pre-print](https://www.biorxiv.org/content/10.1101/672295v1).
+You can cite our paper, which is found [here](https://www.nature.com/articles/s41587-020-0548-6).
 
 In addition, PICRUSt2 wraps a number of tools to generate functional predictions from amplicon sequences. **If you use PICRUSt2 you also need to cite the below tools**.
 
