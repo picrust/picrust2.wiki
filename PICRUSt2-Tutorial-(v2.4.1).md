@@ -47,9 +47,9 @@ In addition, PICRUSt2 wraps a number of tools to generate functional predictions
 
 #### For phylogenetic placement of reads:
 * **HMMER** ([website](http://hmmer.org/))
-* **EPA-NG** ([paper](https://academic.oup.com/sysbio/advance-article/doi/10.1093/sysbio/syy054/5079844), [website](https://github.com/Pbdas/epa-ng))
+* **EPA-NG** ([paper](https://academic.oup.com/sysbio/advance-article/doi/10.1093/sysbio/syy054/5079844), [website](https://github.com/Pbdas/epa-ng)) - Default placement method.
 * **gappa** ([paper](https://academic.oup.com/bioinformatics/advance-article/doi/10.1093/bioinformatics/btaa070/5722201), [website](https://github.com/lczech/gappa))
-* **SEPP** ([paper](https://www.worldscientific.com/doi/abs/10.1142/9789814366496_0024), [website](https://github.com/smirarab/sepp))
+* **SEPP** ([paper](https://www.worldscientific.com/doi/abs/10.1142/9789814366496_0024), [website](https://github.com/smirarab/sepp)) - Alternative placement method.
 
 #### For hidden state prediction:
 * **castor** ([paper](https://academic.oup.com/bioinformatics/article/34/6/1053/4582279), [website](https://cran.r-project.org/package=castor))
