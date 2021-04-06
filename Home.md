@@ -1,4 +1,4 @@
-PICRUSt2 (**P**hylogenetic **I**nvestigation of **C**ommunities by **R**econstruction of **U**nobserved **St**ates) is a software for predicting functional abundances based only on marker gene sequences. Check out the pre-print [here](https://www.biorxiv.org/content/10.1101/672295v1).
+PICRUSt2 (**P**hylogenetic **I**nvestigation of **C**ommunities by **R**econstruction of **U**nobserved **St**ates) is a software for predicting functional abundances based only on marker gene sequences. Check out the paper [here](https://www.nature.com/articles/s41587-020-0548-6).
 
 "Function" usually refers to gene families such as KEGG orthologs and Enzyme Classification numbers, but predictions can be made for any arbitrary trait. Similarly, predictions are typically based on 16S rRNA gene sequencing data, but other marker genes can also be used. 
 
@@ -15,7 +15,7 @@ PICRUSt2 includes these and other improvements over the original version:
 [[images/PICRUSt2_flowchart.png]]
 
 ## Citations
-PICRUSt2 wraps a number of tools to generate functional predictions from amplicon sequences. **The citation for PICRUSt2 is currently [this pre-print](https://www.biorxiv.org/content/10.1101/672295v1). However, if you use PICRUSt2 you also need to cite the below tools**.
+PICRUSt2 wraps a number of tools to generate functional predictions from amplicon sequences. **The PICRUSt2 paper can be found [here](https://www.nature.com/articles/s41587-020-0548-6). However, if you use PICRUSt2 you also need to cite the below tools**.
 
 ### For phylogenetic placement of reads:
 * **EPA-NG** ([paper](https://academic.oup.com/sysbio/advance-article/doi/10.1093/sysbio/syy054/5079844), [website](https://github.com/Pbdas/epa-ng)) - Default placement option.
