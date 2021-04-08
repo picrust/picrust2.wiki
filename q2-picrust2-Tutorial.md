@@ -6,13 +6,12 @@ Before running this tutorial we recommend that you take a look through the stand
 
 ### Running details
 
-Running the full PICRUSt2 pipeline requires **at least 16 GB of RAM (and often more)**. This is a much higher memory requirement than used for PICRUSt1, since predictions are no longer pre-calculated for a particular 16S rRNA gene database. Instead, the genome prediction steps are run for every dataset. 
+Running the full PICRUSt2 pipeline requires more computational requires than required by PICRUSt1, because the genome prediction steps are run for every dataset.
 
 There are two pipelines for running PICRUSt2 in q2-picrust2:
-1. Default pipeline that involves running sequence placement with EPA-NG. **The tutorial below will focus on this approach.**
+1. A pipeline that involves running sequence placement with EPA-NG or SEPP using PICRUSt2 commands. **The tutorial below will focus on running SEPP, which is less memory intensive.**
 
-2. Modified pipeline that reads in placed sequences from another tool (e.g. ```q2-fragment-insertion```). **To avoid the increased memory requirements** you can use this pipeline to use an alternative read placement approach, which is typically the most memory-intensive step of PICRUSt2. [See here for details](https://github.com/picrust/picrust2/wiki/Swapping-in-SEPP-for-read-placement-with-q2-picrust2).
-
+2. A pipeline that involves running sequence placement with a tool outside of PICRUSt2 and then starting the pipeline at that point. You can see an example of how to do that (with an older version of QIIME 2) [here](https://github.com/picrust/picrust2/wiki/Swapping-in-SEPP-for-read-placement-with-q2-picrust2).
 
 
 ### q2-picrust2 Running Example
@@ -21,15 +20,25 @@ You can see a description of the PICRUSt2 command by running:
 ```
 qiime picrust2 full-pipeline --help
 ```
-The required inputs are ```--i-table``` and ```--i-seq```, which need to correspond to QIIME2 artifacts of types FeatureTable[Frequency] and FeatureData[Sequence], respectively. The Feature Table needs to contain the abundances of ASVs (i.e. a BIOM table) and the sequence file needs to be a FASTA file containing the sequences for each ASV. There are many options available for the [standalone PICRUSt2 version]((https://github.com/picrust/picrust2/wiki/Full-pipeline-script)), but many options are missing from the QIIME 2 plugin. The most important options available in the plugin are for selecting the number of threads (```--p-threads```), the hidden-state prediction (HSP) method (```--p-hsp-method```), and the maximum NSTI value (```--p-max-nsti```).
+The required inputs are ```--i-table``` and ```--i-seq```, which need to correspond to QIIME2 artifacts of types FeatureTable[Frequency] and FeatureData[Sequence], respectively. The Feature Table needs to contain the abundances of ASVs (i.e. a BIOM table) and the sequence file needs to be a FASTA file containing the sequences for each ASV. There are many options available for the [standalone PICRUSt2 version]((https://github.com/picrust/picrust2/wiki/Full-pipeline-script)), but many options are missing from the QIIME 2 plugin. 
 
-The ```--p-max-nsti``` option specifies how distantly placed a sequence needs to be in the reference phylogeny before it is excluded. **The default cut-off is 2.** In human datasets used for testing PICRUSt2 the only ASVs above this default cut-off were 18S sequences erroneously in 16S datasets, which suggests this cut-off is highly lenient. For environmental datasets a higher proportion of ASVs may be thrown out based on this default cut-off.
+#### Option descriptions
+
+* ```--p-placement-tool``` indicates which placement tool (`epa-ng` or `sepp`) should be used for placing query sequences into reference tree. The default is `epa-ng`.
+
+* ``--p-hsp-method``` indicates the hidden-state prediction method to use. We will use `pic` in this tutorial, because it is fastest, but you may want to use the default `mp` on your own data.
+
+* ```--p-max-nsti``` specifies how distantly placed a sequence needs to be in the reference phylogeny before it is excluded. **The default cut-off is 2.** In human datasets used for testing PICRUSt2 the only ASVs above this default cut-off were 18S sequences erroneously in 16S datasets, which suggests this cut-off is highly lenient. For environmental datasets a higher proportion of ASVs may be thrown out based on this default cut-off.
+
+* ```--p-edge-exponent``` is a setting for maximum parsimony hidden-state prediction. Specifies weighting transition costs by the inverse length of edge lengths. If 0, then edge lengths do not influence predictions. **Users running placement with SEPP and prediction with maximum parsimony may need to set this option to 0 to get around an error.**
+
+* ```--p-threads``` indicates the number of threads (or CPUs) to use.
 
 We will be using test files from the PICRUSt2 tutorial for this example. You can download these files using the below commands:
 ```
-mkdir q2-picrust2_test_full
+mkdir q2-picrust2_tutorial
 
-cd q2-picrust2_test_full
+cd q2-picrust2_tutorial
 
 wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/mammal_biom.qza
 
@@ -39,18 +48,19 @@ wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_t
 ```
 These files correspond to the ASV count table, ASV sequences, and metadata for the samples. There are 11 samples and 371 ASVs in total. These samples were collected from the mammalian stool of Arctic wolves, coyotes, beavers, and porcupines, as [previously described](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0189404). 
 
-You can run the full PICRUSt2 pipeline with the below command (should take ~25 min and 14 GB of RAM - this will be much faster if you can set more threads).
+You can run the full PICRUSt2 pipeline with the below command (should take ~15 min and 3.8 GB of RAM - this will be much faster if you can set more threads).
 ```
 qiime picrust2 full-pipeline \
    --i-table mammal_biom.qza \
    --i-seq mammal_seqs.qza \
    --output-dir q2-picrust2_output \
+   --p-placement-tool sepp \
    --p-threads 1 \
    --p-hsp-method pic \
    --p-max-nsti 2 \
    --verbose
 ```
-**Note in this case the ```pic``` the phylogenetic independent contrast hidden-state prediction method is indicated since it is fastest. However, we recommend that in practice users use the ```mp``` method (~54 min on 1 thread for this example).**
+**Note in this case the ```sepp``` placement method and the ```pic``` the phylogenetic independent contrast hidden-state prediction method are indicated because they are faster than the default (and SEPP is much less memory intensive). We recommend that in practice users use the ```mp``` method (note that setting the ```--p-edge-exponent``` to be 0 might be necessary for getting predictions based on a SEPP-placed tree).** Also, if users have at least 16 GB of RAM they should place reads with EPA-NG.
 
 The output artifacts of this command are the red boxes in the flowchart [here](https://github.com/picrust/picrust2/wiki). 
 
@@ -69,7 +79,7 @@ qiime feature-table summarize \
    --o-visualization q2-picrust2_output/pathway_abundance.qzv
 ```
 
-You should see a table like the one below, which describes the total pathway abundance per-sample (as well as other useful summaries). The below plots were created with the QIIME 2 2019.7 version of the plugin, which may differ slightly from other versions. Note that this isn't the final result (that would be the ```FeatureTable[Frequency]``` files created above) you would analyze and is instead just a way to get some basic descriptions of the data.
+You should see a table like the one below, which describes the total pathway abundance per-sample (as well as other useful summaries). **The below plots were created with the QIIME 2 2019.7 version of the plugin and based on using EPA-ng for placing the reads, so your plots will look a little different. Note that this isn't the final result (that would be the ```FeatureTable[Frequency]``` files created above) you would analyze and is instead just a way to get some basic descriptions of the data.
 
 [[images/pathabun_summary_screenshot.png]]
 
@@ -86,7 +96,7 @@ qiime diversity core-metrics \
    --p-n-jobs 1
 ```
 
-Take a look at ```pathabun_core_metrics_out/bray_curtis_emperor.qzv``` in the QIIME2 viewer. You should see a ordination plot like this, which shows how the clear difference between this dataset is between carnivores and rodents:
+Take a look at ```pathabun_core_metrics_out/bray_curtis_emperor.qzv``` in the QIIME 2 viewer. You should see a ordination plot like this, which shows how the clear difference between this dataset is between carnivores and rodents:
 
 [[images/pathabun_pcoa_screenshot.png]]
 
