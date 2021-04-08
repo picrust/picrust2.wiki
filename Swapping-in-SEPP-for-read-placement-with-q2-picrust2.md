@@ -1,4 +1,6 @@
-If you want to use the PICRUSt2 QIIME2 plugin, but you do not have at least 16-20 GB of RAM, the best alternative is to use a different read placement program for the read placement step. This tutorial will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.
+**Note that SEPP can now be run directly as part of the full PICRUSt2 pipeline, which largely makes this tutorial obsolete. Although it is outdated it still demonstrates how you can run PICRUSt2 using a custom-made input tree of query and reference sequences.**
+
+If you want to use the PICRUSt2 QIIME 2 plugin, but you do not have at least 16-20 GB of RAM, the best alternative is to use a different read placement program for the read placement step. This tutorial will demonstrate how ASVs placed with ```q2-fragment-insertion``` can be used as input to the q2-picrust2 plugin.
 
 Before running this tutorial we recommend that you take a look through the standalone tutorial for a better description of the tool (click `Tutorial` on the right side-bar). Note that many of the features available in the standalone version are not implemented in the QIIME2 plugin yet. You should also read through the **[key limitations of metagenome inference](https://github.com/picrust/picrust2/wiki/Key-Limitations).**
 
