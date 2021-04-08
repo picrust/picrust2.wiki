@@ -16,6 +16,8 @@
 
 * [How should I analyze the PICRUSt2 output?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-should-i-analyze-the-picrust2-output)
 
+* [How can I limit the large stratified files to only functions of interest?]
+
 ### Errors and Warnings
 * [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 2 -n -o /tmp/picrust2_out/16S_predicted -m mp](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-this-error-error-running-this-command-hsppy--i-16s--t-tmpplaced_seqstre--p-2--n--o-tmppicrust2_out16s_predicted--m-mp)
 
@@ -28,6 +30,7 @@
 * [Why am I getting the error "SyntaxError: invalid syntax"?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-the-error-syntaxerror-invalid-syntax)
 
 * [Why am I getting this error: "Stopping - no ASV ids overlap between input FASTA and sequence abundance table"?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-this-error-stopping---no-asv-ids-overlap-between-input-fasta-and-sequence-abundance-table)
+
 
 * [Why am I getting the error "Stopping - all X input sequences aligned poorly to reference sequences"?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-am-i-getting-the-error-stopping---all-x-input-sequences-aligned-poorly-to-reference-sequences)
 
@@ -133,6 +136,20 @@ In terms of exploring the data in general, I personally prefer making plots in R
 There aren't any easy answers for this question unfortunately - how to best analyze microbiome sequencing data in general is still a very open question and there are many differing opinions. This question becomes even more challenging when you are dealing with functional predictions which have higher levels of noise than functional profiles based on actual metagenomics sequencing. You can see in Figure 2 of the PICRUSt2 manuscript that we compare how the interpretation of significant functions differs between metagenome inference pipeline and it can sometimes differ a lot. Different differential abundance tools also result in very different sets of significant functions as well, which you can see in the supplementary materials and described in the main-text.
 
 That is all to say that we have not been able to figure out a single best practice differential abundance workflow for analyzing this data that clearly provides more reliable results compared to other workflows. Also, despite higher concordance between predicted data and matching metagenomics data than random unfortunately there can be a lot of variation in results between the chosen differential abundance workflow. This is crucial to keep in mind whenever you are performing differential abundance testing on this kind of data.
+
+### How can I limit the large stratified files to only functions of interest?
+
+You could use `grep` to do this. 
+
+For example:
+
+```
+# To get the headerline
+zcat pred_metagenome_contrib.tsv.gz | head -n 1 > contrib_subset.tsv
+
+# Get all rows corresponding to either K00003 or K19353.
+zcat pred_metagenome_contrib.tsv.gz | grep 'K00003\|K19353' >> contrib_subset.tsv
+```
 
 
 ## Errors and Warnings
