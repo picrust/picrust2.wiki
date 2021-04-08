@@ -79,13 +79,13 @@ qiime feature-table summarize \
    --o-visualization q2-picrust2_output/pathway_abundance.qzv
 ```
 
-You should see a table like the one below, which describes the total pathway abundance per-sample (as well as other useful summaries). **The below plots were created with the QIIME 2 2019.7 version of the plugin and based on using EPA-ng for placing the reads, so your plots will look a little different. Note that this isn't the final result (that would be the ```FeatureTable[Frequency]``` files created above) you would analyze and is instead just a way to get some basic descriptions of the data.
+You should see a table like the one below, which describes the total pathway abundance per-sample (as well as other useful summaries). **The below plots were created with the QIIME 2 2019.7 version of the plugin and based on using EPA-ng for placing the reads, so your plots will look a little different.** Note that this isn't the final result (that would be the ```FeatureTable[Frequency]``` files created above) you would analyze and is instead just a way to get some basic descriptions of the data.
 
 [[images/pathabun_summary_screenshot.png]]
 
 **Note that this file is not in units of relative abundance (e.g. percent) and is instead the sum of the predicted functional abundance contributed by each ASV multiplied by the abundance (the number of input reads) of each ASV**. 
 
-The above metagenome predictions can be integrated into a number of QIIME2 analysis. For instance, you can quickly calculate diversity metrics based on these tables. The minimum sample pathway abundance found above was 226702, so we will rarify to this cut-off when calculating the core diversity metrics:
+The above metagenome predictions can be integrated into a number of QIIME2 analysis. For instance, you can quickly calculate diversity metrics based on these tables. The minimum sample pathway abundance found above was 226702 (at least for the version of the commands that the plot corresponded to), so we will rarify to this cut-off when calculating the core diversity metrics:
 
 ```
 qiime diversity core-metrics \
