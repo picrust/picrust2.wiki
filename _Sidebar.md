@@ -17,7 +17,7 @@
 
 #### [Tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.4.1))
 
-#### [QIIME2 plugin](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial)
+#### [QIIME 2 plugin](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial)
 
 #### [Validation with paired metagenomes](https://github.com/picrust/picrust2/wiki/Validation-with-paired-metagenomes)
 
