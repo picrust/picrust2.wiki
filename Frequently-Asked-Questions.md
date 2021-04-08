@@ -16,7 +16,7 @@
 
 * [How should I analyze the PICRUSt2 output?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-should-i-analyze-the-picrust2-output)
 
-* [How can I limit the large stratified files to only functions of interest?]
+* [How can I limit the large stratified files to only functions of interest?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-limit-the-large-stratified-files-to-only-functions-of-interest)
 
 ### Errors and Warnings
 * [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 2 -n -o /tmp/picrust2_out/16S_predicted -m mp](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-this-error-error-running-this-command-hsppy--i-16s--t-tmpplaced_seqstre--p-2--n--o-tmppicrust2_out16s_predicted--m-mp)
