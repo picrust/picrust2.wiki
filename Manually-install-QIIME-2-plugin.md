@@ -1,6 +1,6 @@
 If the q2-picrust2 plugin cannot be installed with conda (likely due to mysterious incompatibility errors) then you can try installing it manually instead.
 
-First, install QIIME 2 and activate the environment, such as `qiime2-2019.10`.
+First, install QIIME 2 and activate the environment, such as `qiime2-2019.10` (check the q2-picrust2 conda install instructions to see which environment is correct).
 
 Next, install the latest version of PICRUSt2 (see installation side-bar for more install options):
 ```
