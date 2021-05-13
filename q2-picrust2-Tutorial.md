@@ -26,7 +26,7 @@ The required inputs are ```--i-table``` and ```--i-seq```, which need to corresp
 
 * ```--p-placement-tool``` indicates which placement tool (`epa-ng` or `sepp`) should be used for placing query sequences into reference tree. The default is `epa-ng`.
 
-* ``--p-hsp-method``` indicates the hidden-state prediction method to use. We will use `pic` in this tutorial, because it is fastest, but you may want to use the default `mp` on your own data.
+* ```--p-hsp-method``` indicates the hidden-state prediction method to use. We will use `pic` in this tutorial, because it is fastest, but you may want to use the default `mp` on your own data.
 
 * ```--p-max-nsti``` specifies how distantly placed a sequence needs to be in the reference phylogeny before it is excluded. **The default cut-off is 2.** In human datasets used for testing PICRUSt2 the only ASVs above this default cut-off were 18S sequences erroneously in 16S datasets, which suggests this cut-off is highly lenient. For environmental datasets a higher proportion of ASVs may be thrown out based on this default cut-off.
 
