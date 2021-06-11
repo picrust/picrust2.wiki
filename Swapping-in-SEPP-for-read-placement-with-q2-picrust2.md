@@ -29,7 +29,7 @@ These files correspond to the ASV count table, ASV sequences, and metadata for t
 
 To place the ASVs we will first run ```q2-fragment-insertion``` against the PICRUSt2 reference multiple-sequence alignment and phylogeny. Note that using this sequence placement approach differs from the default PICRUSt2 pipeline, but is easier to integrate with the QIIME2 framework. **Note that you need to place your ASVs into the PICRUSt2 reference files - if you place your ASVs into the default SEPP reference files you will get downstream errors. The reference file used here is the same ones you would use with your own data**. Download the reference file and place the study sequences into the tree:
 ```
-wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/picrust2_default_sepp_ref.qza \
+wget http://kronos.pharmacology.dal.ca/public_files/picrust/picrust2_tutorial_files/picrust2_default_sepp_ref.qza \
      -O picrust2_default_sepp_ref.qza 
  
 qiime fragment-insertion sepp --i-representative-sequences mammal_seqs.qza \
