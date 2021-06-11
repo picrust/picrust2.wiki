@@ -21,7 +21,7 @@ conda activate picrust2
 
 First, download, unzip, and enter the folder of tutorial files:
 ```
-wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust2_tutorial_files/chemerin_16S.zip
+wget http://kronos.pharmacology.dal.ca/public_files/picrust/picrust2_tutorial_files/chemerin_16S.zip
 unzip chemerin_16S.zip
 cd chemerin_16S
 ```
