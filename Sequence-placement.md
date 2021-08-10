@@ -15,7 +15,7 @@ The script takes these arguments/options:
 * ```-p INT```: Number of processes to run in parallel.
 * ```--intermediate```: Option to specify a folder where intermediate files will be written (otherwise they will not be kept).
 * ```--chunk_size```: Number of query seqs to read in at once for EPA-NG (default: 5000).
-* ```--print_cmds```: Option to specify that wrapped commands will be printed to screen (useful for troubleshooting!).
+* ```--verbose```: Option to specify that wrapped commands will be printed to screen (useful for troubleshooting!).
 
 ### Using Custom Reference Files
 
