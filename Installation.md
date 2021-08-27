@@ -10,7 +10,13 @@ You can install PICRUSt2 either with conda or from source, which are both shown 
 
 Create a new environment with PICRUSt2 installed and activate the environment. If you receive an error about the default reference files missing when you try to run the program you will need to install from source instead.
 ```
-conda create -n picrust2 -c bioconda -c conda-forge picrust2=2.4.1
+conda create -n picrust2 -c bioconda -c conda-forge picrust2=2.4.1 -y
+```
+**Note**: The conda install takes quite a while to "solve". Please be patient and the process will complete in 20-30 minutes. 
+
+After installation you need to activate the conda environment:
+
+```
 conda activate picrust2
 ```
 
