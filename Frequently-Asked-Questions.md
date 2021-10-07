@@ -53,6 +53,8 @@
 
 * [What is the difference between the default and --per_sequence_contrib pathway output?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#what-is-the-difference-between-the-default-and---per_sequence_contrib-pathway-output)
 
+* [Why does the MetaCyc pathway mapfile to reactions look so complicated?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-does-the-metacyc-pathway-mapfile-to-reactions-look-so-complicated)
+
 ### QIIME2
 * [Is PICRUSt2 developed as part of QIIME2?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-picrust2-developed-as-part-of-qiime2)
 
@@ -290,16 +292,16 @@ This means you might get different sets of ASVs called as positive for different
 
 Rather than just listing all the reactions in each pathway, the mapfile looks more complicated. Here are two example lines:
 
-```
+`
 PWY-6572           ( -CHONDRO-4-SULFATASE-RXN , ( RXN-11572 ( RXN-12177 , RXN-11615 , -CHONDRO-6-SULFATASE-RXN ) ) )  RXN-12178 4.2.2.5-RXN 4.2.2.21-RXN
 PWY-7373           (  TRANS-PENTAPRENYLTRANSFERASE-RXN  +  RXN-12345 ( RXN-15264 , RXN-12346 ) RXN-10620 -RXN-10622  )  -RXN-14909 
-```
+`
 
 This file was taken from the HUMAnN2 project, which prepared these files to allow for structure in pathway reactions. As they describe in the manual:
 
-```
+`
 The structure follows the same definition as that for Kegg modules. Each structure is a list (space-delimited) of items with a comma to indicate alternatives, a plus to indicate a complex, and a minus sign at the beginning of an item to indicate this is not a key item in the pathway.
-```
+`
 
 
 ## QIIME2
