@@ -292,10 +292,10 @@ This means you might get different sets of ASVs called as positive for different
 
 Rather than just listing all the reactions in each pathway, the mapfile looks more complicated. Here are two example lines:
 
-`
+```
 PWY-6572           ( -CHONDRO-4-SULFATASE-RXN , ( RXN-11572 ( RXN-12177 , RXN-11615 , -CHONDRO-6-SULFATASE-RXN ) ) )  RXN-12178 4.2.2.5-RXN 4.2.2.21-RXN
 PWY-7373           (  TRANS-PENTAPRENYLTRANSFERASE-RXN  +  RXN-12345 ( RXN-15264 , RXN-12346 ) RXN-10620 -RXN-10622  )  -RXN-14909 
-`
+```
 
 This file was taken from the HUMAnN2 project, which prepared these files to allow for structure in pathway reactions. As they describe in the manual:
 
