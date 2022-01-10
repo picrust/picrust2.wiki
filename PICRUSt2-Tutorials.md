@@ -1,6 +1,6 @@
 All past and present official PICRUSt2 tutorials are listed below.
 
-* [v2.4.1 full tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.4.1))
+* [v2.4.1/2.4.2 full tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.4.2))
 * [v2.3.0-beta full tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.3.0-beta))
 * [v2.2.0-beta full tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.2.0-beta))
 * [v2.1.4-beta full tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.1.4-beta))
