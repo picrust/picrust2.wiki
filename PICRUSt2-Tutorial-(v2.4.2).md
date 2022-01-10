@@ -66,7 +66,7 @@ PICRUSt2 is only available for Mac OS X and Linux systems (not for Windows unles
 ### Install with bioconda
 The easiest way to install PICRUSt2 is with bioconda, which will install a new environment which contains all the software needed to run PICRUSt2.
 ```
-conda create -n picrust2 -c bioconda -c conda-forge picrust2=2.4.1
+conda create -n picrust2 -c bioconda -c conda-forge picrust2=2.4.2
 ```
 
 When using ```conda``` you need to specifically activate environments to use them:
