@@ -15,7 +15,7 @@
 * [Add descriptions](https://github.com/picrust/picrust2/wiki/Add-descriptions)
 * [Comparing with shuffled predictions](https://github.com/picrust/picrust2/wiki/Generating-shuffled-predictions)
 
-#### [Tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.4.1))
+#### [Tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.4.2))
 
 #### [QIIME 2 plugin](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial)
 
