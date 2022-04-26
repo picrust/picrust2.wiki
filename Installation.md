@@ -12,7 +12,7 @@ Create a new environment with PICRUSt2 installed and activate the environment. I
 ```
 conda create -n picrust2 -c bioconda -c conda-forge picrust2=2.4.2 -y
 ```
-**Note**: The conda install takes quite a while to "solve". Please be patient and the process will complete in 20-30 minutes. 
+**Note**: The conda install takes quite a while to "solve". Please be patient and the process should complete within a few minutes. If it seems to be taking longer, which is a recurrent problem with all conda environments, then you may want to try out the [mamba](https://github.com/mamba-org/mamba) package, which is a reimplementation of conda in C++.
 
 After installation you need to activate the conda environment:
 
