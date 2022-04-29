@@ -348,7 +348,7 @@ The columns of this file are:
 
 * **taxon_rel_function_abun** - Multiplication of "taxon_rel_abun" column by "genome_function_count" column.
 
-* **norm_taxon_function_contrib** - Proportional relative abundance of the taxon_function_abun column per function and sample. I.e., it is what proportion of the specified function is contributed by that particular taxon in the sample.
+* **norm_taxon_function_contrib** - Proportional relative abundance of the taxon_function_abun column per function and sample. I.e., it is what proportion of the specified function is contributed by that particular taxon in the sample. **Note: there was a bug in this column in v2.4.2 and earlier versions of PICRUSt2. Make sure you upgrade to v2.5.0 before making use of this column.**
 
 One thing to watch out for is that if you want to input this table of ASV contributions to another tool you should not use the `--min_reads` and `--min_samples` option to collapse rare ASVs to the  `RARE` category since treating rare taxa as a single taxon would likely be inappropriate for many analyses (this will not happen by default).
 
