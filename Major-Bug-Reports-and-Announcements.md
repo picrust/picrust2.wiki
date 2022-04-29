@@ -1,5 +1,20 @@
 _Below are major bug reports and announcements cross-posted from the google group in the hope that users wont miss them._
 
+### Bug report - norm_taxon_function_contrib column in stratified output malformed
+
+[Original post](https://groups.google.com/g/picrust-users/c/_1sR--Ael3A)
+Date: 2022-03-23
+
+I recently realized that there was a major bug affecting the content of the "norm_taxon_function_contrib" in the long-format (default) stratified output tables. This was due to an annoying pandas mistake that I made, and which was not picked up with small test tables in the unit tests. Although this bug will not affect how the vast majority of users use the PICRUSt2 output, it could definitely have caused issues / confusion for more advanced users.
+
+The bug is actually quite obvious when you look at the column by eye, for instance as described here: https://github.com/picrust/picrust2/issues/206. Essentially, although the column is supposed to contain proportions, many values were > 1 and missing entirely. I apologize for not catching and appreciating that this was a bug earlier.
+
+It is now fixed in v2.5.0, which you can see the changelog for here: https://github.com/picrust/picrust2/releases/tag/v2.5.0
+
+My apologies to anyone whose work may have been affected by this problem.
+
+<br /><br /><br />
+
 ### Updated bioRxiv pre-print and major caveats highlighted
 
 [Original post](https://groups.google.com/forum/#!topic/picrust-users/SIhJTysdXhQ)  
@@ -16,7 +31,7 @@ However, it is also important to clarify that the concordance in differential ab
 **Lastly, we ran similar validations based on the metagenome-wide MetaCyc pathway predictions and the concordance with shotgun metagenomics data appears to be lower than at the gene family level. This analysis is more difficult to interpret and we think this finding might be related to the difficulty of reliably computing metagenome-wide pathways (i.e. pathways assuming that there is universal cross-feeding) in general. No matter the reason for the apparent poor performance based on differential abundance for the pathway predictions, it is important to acknowledge this limitation and to keep this in mind whenever this datatype is analyzed.**
 
 For both the gene family and pathway-level predictions it is important to realize that identifying significant differences in metagenome predictions between sample groupings is not evidence that the predictions are working well. If there are any differences in the relative abundances of clustered 16S rRNA gene sequences (i.e. ASVs/OTUs) then some degree of significant differences at the functional level are also expected, even if the genome predictions are randomly assigned to each clustered 16S rRNA gene sequence.
-
+<br /><br /><br />
 
 ### Bug report: Very poorly aligning input sequences not treated correctly prior to v2.3.0-b 
 
