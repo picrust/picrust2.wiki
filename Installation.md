@@ -34,7 +34,7 @@ cd picrust2-2.5.0/
 
 Create and activate the environment (with requirements) and then install PICRUSt2 with pip.
 ```
-mamba env create -f  picrust2-env.yaml
+mamba env create -f picrust2-env.yaml
 conda activate picrust2
 pip install --editable .
 ```
