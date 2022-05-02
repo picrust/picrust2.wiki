@@ -39,7 +39,7 @@
 
 * [How can I determine KEGG pathway abundances from the predicted KO abundances?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-determine-kegg-pathway-abundances-from-the-predicted-ko-abundances)
 
-* [How are the abundances of unstructured pathways (e.g., the KEGG Pathways) computed?]()
+* [How are the abundances of unstructured pathways (e.g., the KEGG Pathways) computed?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-are-the-abundances-of-unstructured-pathways-eg-the-kegg-pathways-computed)
 
 * [How can I run categorize_by_function.py like in PICRUSt1?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-run-categorize_by_functionpy-like-in-picrust1)
 
@@ -246,7 +246,7 @@ This command determines the presence and abundance of pathways using the same pr
 
 ### How are the abundances of unstructured pathways (e.g., the KEGG Pathways) computed?
 
-Unstructured (e.g., lacking a distinction between key and optional reactions) pathway abundances are calculated based on sorting the abundance of all reactions/genes in that pathway, and then taking the arithmetic mean of the abundances of genes in the upper second half of that sorted list. This approach was also taken in order to keep the output as close as possible to HUMAnN2.
+Unstructured (e.g., lacking a distinction between key and optional reactions) pathway abundances are calculated based on sorting the abundance of all reactions/genes in that pathway, and then taking the arithmetic mean of the abundances of reactions/genes in the upper second half of that sorted list. This approach was also taken in order to keep the output as close as possible to HUMAnN2.
 
 Note: Although KEGG Pathways do have structured definitions, the version provided with PICRUSt2 is unstructured. 
 
