@@ -243,6 +243,13 @@ pathway_pipeline.py -i KO_metagenome_out/pred_metagenome_contrib.tsv.gz -o KEGG_
 
 This command determines the presence and abundance of pathways using the same procedure as for the default MetaCyc pathways (except that the mapping of gene families to pathways in unstructured in contrast to the structured mapping of MetaCyc RXNs to pathways). Note that the ```--no_regroup``` option is necessary, because by default gene families are regrouped to the features specified in the regroup mapfile (which regroups EC numbers to MetaCyc RXNs by default).
 
+
+### How are the abundances of unstructured pathways (e.g., the KEGG Pathways) computed?
+
+Unstructured (e.g., lacking a distinction between key and optional reactions) pathway abundances are calculated based on sorting the abundance of all reactions/genes in that pathway, and then taking the arithmetic mean of the abundances of genes in the upper second half of that sorted list. This approach was also taken in order to keep the output as close as possible to HUMAnN2.
+
+Note: Although KEGG Pathways do have structured definitions, the version provided with PICRUSt2 is unstructured. 
+
 ### How can I run categorize_by_function.py like in PICRUSt1?
 The ```categorize_by_function.py``` script collapsed all gene families to **any** pathways that they could potentially be involved in. In other words, all pathways with at least one required gene family present were assumed to be present and gene families contributed equally to all pathways they are within. There are many ways to infer pathway levels from gene family abundances, but I personally dislike this approach since I believe it results in a large proportion of false positive pathways being reported. For this reason, a more stringent pathway prediction pipeline has been implemented in PICRUSt2 (identical to the approach used in HUMAnN2). In addition, ```categorize_by_function.py``` script will not work with PICRUSt2 outputs directly. See [How can I determine KEGG pathway abundances from the predicted KO abundances?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-determine-kegg-pathway-abundances-from-the-predicted-ko-abundances) for a different method for inferring KEGG pathways in PICRUSt2.
 
