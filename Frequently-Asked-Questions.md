@@ -236,7 +236,7 @@ KEGG is a closed source database of gene families and pathways, which means that
 Nonetheless, you can infer KEGG pathways levels by using the last publicly available mapping of KEGG orthologs to pathways (which is from around 2011) with this command:
 
 ```
-pathway_pipeline.py -i KO_metagenome_out/pred_metagenome_strat.tsv -o KEGG_pathways_out --no_regroup --map picrust2/picrust2/default_files/pathway_mapfiles/KEGG_pathways_to_KO.tsv
+pathway_pipeline.py -i KO_metagenome_out/pred_metagenome_contrib.tsv.gz -o KEGG_pathways_out --no_regroup --map picrust2/picrust2/default_files/pathway_mapfiles/KEGG_pathways_to_KO.tsv
 ```
 
 This command determines the presence and abundance of pathways using the same procedure as for the default MetaCyc pathways (except that the mapping of gene families to pathways in unstructured in contrast to the structured mapping of MetaCyc RXNs to pathways). Note that the ```--no_regroup``` option is necessary, because by default gene families are regrouped to the features specified in the regroup mapfile (which regroups EC numbers to MetaCyc RXNs by default).
