@@ -39,6 +39,8 @@
 
 * [How can I determine KEGG pathway abundances from the predicted KO abundances?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-determine-kegg-pathway-abundances-from-the-predicted-ko-abundances)
 
+* [How are the abundances of unstructured pathways (e.g., the KEGG Pathways) computed?]()
+
 * [How can I run categorize_by_function.py like in PICRUSt1?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-can-i-run-categorize_by_functionpy-like-in-picrust1)
 
 * [Why do the stratified pathway abundances not sum to the community-wide abundance when the --per_sequence_contrib option is set?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-do-the-stratified-pathway-abundances-not-sum-to-the-community-wide-abundance-when-the---per_sequence_contrib-option-is-set)
