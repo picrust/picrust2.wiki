@@ -222,7 +222,7 @@ If that's not the problem then you should make sure your input sequences are on 
 
 ### How are the MetaCyc pathway abundances calculated?
 
-Pathway abundances are calculated as the harmonic mean of the key reaction abundances in a sample (the distinction of "key" reactions is for structured pathways like MetaCyc, which have both optional and key reactions). This approach is used to keep the output as similar as possible to HUMAnN2.
+Pathway abundances are calculated as the harmonic mean of the key reaction abundances in a sample (the distinction of "key" reactions is for structured pathways like MetaCyc, which have both optional and key reactions). There are some other subtleties as well, such as gap filling by default (setting the reaction/gene with the lowest abundance to be that of the second-lowest abundance), and including optional reactions to some degree as well. Specifically, optional reactions with abundance > harmonic mean based on key reactions alone are included in the calculation. Last, there can be nested pathways/sub-pathways in the structures, which are computed recursively (i.e., the abundance of a sub-pathway is computed and then its abundance is treated just like that of any other reaction). This overall approach was used to keep the output as similar as possible to HUMAnN2. 
 
 The MetaCyc reaction abundances are based on the predicted EC number abundances (the mapping file `ec_level4_to_metacyc_rxn.tsv`, which is in `picrust2/default_files/pathway_mapfiles`, shows how they are linked). Note that mainly the EC numbers and MetaCyc reactions are 1:1 links, but not all.
 
