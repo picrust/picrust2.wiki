@@ -13,7 +13,7 @@ Create a new environment with PICRUSt2 installed and activate the environment. I
 
 
 ```
-mamba create -n picrust2 -c bioconda -c conda-forge picrust2=2.5.0
+mamba create -n picrust2 -c bioconda -c conda-forge picrust2=2.5.1
 ```
 
 
@@ -27,9 +27,9 @@ conda activate picrust2
 
 Download the source tarball, untar, and move into directory. You can check that you are downloading the latest release here: https://github.com/picrust/picrust2/releases
 ```
-wget https://github.com/picrust/picrust2/archive/v2.5.0.tar.gz
-tar xvzf  v2.5.0.tar.gz
-cd picrust2-2.5.0/
+wget https://github.com/picrust/picrust2/archive/v2.5.1.tar.gz
+tar xvzf  v2.5.1.tar.gz
+cd picrust2-2.5.1/
 ```
 
 Create and activate the environment (with requirements) and then install PICRUSt2 with pip.
