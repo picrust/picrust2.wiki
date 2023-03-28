@@ -13,6 +13,7 @@
   * [Generate metagenome predictions](#generate-metagenome-predictions)
   * [Pathway-level inference](#pathway-level-inference)
   * [Add functional descriptions](#add-functional-descriptions)
+*[Downstream analyses](#downstream-analyses)
 
 Past PICRUSt2 tutorials are listed [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorials).
 
