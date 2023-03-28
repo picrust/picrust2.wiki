@@ -141,6 +141,8 @@ There aren't any easy answers for this question unfortunately - how to best anal
 
 That is all to say that we have not been able to figure out a single best practice differential abundance workflow for analyzing this data that clearly provides more reliable results compared to other workflows. Also, despite higher concordance between predicted data and matching metagenomics data than random unfortunately there can be a lot of variation in results between the chosen differential abundance workflow. This is crucial to keep in mind whenever you are performing differential abundance testing on this kind of data.
 
+However, the `ggpicrust2` ([software](https://github.com/cafferychen777/ggpicrust2), [preprint](https://arxiv.org/abs/2303.10388)) is an R package for analyzing PICRUSt2 data, which you can try. Note that we (the PICRUSt2 authors/developers) are not involved in the development or maintenance of this R package.
+
 ### How can I limit the large stratified files to only functions of interest?
 
 You could use `grep` to do this. 
