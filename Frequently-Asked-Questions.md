@@ -133,7 +133,9 @@ Users typically plot the relative abundances of gene families between sample gro
 
 The output is a compositional datatype so you can also make similar plots that you would make for a table of taxonomic abundances, like a PCoA representing inter-sample distances and boxplots of individual features’ relative abundances between groups.
 
-In terms of exploring the data in general, I personally prefer making plots in R and with ggplot2. One possible alternative is to use [STAMP](http://kiwi.cs.dal.ca/Software/STAMP), which is a user-friendly tol for visualizing microbiome data (although sometimes this tool can be difficult to install on Macs).
+In terms of exploring the data in general, I personally prefer making custom plots in R with `ggplot2`. The `ggpicrust2` ([software](https://github.com/cafferychen777/ggpicrust2), [preprint](https://arxiv.org/abs/2303.10388)) is an R package that uses the `ggplot2` paradigm for analyzing PICRUSt2 data. Note that we (the PICRUSt2 authors/developers) are not involved in the development or maintenance of this R package.
+
+One possible alternative is to use [STAMP](http://kiwi.cs.dal.ca/Software/STAMP), which is a user-friendly tool for visualizing microbiome data (although sometimes this tool can be difficult to install on Macs).
 
 ### How should I analyze the PICRUSt2 output?
 
