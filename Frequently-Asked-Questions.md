@@ -57,12 +57,12 @@
 
 * [Why does the MetaCyc pathway mapfile to reactions look so complicated?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#why-does-the-metacyc-pathway-mapfile-to-reactions-look-so-complicated)
 
-### QIIME2
-* [Is PICRUSt2 developed as part of QIIME2?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-picrust2-developed-as-part-of-qiime2)
+### QIIME 2
+* [Is PICRUSt2 developed as part of QIIME 2?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-picrust2-developed-as-part-of-qiime2)
 
 * [Does the q2-picrust2 plugin have all the standalone functionalities?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#does-the-q2-picrust2-plugin-have-all-the-standalone-functionalities)
 
-* [How do I install and run the PICRUSt2 QIIME2 plugin?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-install-and-run-the-picrust2-qiime2-plugin)
+* [How do I install and run the PICRUSt2 QIIME 2 plugin?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-install-and-run-the-picrust2-qiime2-plugin)
 
 # Answers
 
@@ -317,17 +317,17 @@ The structure follows the same definition as that for Kegg modules. Each structu
 `
 
 
-## QIIME2
+## QIIME 2
 
-### Is PICRUSt2 developed as part of QIIME2?
+### Is PICRUSt2 developed as part of QIIME 2?
 
-[QIIME2](https://qiime2.org/) is a framework for running many different bioinformatics tools. PICRUSt2 is an independent tool that is not developed by the QIIME2 developers. However, independent developers can create "plugins" so that their tools can be used in the QIIME2 framework. A plugin for PICRUSt2 is [available](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial) if you would like to work within the QIIME2 framework.
+[QIIME 2](https://qiime2.org/) is a framework for running many different bioinformatics tools. PICRUSt2 is an independent tool that is not developed by the QIIME 2 developers. However, independent developers can create "plugins" so that their tools can be used in the QIIME 2 framework. A plugin for PICRUSt2 is [available](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial) if you would like to work within the QIIME 2 framework.
 
 ### Does the q2-picrust2 plugin have all the standalone functionalities?
 
-Not all functionality is present in the PICRUSt2 plugin for QIIME2. Currently the standalone version needs to be run for more advanced analyses such as custom input tables and stratified output.
+Not all functionality is present in the PICRUSt2 plugin for QIIME 2. Currently the standalone version needs to be run for more advanced analyses such as custom input tables and stratified output.
 
-### How do I install and run the PICRUSt2 QIIME2 plugin?
+### How do I install and run the PICRUSt2 QIIME 2 plugin?
 
 Follow the instructions [here](https://library.qiime2.org/plugins/q2-picrust2) to install q2-picrust2.
-A tutorial on this QIIME2 plugin can be found [here](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial).
+A tutorial on this QIIME 2 plugin can be found [here](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial).
