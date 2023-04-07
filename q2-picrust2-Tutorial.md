@@ -1,6 +1,6 @@
 ### Introduction
 
-The basic PICRUSt2 plugin for [QIIME 2](https://qiime2.org/) is [available here](https://github.com/gavinmdouglas/q2-picrust2). **This plugin can be integrated with the output files of the default QIIME 2 pipelines - i.e. with denoising approaches rather than closed-reference OTU picking.** Installation instructions are available on the [QIIME 2 plugin library website](https://library.qiime2.org/plugins/q2-picrust2/13/).
+The basic PICRUSt2 plugin for [QIIME 2](https://qiime2.org/) is [available here](https://github.com/gavinmdouglas/q2-picrust2). This plugin can be integrated with the output files of the default QIIME 2 pipelines - i.e. with denoising approaches rather than closed-reference OTU picking. Installation instructions are available on the [QIIME 2 plugin library website](https://library.qiime2.org/plugins/q2-picrust2/13/).
 
 Before running this tutorial we recommend that you take a look through the standalone tutorial for a better description of the tool (click `Tutorial` on the right side-bar). Note that many of the features available in the standalone version are not implemented in the QIIME 2 plugin yet. You should also read through the **[key limitations of metagenome inference](https://github.com/picrust/picrust2/wiki/Key-Limitations).**
 
