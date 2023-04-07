@@ -20,7 +20,7 @@ You can see a description of the PICRUSt2 command by running:
 ```
 qiime picrust2 full-pipeline --help
 ```
-The required inputs are ```--i-table``` and ```--i-seq```, which need to correspond to QIIME2 artifacts of types FeatureTable[Frequency] and FeatureData[Sequence], respectively. The Feature Table needs to contain the abundances of ASVs (i.e. a BIOM table) and the sequence file needs to be a FASTA file containing the sequences for each ASV. There are many options available for the [standalone PICRUSt2 version]((https://github.com/picrust/picrust2/wiki/Full-pipeline-script)), but many options are missing from the QIIME 2 plugin. 
+The required inputs are ```--i-table``` and ```--i-seq```, which need to correspond to QIIME 2 artifacts of types FeatureTable[Frequency] and FeatureData[Sequence], respectively. The Feature Table needs to contain the abundances of ASVs (i.e. a BIOM table) and the sequence file needs to be a FASTA file containing the sequences for each ASV. There are many options available for the [standalone PICRUSt2 version]((https://github.com/picrust/picrust2/wiki/Full-pipeline-script)), but many options are missing from the QIIME 2 plugin. 
 
 #### Option descriptions
 
@@ -69,9 +69,9 @@ These output files in (```q2-picrust2_output```) are:
 * ```ko_metagenome.qza``` - KO metagenome predictions (rows are KOs and columns are samples).
 * ```pathway_abundance.qza``` - MetaCyc pathway abundance predictions (rows are pathways and columns are samples).
 
-The artifacts are all of type ```FeatureTable[Frequency]```, which means they can be used with QIIME2 plugins that process and analyze these datatypes.
+The artifacts are all of type ```FeatureTable[Frequency]```, which means they can be used with QIIME 2 plugins that process and analyze these datatypes.
 
-For instance, you can get summary information regarding the pathway abundance file with this command, which you can view like any QIIME2 visualization.
+For instance, you can get summary information regarding the pathway abundance file with this command, which you can view like any QIIME 2 visualization.
 
 ```
 qiime feature-table summarize \
@@ -85,7 +85,7 @@ You should see a table like the one below, which describes the total pathway abu
 
 **Note that this file is not in units of relative abundance (e.g. percent) and is instead the sum of the predicted functional abundance contributed by each ASV multiplied by the abundance (the number of input reads) of each ASV**. 
 
-The above metagenome predictions can be integrated into a number of QIIME2 analysis. For instance, you can quickly calculate diversity metrics based on these tables. The minimum sample pathway abundance found above was 226702 (at least for the version of the commands that the plot corresponded to), so we will rarify to this cut-off when calculating the core diversity metrics:
+The above metagenome predictions can be integrated into a number of QIIME 2 analysis. For instance, you can quickly calculate diversity metrics based on these tables. The minimum sample pathway abundance found above was 226702 (at least for the version of the commands that the plot corresponded to), so we will rarify to this cut-off when calculating the core diversity metrics:
 
 ```
 qiime diversity core-metrics \
