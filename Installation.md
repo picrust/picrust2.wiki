@@ -1,4 +1,4 @@
-PICRUSt2 is available as a standalone version or as a QIIME 2 plugin (which has less functionality than the standalone). Both versions will work on Linux and Mac OS X. To use this program on Windows you would first need to install a Linux emulator.
+PICRUSt2 is available as a standalone version or as a QIIME 2 plugin (which has less functionality than the standalone). Both versions will work on Linux and Mac OS X (although see the note about installing on a Mac below). To use this program on Windows you would first need to install a Linux emulator.
 
 Please note that placing ASVs with the default pipeline and generating stratified output tables with the PICRUSt2 pipeline (predictions broken down by contributing sequences) requires more computing resources than the PICRUSt1 metagenome prediction steps. You will need **at least 16 GB of RAM** and the running time may be several hours depending on how many CPUs you can dedicate (and how many samples and sequences are input).
 
@@ -38,4 +38,11 @@ pip install --editable .
 Run the tests to verify the installation (note that this wont work if you followed the bioconda install instructions, unless you also downloaded the source code and navigated to the main directory):
 ```
 pytest
+```
+
+### Installing on a Mac
+
+We have heard of several users having issues installing PICRUSt2 on Macs with M1/M2/M3 processors. Installing the ```r-essentials``` package within the PICRUSt2 environment seems to fix these issues:
+```
+mamba install r-essentials
 ```
