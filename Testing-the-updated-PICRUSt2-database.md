@@ -4,7 +4,7 @@ I have been working on an updated PICRUSt2 database for a while now. This uses [
 
 ## Updates to the database
 
-For genomes to be included in this new database, we required them to be present in the GTDB bacterial or archaeal phylogenetic trees, have at least one 16S gene copy (>80% expected 16S length), be >90% complete, and be <10% redundant. This left 26,868 bacterial and 1,002 archaeal genomes.
+For genomes to be included in this new database, we required them to be present in the GTDB bacterial or archaeal phylogenetic trees, have at least one 16S gene copy (>80% expected 16S length), be >90% complete, and be <10% redundant. This left 26,868 bacterial and 1,002 archaeal genomes. Details on the included genomes are in the archaea/archaea_metadata.csv.gz and bacteria/bacteria_metadata.csv.gz files within the [default_files](https://github.com/picrust/picrust2/tree/PICRUSt2-v2.6.0/picrust2/default_files) folder. This includes taxonomy information.
 
 GTDB provides phylogenetic trees that are based on multiple markers (please see their methods for more details). We are now inserting study sequences into these trees using an alignment of the 16S genes, but the trees should theoretically be much more robust than the previous one using only 16S sequences. 
 
