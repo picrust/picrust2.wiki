@@ -1,0 +1,66 @@
+I have been working on an updated PICRUSt2 database for a while now. This uses [GTDB r214 genomes](https://gtdb.ecogenomic.org/stats/r214) that have been annotated using Eggnog v2.1.12, giving BiGG reaction, CAZy, EC, GO, KO, PFAM and gene name annotations for all genomes. I am currently working on benchmarking this database against the previous database. 
+
+**Note that this new database has not yet been published and we are currently in the testing phase. If you would like to use it for your work and provide us with feedback, that would be very much appreciated. Please reach out to Robyn Wright (robyn.wright@dal.ca) with questions.**
+
+## Updates to the database
+
+For genomes to be included in this new database, we required them to be present in the GTDB bacterial or archaeal phylogenetic trees, have at least one 16S gene copy (>80% expected 16S length), be >90% complete, and be <10% redundant. This left 26,868 bacterial and 1,002 archaeal genomes.
+
+GTDB provides phylogenetic trees that are based on multiple markers (please see their methods for more details). We are now inserting study sequences into these trees using an alignment of the 16S genes, but the trees should theoretically be much more robust than the previous one using only 16S sequences. 
+
+In the new database, we have 1.3-fold more KOs (14,106 *vs* 10,543) and 1.3-fold more EC numbers (3,763 *vs* 2,913) than the previous database. We've updated the pathway and reaction mapping files to those used in [HUMAnN 3](https://huttenhower.sph.harvard.edu/humann/). 
+
+For users that want to run PICRUSt2 in the same way as they have previously but with new datasets, we have left the current scripts as-is, but we have added a new ```picrust2_pipeline_split.py``` script that will run the following steps:
+1. Place study sequences in bacterial and archaeal reference trees
+2. Calculate Nearest Sequenced Taxon Indices for all study sequences in both trees
+3. Determine which tree is the best fit (lowest NSTI) for each study sequence. Reduce the output trees to only contain the sequences that fit best with that domain
+4. Carry out hidden state prediction for all traits for both bacteria and archaea
+5. Combine the prediction tables for bacteria and archaea for each trait
+6. Metagenome prediction
+7. Pathway prediction
+
+## Installation
+
+This new version can currently be installed from the Github repository only. You can do that like so:
+```
+git clone --single-branch -b PICRUSt2-v2.6.0 https://github.com/picrust/picrust2
+mv picrust2 picrust2-v2.6.0
+cd picrust2-v2.6.0
+conda env create -n picrust2-v2.6.0 -f picrust2-env.yaml
+pip install --editable .
+```
+
+## Run full pipeline
+
+```
+picrust2_pipeline_split.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline_split -p 1
+```
+
+You can see a description of most of these files on the [previous page](https://github.com/picrust/picrust2/wiki/Full-pipeline-script). 
+
+**The key output files remain the same**:
+* ```EC_metagenome_out``` - Folder containing unstratified EC number metagenome predictions (```pred_metagenome_unstrat.tsv.gz```), sequence table normalized by predicted 16S copy number abundances (```seqtab_norm.tsv.gz```), and the per-sample NSTI values weighted by the abundance of each ASV (```weighted_nsti.tsv.gz```).
+* ```KO_metagenome_out``` - As ```EC_metagenome_out``` above, but for KO metagenomes.
+* ```pathways_out``` - Folder containing predicted pathway abundances and coverages per-sample, based on predicted EC number abundances.
+
+**You'll see some additional intermediate files in the folder, including**:
+* ```combined_marker_predicted_and_nsti.tsv.gz``` - this file now includes an additional column that tells you whether each sequence fitted better in the bacterial or the archaeal tree. It is worth checking whether this fits your expectations based on your taxonomic classifications (if you have them) - see below.
+* ```[bac/arc].tre``` - these are the output tree files created in step 1 above.
+* ```[bac/arc]_marker_predicted_and_nsti.tsv.gz``` - these are the original files calculated in step 2 above.
+* ```[bac/arc]_reduced.tre``` and ```[bac/arc]_reduced_marker_predicted_and_nsti.tsv.gz``` - these are the filtered files created in step 3 above.
+* ```[bac/arc]_[EC/KO]_predicted.tsv.gz``` - these are the predictions obtained using the filtered files in step 4 above. 
+* ```combined_[EC/KO]_predicted.tsv.gz``` - these are the files obtained from step 5 above.
+
+## Our validation
+
+### Tree placement
+
+In our testing with the datasets used in the [PICRUSt2 manuscript](https://www.nature.com/articles/s41587-020-0548-6#Sec1), we found that 21,453 of 21,552 sequences (99.9%) were placed in the tree that we expected them to be placed. The remaining sequences came from the Ocean (n=8) or Primate (n=1) datasets. We'll add some more details on this later, but for the most part, these sequences appeared to not have high similarity with any sequences but were likely archaea. 
+
+### NSTI
+
+The median NSTI for the testing datasets ranged between 0.05 (HMP) and 0.32 (Primate) with the default PICRUSt2 database, and it is now between 0.03 (HMP) and 0.15 (Ocean) with the new database. We believe that this should lead to improvements in the reliability of predictions.
+
+### Functional predictions
+
+The functional predictions obtained using PICRUSt2 were previously compared with functional annotations obtained with HUMAnN2 on paired shotgun metagenome data. As this comparison is inherently biased due to the use of specific versions of reference databases within HUMAnN2 (or any other functional prediction tool), we are currently making mock samples using genomes that are not present within the PICRUSt2 database, but are annotated using the same method. 
