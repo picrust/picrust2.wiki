@@ -63,4 +63,7 @@ The median NSTI for the testing datasets ranged between 0.05 (HMP) and 0.32 (Pri
 
 ### Functional predictions
 
-The functional predictions obtained using PICRUSt2 were previously compared with functional annotations obtained with HUMAnN2 on paired shotgun metagenome data. As this comparison is inherently biased due to the use of specific versions of reference databases within HUMAnN2 (or any other functional prediction tool), we are currently making mock samples using genomes that are not present within the PICRUSt2 database, but are annotated using the same method. 
+Comparing the intersection of the predictions that we obtain using the updated database with the previous PICRUSt2 database, we get Spearman correlation coefficients of 0.89 (Primate) - 0.93 (Ocean) for EC numbers, 0.85 (Indian) - 0.90 (Blueberry) for KOs, and 0.85 (Mammal) - 0.90 (Cameroon) for pathways. We therefore believe that we are obtaining reasonable predictions using this new database. 
+
+Previously, PICRUSt2 functional predictions were compared with functional annotations obtained with HUMAnN2 on paired shotgun metagenome data as a "gold standard". As this comparison is inherently biased due to the use of specific versions of reference databases within HUMAnN2 (or any other functional annotation tool), we are currently making mock samples using genomes that are not present within the PICRUSt2 database, but are annotated using Eggnog. We will update this page when we have completed this comparison. 
+
