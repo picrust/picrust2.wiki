@@ -44,7 +44,7 @@ You can see a description of most of these files on the [previous page](https://
 * ```pathways_out``` - Folder containing predicted pathway abundances and coverages per-sample, based on predicted EC number abundances.
 
 **You'll see some additional intermediate files in the folder, including**:
-* ```combined_marker_predicted_and_nsti.tsv.gz``` - this file now includes an additional column that tells you whether each sequence fitted better in the bacterial or the archaeal tree. It is worth checking whether this fits your expectations based on your taxonomic classifications (if you have them) - see below.
+* ```combined_marker_predicted_and_nsti.tsv.gz``` - this file now includes additional columns that tells you whether each sequence fitted better in the bacterial or the archaeal tree as well as which the genome with the lowest NSTI was. You can search for this in the metadata file if you like. It is worth checking whether this fits your expectations based on your taxonomic classifications (if you have them).
 * ```[bac/arc].tre``` - these are the output tree files created in step 1 above.
 * ```[bac/arc]_marker_predicted_and_nsti.tsv.gz``` - these are the original files calculated in step 2 above.
 * ```[bac/arc]_reduced.tre``` and ```[bac/arc]_reduced_marker_predicted_and_nsti.tsv.gz``` - these are the filtered files created in step 3 above.
@@ -53,9 +53,11 @@ You can see a description of most of these files on the [previous page](https://
 
 ## Our validation
 
+We have been using samples from the Blueberry, Cameroon (stool), HMP, Indian (stool), Mammal, Ocean and Primate datasets that were used in the [PICRUSt2 manuscript](https://www.nature.com/articles/s41587-020-0548-6#Sec1)[PICRUSt2 manuscript](https://www.nature.com/articles/s41587-020-0548-6#Sec1).
+
 ### Tree placement
 
-In our testing with the datasets used in the [PICRUSt2 manuscript](https://www.nature.com/articles/s41587-020-0548-6#Sec1), we found that 21,453 of 21,552 sequences (99.9%) were placed in the tree that we expected them to be placed. The remaining sequences came from the Ocean (n=8) or Primate (n=1) datasets. We'll add some more details on this later, but for the most part, these sequences appeared to not have high similarity with any sequences but were likely archaea. 
+In our testing with these datasets, we found that 21,453 of 21,552 sequences (99.9%) were placed in the tree that we expected them to be placed. The remaining sequences came from the Ocean (n=8) or Primate (n=1) datasets. We'll add some more details on this later, but for the most part, these sequences appeared to not have high similarity with any sequences but were likely archaea. 
 
 ### NSTI
 
@@ -65,5 +67,7 @@ The median NSTI for the testing datasets ranged between 0.05 (HMP) and 0.32 (Pri
 
 Comparing the intersection of the predictions that we obtain using the updated database with the previous PICRUSt2 database, we get Spearman correlation coefficients of 0.89 (Primate) - 0.93 (Ocean) for EC numbers, 0.85 (Indian) - 0.90 (Blueberry) for KOs, and 0.85 (Mammal) - 0.90 (Cameroon) for pathways. We therefore believe that we are obtaining reasonable predictions using this new database. 
 
-Previously, PICRUSt2 functional predictions were compared with functional annotations obtained with HUMAnN2 on paired shotgun metagenome data as a "gold standard". As this comparison is inherently biased due to the use of specific versions of reference databases within HUMAnN2 (or any other functional annotation tool), we are currently making mock samples using genomes that are not present within the PICRUSt2 database, but are annotated using Eggnog. We will update this page when we have completed this comparison. 
+Previously, PICRUSt2 functional predictions were compared with functional annotations obtained with HUMAnN2 on paired shotgun metagenome data as a "gold standard". We did the same thing again and found that Spearman correlation coefficients were slightly lower for the updated database than they were for the default database for all datasets aside from Primate, which had slightly higher correlations for the updated database. Bray-Curtis distances were slightly lower for the updated database for EC numbers and slightly higher for the updated database for KOs.
+
+As this comparison is inherently biased due to the use of specific versions of reference databases within HUMAnN2 (or any other functional annotation tool), we have also made some mock samples using genomes that are not present within the PICRUSt2 database. The abundances and taxonomy of these genomes is loosely based on the datasets used in the original PICRUSt2 manuscript. Briefly, feature tables for the datasets were collapsed at the genus level and a genome that matched each genus as best as possible was chosen that was >= 90% complete and <=10% redundant. 16S copies were identified in these genomes and the feature tables were filtered to only these "genera". 16S genes were samples randomly from the genomes matching each genus to make up the counts within the feature tables and the 16S sequences were clustered at 100% identity to make new mock feature tables/representative sequences. Both the default and updated PICRUSt2 databases were used for functional predictions, and the "real" metagenomes were constructed by multiplying the abundances of all genomes by the counts of EC/KOs in their genomes (as annotated by Eggnog). Spearman correlation coefficients were higher and Bray-Curtis distances were lower for the updated than default database for all datasets, with the differences typically being greater for the non-human associated (Blueberry Soil, Mammal, Ocean and Primate) than the human associated (Cameroon, HMP and Indian) datasets. 
 
