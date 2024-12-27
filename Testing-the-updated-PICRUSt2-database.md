@@ -27,6 +27,7 @@ git clone --single-branch -b PICRUSt2-v2.6.0 https://github.com/picrust/picrust2
 mv picrust2 picrust2-v2.6.0
 cd picrust2-v2.6.0
 conda env create -n picrust2-v2.6.0 -f picrust2-env.yaml
+conda activate picrust2-v2.6.0
 pip install --editable .
 ```
 
