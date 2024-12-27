@@ -31,6 +31,8 @@ conda activate picrust2-v2.6.0
 pip install --editable .
 ```
 
+I haven't yet updated every part of the package, so if some things (like pytest or the version number) are different, please don't be concerned. If you can run the pipeline below then it is working as expected. 
+
 ## Run full pipeline
 
 ```
