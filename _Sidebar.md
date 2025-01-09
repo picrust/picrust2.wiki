@@ -23,3 +23,5 @@
 
 #### [FAQ](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions)
 
+#### [Updated PICRUSt2 database](https://github.com/picrust/picrust2/wiki/Testing-the-updated-PICRUSt2-database)
+
