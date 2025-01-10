@@ -1,4 +1,4 @@
-_This page has been modified from the original [Workflow page](https://github.com/picrust/picrust2/wiki/Workflow)._
+_This page has been modified from the original [Workflow page](https://github.com/picrust/picrust2/wiki/Workflow). It is currently a work in progress and at the moment you should refer to the [Testing the updated database](https://github.com/picrust/picrust2/wiki/Testing-the-updated-PICRUSt2-database) page for full details._
 
 _Below is an overview of the PICRUSt2 workflow for the updated GTDB database (2025), which includes example commands for processing 16S sequencing data and getting E.C. number and KEGG ortholog (KO) abundances. The E.C. numbers can then be used to calculate MetaCyc pathway abundances and coverages. Note that there are other gene family databases supported which may be more informative (but which cannot be collapsed to pathways by default). See the side-bar for more details on individual commands._
 
