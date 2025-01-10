@@ -1,0 +1,1 @@
+_This script is new for PICRUSt2 v2.6.0 with the new GTDB database. You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-GTDB-database)._
