@@ -1,0 +1,1 @@
+_This page has been modified from the original [Sequence placement page](https://github.com/picrust/picrust2/wiki/Sequence-placement). It is currently a work in progress and at the moment you should refer to the [Testing the updated database](https://github.com/picrust/picrust2/wiki/Testing-the-updated-PICRUSt2-database) page for full details._
