@@ -58,8 +58,8 @@ You can see a description of most of these files on the [previous page](https://
 
 This can be run in the same way as the previous `add_descriptions.py` script:
 ```
-add_descriptions_split.py -i picrust2_out_pipeline_split_2/KO_metagenome_out/pred_metagenome_unstrat.tsv.gz \
-  -m KO -o picrust2_out_pipeline_split_2/KO_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
+add_descriptions_split.py -i picrust2_out_pipeline_split/KO_metagenome_out/pred_metagenome_unstrat.tsv.gz \
+  -m KO -o picrust2_out_pipeline_split/KO_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
 ```
 
 Currently, the available options for this are KO, EC and METACYC. 
