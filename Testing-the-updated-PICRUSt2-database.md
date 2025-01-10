@@ -54,6 +54,16 @@ You can see a description of most of these files on the [previous page](https://
 * ```[bac/arc]_[EC/KO]_predicted.tsv.gz``` - these are the predictions obtained using the filtered files in step 4 above. 
 * ```combined_[EC/KO]_predicted.tsv.gz``` - these are the files obtained from step 5 above.
 
+## Add descriptions
+
+This can be run in the same way as the previous `add_descriptions.py` script:
+```
+add_descriptions_split.py -i picrust2_out_pipeline_split_2/KO_metagenome_out/pred_metagenome_unstrat.tsv.gz \
+  -m KO -o picrust2_out_pipeline_split_2/KO_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
+```
+
+Currently, the available options for this are KO, EC and METACYC. 
+
 ## Our validation
 
 We have been using samples from the Blueberry, Cameroon (stool), HMP, Indian (stool), Mammal, Ocean and Primate datasets that were used in the [PICRUSt2 manuscript](https://www.nature.com/articles/s41587-020-0548-6#Sec1)[PICRUSt2 manuscript](https://www.nature.com/articles/s41587-020-0548-6#Sec1).
