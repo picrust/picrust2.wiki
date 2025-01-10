@@ -1,1 +1,48 @@
 _This page has been modified from the original [Sequence placement page](https://github.com/picrust/picrust2/wiki/Sequence-placement). It is currently a work in progress and at the moment you should refer to the [Testing the updated database](https://github.com/picrust/picrust2/wiki/Testing-the-updated-PICRUSt2-database) page for full details._
+
+PICRUSt2 wraps [HMMER](http://hmmer.org/) to place study sequences into a reference multiple-sequence alignment and then places these sequences into the reference phylogeny with [EPA-NG](https://github.com/Pbdas/epa-ng) or [SEPP](https://github.com/smirarab/sepp). **The "study sequences" referred to will be the representative OTUs and/or ASVs under the typical workflow.** The tool [GAPPA](https://github.com/lczech/gappa) is used to convert the resulting ```.jplace``` object into newick format.
+
+The only update to this script from the previous ```place_seqs.py``` script (details [here](https://github.com/picrust/picrust2/wiki/Sequence-placement)) is the location of the reference files. It will just be run twice for each of the bacterial and archaeal reference files. 
+
+**Note that your input study sequences need to be on the positive strand!**
+
+```
+place_seqs_split.py -s study_seqs.fna -o bac_placed_seqs.tre -p 1 \
+                    --ref_dir bacteria \
+                    --intermediate placement_working_bac
+
+place_seqs_split.py -s study_seqs.fna -o arc_placed_seqs.tre -p 1 \
+                    --ref_dir archaea \
+                    --intermediate placement_working_arc
+```
+
+The script takes these arguments/options:
+
+* ```-s FASTA```: your study sequences (i.e. FASTA of amplicon sequence variants or operational taxonomic units)
+* ```--ref_dir DIRECTORY```: Argument specifying reference domain or non-default reference files to use for sequence placement. There are four expected files in this directory (see below).
+* ```-o TREEFILE```: Output tree with placed study sequences.
+* ```-t epa-ng|sepp```: Placement tool to use when placing sequences into reference tree. One of "epa-ng" or "sepp" must be input (default: ```epa-ng```)
+* ```-p INT```: Number of processes to run in parallel.
+* ```--intermediate```: Option to specify a folder where intermediate files will be written (otherwise they will not be kept).
+* ```--chunk_size```: Number of query seqs to read in at once for EPA-NG (default: 5000).
+* ```--verbose```: Option to specify that wrapped commands will be printed to screen (useful for troubleshooting!).
+
+### Using Custom Reference Files
+
+To use custom reference files you need to specify a directory with ```--ref_dir``` that contains:
+1. A multiple-sequence alignment (with the extension .fna or .fasta and can optionally be gzipped)
+1. A tree in newick format (extension .tre)
+1. A hidden-markov model of the multiple-sequence alignment (extension .hmm)
+1. A modelfile output by RaXmL specifying the best parameters for the tree (extension .model)
+
+**Note that the prefix of these files needs to be the same as the specified folder name**. For instance, the default reference files (prokaryotic 16S rRNA gene alignment) are in ```picrust2/default_files/prokaryotic/pro_ref``` and they all have the prefix "pro_ref":
+```
+pro_ref.fna.gz
+pro_ref.hmm
+pro_ref.model
+pro_ref.tre
+```
+
+If you do not have a model file you can create one by following [these instructions](https://github.com/Pbdas/epa-ng#setting-the-model-parameters). You can create an HMM of your alignment with ```hmmbuild```.
+
+Further details on creating these files can be found in the wiki describing how the updated database was built [here](https://github.com/picrust/picrust2/wiki/Updating-the-PICRUSt2-database).
