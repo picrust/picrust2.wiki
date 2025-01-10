@@ -76,7 +76,7 @@ hsp_split.py -i KO -r archaea -t arc_reduced_placed_seqs.tre -o arc_KO_predicted
 
 ```
 
-### Combine files from HSP
+### Combine files from HSP ([details](https://github.com/picrust/picrust2/wiki/Combine-files-from-Hidden-State-Prediction-GTDB-database))
 
 ```
 combine_domains.py --table_dom1 bac_EC_predicted.tsv.gz --table_dom2 arc_EC_predicted.tsv.gz -o combined_EC_predicted.tsv.gz
