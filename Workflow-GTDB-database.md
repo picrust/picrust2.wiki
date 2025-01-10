@@ -45,7 +45,7 @@ hsp_split.py -i 16S -r bacteria -t bac_placed_seqs.tre -o bac_marker_nsti_predic
 hsp_split.py -i 16S -r archaea -t arc_placed_seqs.tre -o arc_marker_nsti_predicted.tsv.gz -p 1 -n
 ```
 
-### Determining the best domain for each sequence
+### Determining the best domain for each sequence ([details](https://github.com/picrust/picrust2/wiki/Get-the-best-domain-for-each-sequence-GTDB-database))
 
 Now we want to check whether the NSTI was lower for the bacterial or the archaeal references for each of our study sequences:
 ```
@@ -62,11 +62,6 @@ pick_best_domain.py \
                     --nsti_table_out_dom2 arc_reduced_marker_nsti_predicted.tsv.gz\ 
                     --nsti_table_out_combined combined_marker_nsti_predicted.tsv.gz
 ```
-
-This will give output tables:
-- `nsti_table_out_dom1` - only the taxa that best fitted domain 1 (by default this is the bacterial tree)
-- `nsti_table_out_dom2` - only the taxa that best fitted domain 2 (by default this is the archaeal tree)
-- `nsti_table_out_combined` - a table that combined the results for each of the sequences and says which of the references was a better fit for each sequence
 
 ### Run hidden-state prediction to get E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-GTDB-database)).
 
