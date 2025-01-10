@@ -22,9 +22,9 @@ All of the output files produced by the pipeline (including intermediate files, 
 * ```pathways_out``` - Folder containing predicted pathway abundances and coverages per-sample, based on predicted EC number abundances.
 
 **Additional output files, which can be useful for advanced users are**:
-* ```EC_predicted.tsv.gz``` - Predicted EC number copy numbers per ASV.
-* ```intermediate``` - Folder containing intermediate MinPath files and files used for sequence placement pipeline (including JPLACE file: ```intermediate/place_seqs/epa_out/epa_result.jplace```).
-* ```KO_predicted.tsv.gz``` - As ```EC_predicted.tsv.gz``` above, but for KO predictions.
+* ```combined_EC_predicted.tsv.gz``` - Predicted EC number copy numbers per ASV.
+* ```intermediate``` - Folder containing intermediate MinPath files and files used for sequence placement pipeline (including JPLACE files: ```intermediate/place_seqs_bac/epa_out/epa_result.jplace``` and ```intermediate/place_seqs_arc/epa_out/epa_result.jplace```).
+* ```combined_KO_predicted.tsv.gz``` - As ```combined_EC_predicted.tsv.gz``` above, but for KO predictions.
 * ```combined_marker_nsti_predicted.tsv.gz``` - Predicted 16S copy numbers and NSTI per ASV. This file now includes 
 * ```bac_reduced_out.tre``` and ```arc_reduced_out.tre``` - Trees of reference and study 16S sequences placed into the bacterial and archaeal trees. Note that each study sequence should be placed into only one of these trees. 
 * ```bac_out.tre``` and ```arc_out.tre``` - Trees of reference and study 16S sequences placed into the bacterial and archaeal trees. These differ from the reduced files above in that each study sequence should be placed into both of these trees. 
