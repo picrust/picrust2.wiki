@@ -43,10 +43,10 @@ More details are [here](https://github.com/picrust/picrust2/wiki/Full-pipeline-s
 ## Changes to the steps run by PICRUSt2
 
 Running the steps involved in PICRUSt2 now involves a few extra steps. The steps for running the previous default database are (the links will take you to a page detailing each of the steps):
-1. [Place sequences into reference tree](https://github.com/picrust/picrust2/wiki/Sequence-placement)
-2. [Run hidden-state prediction for 16S copy numbers, KOs and EC numbers](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)
-3. [Predict KOs and EC number abundances in metagenome](https://github.com/picrust/picrust2/wiki/Metagenome-prediction)
-4. [Predict pathway abundances and coverage](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances)
+1. Place sequences into reference tree ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement))
+2. Run hidden-state prediction for 16S copy numbers, KOs and EC numbers ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction))
+3. Predict KOs and EC number abundances in metagenome ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
+4. Predict pathway abundances and coverage ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances))
 
 
 Because there are now two phylogenetic trees and two sets of functional trait tables, the steps for PICRUSt2 are now:
