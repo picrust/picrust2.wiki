@@ -36,7 +36,7 @@ More details on that script are [here](https://github.com/picrust/picrust2/wiki/
 
 The full pipeline with the previous default database can still be run using the ```picrust2_pipeline.py``` script like this:
 ```
-picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline_split -p 1
+picrust2_pipeline_oldIMG.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline_split -p 1
 ```
 More details are [here](https://github.com/picrust/picrust2/wiki/Full-pipeline-script) and details on running each of the steps individually are on the [Workflow page](https://github.com/picrust/picrust2/wiki/Workflow).
 
