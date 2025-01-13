@@ -63,7 +63,7 @@ pick_best_domain.py \
                     --nsti_table_out_combined combined_marker_nsti_predicted.tsv.gz
 ```
 
-### Run hidden-state prediction to get E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-PICRUSt2%E2%80%90MPGA-database)).
+### Run hidden-state prediction to get E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-PICRUSt2%E2%80%90MPGA-database))
 
 ```
 hsp_split.py -i EC -r bacteria -t bac_reduced_placed_seqs.tre -o bac_EC_predicted.tsv.gz -p 1
