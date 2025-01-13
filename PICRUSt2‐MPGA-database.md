@@ -51,14 +51,14 @@ Running the steps involved in PICRUSt2 now involves a few extra steps. The steps
 
 Because there are now two phylogenetic trees and two sets of functional trait tables, the steps for PICRUSt2 are now:
 1. Place sequences into bacterial and archaeal reference trees
-    1. Place sequences into reference bacterial tree ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement-GTDB-database))
-    2. Place sequences into reference archaeal tree ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement-GTDB-database))
+    1. Place sequences into reference bacterial tree ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement-PICRUSt2%E2%80%90MPGA-database))
+    2. Place sequences into reference archaeal tree ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement-PICRUSt2%E2%80%90MPGA-database))
 2. Run hidden state prediction for 16S copy numbers, KOs and EC numbers
-    1. Run hidden-state prediction for 16S copy numbers for bacteria ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-GTDB-database))
-    2. Run hidden-state prediction for 16S copy numbers for archaea ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-GTDB-database))
-    3. Determine the best domain for each sequence (lowest NSTI)  ([details](https://github.com/picrust/picrust2/wiki/Get-the-best-domain-for-each-sequence-GTDB-database))
-    4. Run hidden-state prediction for KOs and EC numbers separately for bacteria and archaea, with only the sequences that fit best with each domain ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-GTDB-database))
-    5. Combine bacterial and archaeal predictions for each of KOs and EC numbers ([details](https://github.com/picrust/picrust2/wiki/Combine-files-from-Hidden-State-Prediction-GTDB-database))
+    1. Run hidden-state prediction for 16S copy numbers for bacteria ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-PICRUSt2%E2%80%90MPGA-database))
+    2. Run hidden-state prediction for 16S copy numbers for archaea ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-PICRUSt2%E2%80%90MPGA-database))
+    3. Determine the best domain for each sequence (lowest NSTI)  ([details](https://github.com/picrust/picrust2/wiki/Get-the-best-domain-for-each-sequence-PICRUSt2%E2%80%90MPGA-database))
+    4. Run hidden-state prediction for KOs and EC numbers separately for bacteria and archaea, with only the sequences that fit best with each domain ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-PICRUSt2%E2%80%90MPGA-database))
+    5. Combine bacterial and archaeal predictions for each of KOs and EC numbers ([details](https://github.com/picrust/picrust2/wiki/Combine-files-from-Hidden-State-Prediction-PICRUSt2%E2%80%90MPGA-database))
 3. Predict KOs and EC number abundances in metagenome ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
-4. Predict pathway abundances and coverage ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances-GTDB-database))
+4. Predict pathway abundances and coverage ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances-PICRUSt2%E2%80%90MPGA-database))
 
