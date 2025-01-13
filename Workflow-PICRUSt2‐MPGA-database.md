@@ -76,7 +76,7 @@ hsp_split.py -i KO -r archaea -t arc_reduced_placed_seqs.tre -o arc_KO_predicted
 
 ```
 
-### Combine files from HSP ([details](https://github.com/picrust/picrust2/wiki/Combine-files-from-Hidden-State-Prediction-GTDB-database))
+### Combine files from HSP ([details](https://github.com/picrust/picrust2/wiki/Combine-files-from-Hidden-State-Prediction-PICRUSt2%E2%80%90MPGA-database))
 
 ```
 combine_domains.py --table_dom1 bac_EC_predicted.tsv.gz --table_dom2 arc_EC_predicted.tsv.gz -o combined_EC_predicted.tsv.gz
@@ -102,7 +102,7 @@ metagenome_pipeline.py -i study_seqs.biom \
 
 ```
 
-### Infer MetaCyc pathway abundances and coverages based on predicted E.C. number abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances-GTDB-database))
+### Infer MetaCyc pathway abundances and coverages based on predicted E.C. number abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances-PICRUSt2%E2%80%90MPGA-database))
 
 ```
 pathway_pipeline_split.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz \
@@ -111,7 +111,7 @@ pathway_pipeline_split.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz \
                           -p 1
 ```
 
-### Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions-GTDB-database))
+### Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions-PICRUSt2%E2%80%90MPGA-database))
 
 ```
 add_descriptions_split.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz -m EC \
