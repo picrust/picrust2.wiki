@@ -30,7 +30,7 @@ The full pipeline can be run using the ```picrust2_pipeline.py``` script like so
 ```
 picrust2_pipeline_split.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline -p 1
 ```
-More details on that script are [here](https://github.com/picrust/picrust2/wiki/Full-pipeline-script-GTDB-database), and details on running each of the individual steps separately are on the [Workflow page](https://github.com/picrust/picrust2/wiki/Workflow-GTDB-database).
+More details on that script are [here](https://github.com/picrust/picrust2/wiki/Full-pipeline-script-GTDB-database), and details on running each of the individual steps separately are on the [Workflow page](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90MPGA-database).
 
 ## Using the existing database
 
