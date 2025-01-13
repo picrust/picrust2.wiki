@@ -1,4 +1,4 @@
-_This page has been modified from the original [Hidden state prediction page](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction). You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-GTDB-database)._
+_This page has been modified from the original [Hidden state prediction page](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction). ou can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)._
 
 PICRUSt2 wraps the [castor R package](https://cran.r-project.org/web/packages/castor/index.html) to run hidden-state prediction (hsp) to predict gene family abundances. See below for how the ```--chunk_size``` and ```-p``` options can be used to maximize memory and run-time efficiency.
 
@@ -18,7 +18,7 @@ hsp_split.py -i EC -r archaea -t arc_reduced_placed_seqs.tre -o arc_EC_predicted
 hsp_split.py -i KO -r archaea -t arc_reduced_placed_seqs.tre -o arc_KO_predicted.tsv.gz -p 1
 ```
 
-*Note that for EC number and KO abundance, it is recommended that you first determine the best domain for each of your sequences using the ```pick_best_domain.py``` script (details [here](https://github.com/picrust/picrust2/wiki/Get-the-best-domain-for-each-sequence-GTDB-database)). See details of the recommended order for commands to be run [here](https://github.com/picrust/picrust2/wiki/Workflow-GTDB-database).*
+*Note that for EC number and KO abundance, it is recommended that you first determine the best domain for each of your sequences using the ```pick_best_domain.py``` script (details [here](https://github.com/picrust/picrust2/wiki/Get-the-best-domain-for-each-sequence-PICRUSt2%E2%80%90MPGA-database)). See details of the recommended order for commands to be run [here](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90MPGA-database).*
 
 
 The input arguments and options are:
