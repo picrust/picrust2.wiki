@@ -1,4 +1,4 @@
-_This page has been modified from the original [Add descriptions page](https://github.com/picrust/picrust2/wiki/Add-descriptions). You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-GTDB-database)._
+_This page has been modified from the original [Add descriptions page](https://github.com/picrust/picrust2/wiki/Add-descriptions). You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)._
 
 ```add_descriptions.py``` is a convenience script that will add a column to your table of gene family or pathway abundances corresponding to a quick description of each functional category. These descriptions are in ```picrust2/default_files/description_mapfiles```. You can also use custom mapping files.
 
