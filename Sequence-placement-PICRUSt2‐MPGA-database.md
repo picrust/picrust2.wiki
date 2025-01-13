@@ -1,4 +1,4 @@
-_This page has been modified from the original [Sequence placement page](https://github.com/picrust/picrust2/wiki/Sequence-placement). You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-GTDB-database)._
+_This page has been modified from the original [Sequence placement page](https://github.com/picrust/picrust2/wiki/Sequence-placement). You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)._
 
 PICRUSt2 wraps [HMMER](http://hmmer.org/) to place study sequences into a reference multiple-sequence alignment and then places these sequences into the reference phylogeny with [EPA-NG](https://github.com/Pbdas/epa-ng) or [SEPP](https://github.com/smirarab/sepp). **The "study sequences" referred to will be the representative OTUs and/or ASVs under the typical workflow.** The tool [GAPPA](https://github.com/lczech/gappa) is used to convert the resulting ```.jplace``` object into newick format.
 
