@@ -35,7 +35,7 @@ place_seqs_split.py -s study_seqs.fna -o arc_placed_seqs.tre -p 1 \
 
 Note that it is not necessary to run both of these if, for example, you know that your dataset should only contain bacteria. 
 
-### Run hidden-state prediction to get 16S copy numbers per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-GTDB-database)).
+### Run hidden-state prediction to get 16S copy numbers per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-PICRUSt2%E2%80%90MPGA-database))
 
 Note that NSTI values will be added to the 16S prediction table (since the ```-n``` option was given).
 
@@ -45,7 +45,7 @@ hsp_split.py -i 16S -r bacteria -t bac_placed_seqs.tre -o bac_marker_nsti_predic
 hsp_split.py -i 16S -r archaea -t arc_placed_seqs.tre -o arc_marker_nsti_predicted.tsv.gz -p 1 -n
 ```
 
-### Determining the best domain for each sequence ([details](https://github.com/picrust/picrust2/wiki/Get-the-best-domain-for-each-sequence-GTDB-database))
+### Determining the best domain for each sequence ([details](https://github.com/picrust/picrust2/wiki/Get-the-best-domain-for-each-sequence-PICRUSt2%E2%80%90MPGA-database))
 
 Now we want to check whether the NSTI was lower for the bacterial or the archaeal references for each of our study sequences:
 ```
@@ -63,7 +63,7 @@ pick_best_domain.py \
                     --nsti_table_out_combined combined_marker_nsti_predicted.tsv.gz
 ```
 
-### Run hidden-state prediction to get E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-GTDB-database)).
+### Run hidden-state prediction to get E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-PICRUSt2%E2%80%90MPGA-database)).
 
 ```
 hsp_split.py -i EC -r bacteria -t bac_reduced_placed_seqs.tre -o bac_EC_predicted.tsv.gz -p 1
