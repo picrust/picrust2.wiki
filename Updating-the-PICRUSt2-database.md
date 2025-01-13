@@ -4,13 +4,13 @@ This page will contain all commands used to update the PICRUSt2 database. It is 
 
 These were downloaded from [The GTDB website](https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/). You should check for an updated version of GTDB before downloading them. 
 
-Download all files:
+Download all files (what we are looking for is the genomes from the representative sequences, the metadata for bacteria and archaea, the bacterial and archaeal trees and the taxonomy information for the bacteria and archaea):
 ```
 mkdir picrust2_database
 cd picrust2_database/
 mkdir GTDB_r214
 cd GTDB_r214
-wget https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/ar53_marker_genes_reps_r214.tar.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/ar53_msa_marker_genes_reps_r214.tar.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/ar53_msa_reps_r214.tar.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/ar53_ssu_reps_r214.tar.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/bac120_marker_genes_reps_r214.tar.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/bac120_msa_marker_genes_reps_r214.tar.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/bac120_msa_reps_r214.tar.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/bac120_ssu_reps_r214.tar.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/gtdb_genomes_reps_r214.tar.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/bac120_taxonomy_r214.tsv https://data.gtdb.ecogenomic.org/releases/release214/214.1/bac120_r214.tree.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/bac120_metadata_r214.tsv.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/ar53_taxonomy_r214.tsv https://data.gtdb.ecogenomic.org/releases/release214/214.1/ar53_r214.tree https://data.gtdb.ecogenomic.org/releases/release214/214.1/ar53_metadata_r214.tsv.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/RELEASE_NOTES.txt https://data.gtdb.ecogenomic.org/releases/release214/214.1/VERSION.txt
+wget https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/gtdb_genomes_reps_r214.tar.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/bac120_taxonomy_r214.tsv https://data.gtdb.ecogenomic.org/releases/release214/214.1/bac120_r214.tree.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/bac120_metadata_r214.tsv.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/ar53_taxonomy_r214.tsv https://data.gtdb.ecogenomic.org/releases/release214/214.1/ar53_r214.tree https://data.gtdb.ecogenomic.org/releases/release214/214.1/ar53_metadata_r214.tsv.gz
 
 tar -xvf gtdb_genomes_reps_r214.tar.gz
 mkdir gtdb_genomes
