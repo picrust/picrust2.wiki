@@ -10,14 +10,14 @@ Note that you can type the option ```-h``` to get a description of each below sc
 
 **Currently, the default version of PICRUSt2 that is downloaded will be 2.5.3. As of version 2.6.0 we are introducing the updated database that is constructed using GTDB genomes and functional annotations from Eggnog. See the installation instructions [here](https://github.com/picrust/picrust2/wiki/Testing-the-updated-PICRUSt2-database) for information on installing and running the updated database.**
 
-### The entire pipeline can be run with this command ([details](https://github.com/picrust/picrust2/wiki/Full-pipeline-script-GTDB-database)):
+### The entire pipeline can be run with this command ([details](https://github.com/picrust/picrust2/wiki/Full-pipeline-script-PICRUSt2%E2%80%90MPGA-database)):
 ```
 picrust2_pipeline_split.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline_split -p 1
 ```
 
 If you would like to run each step individually you can also do that using the below commands. Using these commands is useful when you're running into problems using ```picrust2_pipeline_split.py``` and want to isolate an issue or if you only want to re-run part of the PICRUSt2 pipeline.
 
-### Place amplicon sequence variants (or OTUs) into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement-GTDB-database))
+### Place amplicon sequence variants (or OTUs) into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement-PICRUSt2%E2%80%90MPGA-database))
 
 Place sequences into bacterial reference phylogeny:
 ```
