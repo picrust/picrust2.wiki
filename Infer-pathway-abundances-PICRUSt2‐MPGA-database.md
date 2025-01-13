@@ -1,4 +1,4 @@
-_This page has been modified from the original [Infer pathway abundances page](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances). You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-GTDB-database)._
+_This page has been modified from the original [Infer pathway abundances page](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances). You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)._
 
 Pathway abundances are calculated using the same approach as [HUMAnN2](http://huttenhower.sph.harvard.edu/humann2) based on the abundances of gene families that can be linked to reactions within pathways (E.C. numbers regrouped to MetaCyc reactions be default). By default, pathways will first be identified as present or not with MinPath. The default mapping files were taken from the HUMAnN3 data [here](https://github.com/biobakery/humann/tree/master/humann/data/utility_DEMO) in December 2024.
 
