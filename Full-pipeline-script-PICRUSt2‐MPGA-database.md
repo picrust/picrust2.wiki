@@ -1,4 +1,4 @@
-_This page has been modified from the original [Full pipeline script page](https://github.com/picrust/picrust2/wiki/Full-pipeline-script). It is currently a work in progress and at the moment you should refer to the [Testing the updated database](https://github.com/picrust/picrust2/wiki/Testing-the-updated-PICRUSt2-database) page for full details._
+_This page has been modified from the original [Full pipeline script page](https://github.com/picrust/picrust2/wiki/Full-pipeline-script). You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)_
 
 The entire PICRUSt2 pipeline can be run using a single script, called ```picrust2_pipeline_split.py```. This script will run each of the 4 key steps outlined on this wiki: (1) sequence placement, (2) hidden-state prediction of genomes, (3) metagenome prediction, (4) pathway-level predictions. 
 
