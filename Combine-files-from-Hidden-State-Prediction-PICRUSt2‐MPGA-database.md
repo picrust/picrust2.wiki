@@ -1,4 +1,4 @@
-_This script is new for PICRUSt2 v2.6.0 with the new GTDB database. You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2-GTDB-database)._
+_This script is new for PICRUSt2 v2.6.0 with the new PICRUSt2-MPGA database. You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)._
 
 This script takes in two output tables containing predicted counts from two different domains and combines them into one file that can be used for metagenome prediction. 
 
