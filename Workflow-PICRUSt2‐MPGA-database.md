@@ -114,14 +114,14 @@ pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz \
 ### Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions-PICRUSt2%E2%80%90MPGA-database))
 
 ```
-add_descriptions_split.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz -m EC \
-                          -o EC_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
+add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz -m EC \
+                    -o EC_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
 
-add_descriptions_split.py -i KO_metagenome_out/pred_metagenome_unstrat.tsv.gz -m KO \
-                          -o KO_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
+add_descriptions.py -i KO_metagenome_out/pred_metagenome_unstrat.tsv.gz -m KO \
+                    -o KO_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
 
-add_descriptions_split.py -i pathways_out/path_abun_unstrat.tsv.gz -m METACYC \
-                          -o pathways_out/path_abun_unstrat_descrip.tsv.gz
+add_descriptions.py -i pathways_out/path_abun_unstrat.tsv.gz -m METACYC \
+                    -o pathways_out/path_abun_unstrat_descrip.tsv.gz
 ```
 
 ### Shuffling predictions
