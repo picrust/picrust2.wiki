@@ -20,7 +20,7 @@ hsp_split.py -i KO -r archaea -t arc_reduced_placed_seqs.tre -o arc_KO_predicted
 
 The input arguments and options are:
 * ```-t TREEFILE```: Newick tree with study sequences placed amongst reference sequences.
-* ```-i TRAIT_OPTION```: Which default pre-calculated count table to use (one of '16S', 'COG', 'EC', 'KO', 'PFAM', 'TIGRFAM', 'PHENO')
+* ```-i TRAIT_OPTION```: Which default pre-calculated count table to use (one of '16S', 'BIGG', 'CAZY', 'EC', 'GENE_NAME', 'GO', 'KO', 'PFAM' with the new MPGA database or one of '16S', 'COG', 'EC', 'KO', 'PFAM', 'TIGRFAM', 'PHENO' with the oldIMG database)
 * ```-r DOMAIN```: Which of the default reference sets to use. Can be 'bacteria'/'bac' or 'archaea'/'arc'.
 * ```-db DATABASE```: Whether to use the oldIMG or the updated MPGA database for predictions. Default is MPGA and will use the option given for ```-r```. If ```-db oldIMG``` then ```-r``` is not used. 
 * ```-o OUTPUT```: Named of output file containing predicted counts.
