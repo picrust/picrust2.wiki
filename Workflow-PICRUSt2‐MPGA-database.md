@@ -12,24 +12,24 @@ Note that you can type the option ```-h``` to get a description of each below sc
 
 ### The entire pipeline can be run with this command ([details](https://github.com/picrust/picrust2/wiki/Full-pipeline-script-PICRUSt2%E2%80%90MPGA-database)):
 ```
-picrust2_pipeline_split.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline_split -p 1
+picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline_split -p 1
 ```
 
-If you would like to run each step individually you can also do that using the below commands. Using these commands is useful when you're running into problems using ```picrust2_pipeline_split.py``` and want to isolate an issue or if you only want to re-run part of the PICRUSt2 pipeline.
+If you would like to run each step individually you can also do that using the below commands. Using these commands is useful when you're running into problems using ```picrust2_pipeline.py``` and want to isolate an issue or if you only want to re-run part of the PICRUSt2 pipeline.
 
 ### Place amplicon sequence variants (or OTUs) into reference phylogeny ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement-PICRUSt2%E2%80%90MPGA-database))
 
 Place sequences into bacterial reference phylogeny:
 ```
-place_seqs_split.py -s study_seqs.fna -o bac_placed_seqs.tre -p 1 \
-                    --ref_dir bacteria \
+place_seqs.py -s study_seqs.fna -o bac_placed_seqs.tre -p 1 \
+                    -r bacteria \
                     --intermediate placement_working_bac
 ```
 
 Place sequences into archaeal reference phylogeny:
 ```
-place_seqs_split.py -s study_seqs.fna -o arc_placed_seqs.tre -p 1 \
-                    --ref_dir archaea \
+place_seqs.py -s study_seqs.fna -o arc_placed_seqs.tre -p 1 \
+                    -r archaea \
                     --intermediate placement_working_arc
 ```
 
@@ -40,9 +40,9 @@ Note that it is not necessary to run both of these if, for example, you know tha
 Note that NSTI values will be added to the 16S prediction table (since the ```-n``` option was given).
 
 ```
-hsp_split.py -i 16S -r bacteria -t bac_placed_seqs.tre -o bac_marker_nsti_predicted.tsv.gz -p 1 -n
+hsp.py -i 16S -r bacteria -t bac_placed_seqs.tre -o bac_marker_nsti_predicted.tsv.gz -p 1 -n
 
-hsp_split.py -i 16S -r archaea -t arc_placed_seqs.tre -o arc_marker_nsti_predicted.tsv.gz -p 1 -n
+hsp.py -i 16S -r archaea -t arc_placed_seqs.tre -o arc_marker_nsti_predicted.tsv.gz -p 1 -n
 ```
 
 ### Determining the best domain for each sequence ([details](https://github.com/picrust/picrust2/wiki/Get-the-best-domain-for-each-sequence-PICRUSt2%E2%80%90MPGA-database))
@@ -66,13 +66,13 @@ pick_best_domain.py \
 ### Run hidden-state prediction to get E.C. number, and KO abundances per predicted genome ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-PICRUSt2%E2%80%90MPGA-database))
 
 ```
-hsp_split.py -i EC -r bacteria -t bac_reduced_placed_seqs.tre -o bac_EC_predicted.tsv.gz -p 1
+hsp.py -i EC -r bacteria -t bac_reduced_placed_seqs.tre -o bac_EC_predicted.tsv.gz -p 1
 
-hsp_split.py -i KO -r bacteria -t bac_reduced_placed_seqs.tre -o bac_KO_predicted.tsv.gz -p 1
+hsp.py -i KO -r bacteria -t bac_reduced_placed_seqs.tre -o bac_KO_predicted.tsv.gz -p 1
 
-hsp_split.py -i EC -r archaea -t arc_reduced_placed_seqs.tre -o arc_EC_predicted.tsv.gz -p 1
+hsp.py -i EC -r archaea -t arc_reduced_placed_seqs.tre -o arc_EC_predicted.tsv.gz -p 1
 
-hsp_split.py -i KO -r archaea -t arc_reduced_placed_seqs.tre -o arc_KO_predicted.tsv.gz -p 1
+hsp.py -i KO -r archaea -t arc_reduced_placed_seqs.tre -o arc_KO_predicted.tsv.gz -p 1
 
 ```
 
@@ -105,10 +105,10 @@ metagenome_pipeline.py -i study_seqs.biom \
 ### Infer MetaCyc pathway abundances and coverages based on predicted E.C. number abundances ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances-PICRUSt2%E2%80%90MPGA-database))
 
 ```
-pathway_pipeline_split.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz \
-                          -o pathways_out \
-                          --intermediate pathways_working \
-                          -p 1
+pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz \
+                    -o pathways_out \
+                    --intermediate pathways_working \
+                    -p 1
 ```
 
 ### Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions-PICRUSt2%E2%80%90MPGA-database))
