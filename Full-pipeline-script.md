@@ -6,9 +6,6 @@ The standard pipeline will generate metagenome predictions for 16S rRNA gene dat
 
 The below command will run the full default pipeline on the two input files. EC number and KO metagenomes are predicted as well as MetaCyc pathway abundances and coverages predicted based on the predicted EC number abundances. The nearest-sequenced taxon index (NSTI) will be calculated for each input ASV and by default any ASVs with NSTI > 2 will be excluded from the output by default. Stratified output will only be calculated when the ```--stratified``` option is set, which can greatly increase run-time.
 
-**Please note that before PICRUSt2-v2.6.0 the default running of this command was with the PICRUSt2-oldIMG database. As of PICRUSt2-v2.6.0 the default database is now the PICRUSt2-MPGA database. See [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database) for further details on this new database. See bottom of this page for still using the PICRUSt2-oldIMG database with PICRUSt2-v2.6.0.**
-
-Run PICRUSt2 pipeline:
 ```
 picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline -p 1
 ```
