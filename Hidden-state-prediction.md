@@ -1,19 +1,28 @@
 PICRUSt2 wraps the [castor R package](https://cran.r-project.org/web/packages/castor/index.html) to run hidden-state prediction (hsp) to predict gene family abundances. See below for how the ```--chunk_size``` and ```-p``` options can be used to maximize memory and run-time efficiency.
 
+**Please note that before PICRUSt2-v2.6.0 the default running of this command was with the PICRUSt2-oldIMG database. As of PICRUSt2-v2.6.0 the default database will be the PICRUSt2-MPGA database. See [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database) for further details on this new database. See the details for the ```-r``` and the ```-db``` options for using the PICRUSt2-oldIMG database with PICRUSt2-v2.6.0.**
+
 Hidden-state prediction for 16S copy, E.C. numbers, and KO abundances per-genome can be run with these commands:
 
 ```
-hsp.py -i 16S -t placed_seqs.tre -o marker_nsti_predicted.tsv.gz -p 1 -n
+hsp_split.py -i 16S -r bacteria -t bac_placed_seqs.tre -o bac_marker_nsti_predicted.tsv.gz -p 1 -n
+hsp_split.py -i 16S -r archaea -t arc_placed_seqs.tre -o arc_marker_nsti_predicted.tsv.gz -p 1 -n
 
-hsp.py -i EC -t placed_seqs.tre -o EC_predicted.tsv.gz -p 1
+hsp_split.py -i EC -r bacteria -t bac_reduced_placed_seqs.tre -o bac_EC_predicted.tsv.gz -p 1
+hsp_split.py -i EC -r archaea -t arc_reduced_placed_seqs.tre -o arc_EC_predicted.tsv.gz -p 1
 
-hsp.py -i KO -t placed_seqs.tre -o KO_predicted.tsv.gz -p 1
+hsp_split.py -i KO -r bacteria -t bac_reduced_placed_seqs.tre -o bac_KO_predicted.tsv.gz -p 1
+hsp_split.py -i KO -r archaea -t arc_reduced_placed_seqs.tre -o arc_KO_predicted.tsv.gz -p 1
 ```
+
+*Note that for EC number and KO abundance, it is recommended that you first determine the best domain for each of your sequences using the pick_best_domain.py script (details [here](https://github.com/picrust/picrust2/wiki/Get-the-best-domain-for-each-sequence-PICRUSt2%E2%80%90MPGA-database)). See details of the recommended order for commands to be run [here](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90MPGA-database).*
 
 
 The input arguments and options are:
 * ```-t TREEFILE```: Newick tree with study sequences placed amongst reference sequences.
 * ```-i TRAIT_OPTION```: Which default pre-calculated count table to use (one of '16S', 'COG', 'EC', 'KO', 'PFAM', 'TIGRFAM', 'PHENO')
+* ```-r DOMAIN```: Which of the default reference sets to use. Can be 'bacteria'/'bac' or 'archaea'/'arc'.
+* ```-db DATABASE```: Whether to use the oldIMG or the updated MPGA database for predictions. Default is MPGA and will use the option given for ```-r```. If ```-db oldIMG``` then ```-r``` is not used. 
 * ```-o OUTPUT```: Named of output file containing predicted counts.
 * ```--observed_trait_table TRAIT_COUNTFILE```: Trait file to use if a non-default file is needed (most users should use one of the default trait options above).
 * ```-m METHOD```: Hidden-state prediction method to use, which needs to be one of: maximum parsimony (```mp```), empirical probabilities (```emp_prob```), subtree averaging (```subtree_average```), phylogenetic independent contrast (```pic```), or squared-change parsimony (```scp```).
