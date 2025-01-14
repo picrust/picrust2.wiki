@@ -10,6 +10,8 @@ The below command will run the full default pipeline on the two input files. EC 
 picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline -p 1
 ```
 
+**Please note that before PICRUSt2-v2.6.0 the default running of this command was with the PICRUSt2-oldIMG database. As of PICRUSt2-v2.6.0 the default database will be the PICRUSt2-MPGA database. See [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database) for further details on this new database. Replicating this behaviour will be with the ```picrust2_pipeline_oldIMG.py``` script instead.**
+
 All of the output files produced by the pipeline (including intermediate files, which can be useful for troubleshooting issues), will be output in ```picrust2_out_pipeline```. Note that these are the default outputs, but if you specify different functional databases or custom reference databases (e.g. non-16S amplicon reference data) then the output will differ.
 
 **The key output files are**:
