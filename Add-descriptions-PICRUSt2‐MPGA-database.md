@@ -7,14 +7,14 @@ The only update to this script from the previous add_descriptions.py script (det
 To add a description column to E.C. number, KO, and MetaCyc pathway abundance tables respectively:
 
 ```
-add_descriptions_split.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz -m EC \
-                          -o EC_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
+add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz -m EC \
+                    -o EC_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
 
-add_descriptions_split.py -i KO_metagenome_out/pred_metagenome_unstrat.tsv.gz -m KO \
-                          -o KO_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
+add_descriptions.py -i KO_metagenome_out/pred_metagenome_unstrat.tsv.gz -m KO \
+                    -o KO_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
 
-add_descriptions_split.py -i pathways_out/path_abun_unstrat.tsv.gz -m METACYC \
-                          -o pathways_out/path_abun_unstrat_descrip.tsv.gz
+add_descriptions.py -i pathways_out/path_abun_unstrat.tsv.gz -m METACYC \
+                    -o pathways_out/path_abun_unstrat_descrip.tsv.gz
 ```
 
 Arguments/options:
