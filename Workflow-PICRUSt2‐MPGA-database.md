@@ -58,8 +58,8 @@ pick_best_domain.py \
                     --tree_out_dom2 arc_reduced_placed_seqs.tre \
                     --nsti_table_dom1 bac_marker_nsti_predicted.tsv.gz \
                     --nsti_table_dom2 arc_marker_nsti_predicted.tsv.gz \
-                    --nsti_table_out_dom1 bac_reduced_marker_nsti_predicted.tsv.gz \ 
-                    --nsti_table_out_dom2 arc_reduced_marker_nsti_predicted.tsv.gz\ 
+                    --nsti_table_out_dom1 bac_reduced_marker_nsti_predicted.tsv.gz \
+                    --nsti_table_out_dom2 arc_reduced_marker_nsti_predicted.tsv.gz \
                     --nsti_table_out_combined combined_marker_nsti_predicted.tsv.gz
 ```
 
