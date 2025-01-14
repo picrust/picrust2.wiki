@@ -46,3 +46,10 @@ We have heard of several users having issues installing PICRUSt2 on Macs with M1
 ```
 mamba install r-essentials
 ```
+
+It may also be useful to specify the platform needed when creating the conda environment (using the default osx-arm64 seems to make for some incompatibilities):
+```
+mamba create -n picrust2 -c bioconda -c conda-forge picrust2=2.5.3 --platform osx-64 
+#or
+mamba env create -f picrust2-env.yaml --platform osx-64 
+```
