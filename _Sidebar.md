@@ -15,7 +15,7 @@
 * [Add descriptions](https://github.com/picrust/picrust2/wiki/Add-descriptions)
 * [Comparing with shuffled predictions](https://github.com/picrust/picrust2/wiki/Generating-shuffled-predictions)
 
-#### [Updated PICRUSt2 GTDB database](https://github.com/picrust/picrust2/wiki/PICRUSt2-GTDB-database)
+#### [Updated PICRUSt2 GTDB database](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)
 
 #### [Tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.5.2))
 
