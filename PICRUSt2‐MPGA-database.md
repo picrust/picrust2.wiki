@@ -28,7 +28,7 @@ You can see more details on installing the previous version, along with possible
 
 The full pipeline can be run using the ```picrust2_pipeline.py``` script like so:
 ```
-picrust2_pipeline_split.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline -p 1
+picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline -p 1
 ```
 More details on that script are [here](https://github.com/picrust/picrust2/wiki/Full-pipeline-script-GTDB-database), and details on running each of the individual steps separately are on the [Workflow page](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90MPGA-database).
 
@@ -36,7 +36,7 @@ More details on that script are [here](https://github.com/picrust/picrust2/wiki/
 
 The full pipeline with the previous default database can still be run using the ```picrust2_pipeline.py``` script like this:
 ```
-picrust2_pipeline_oldIMG.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline_split -p 1
+picrust2_pipeline_oldIMG.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline -p 1 -db oldIMG
 ```
 More details are [here](https://github.com/picrust/picrust2/wiki/Full-pipeline-script) and details on running each of the steps individually are on the [Workflow page](https://github.com/picrust/picrust2/wiki/Workflow).
 
@@ -51,14 +51,14 @@ Running the steps involved in PICRUSt2 now involves a few extra steps. The steps
 
 Because there are now two phylogenetic trees and two sets of functional trait tables, the steps for PICRUSt2 are now:
 1. Place sequences into bacterial and archaeal reference trees
-    1. Place sequences into reference bacterial tree ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement-PICRUSt2%E2%80%90MPGA-database))
-    2. Place sequences into reference archaeal tree ([details](https://github.com/picrust/picrust2/wiki/Sequence-placement-PICRUSt2%E2%80%90MPGA-database))
+    1. Place sequences into reference bacterial tree
+    2. Place sequences into reference archaeal tree
 2. Run hidden state prediction for 16S copy numbers, KOs and EC numbers
-    1. Run hidden-state prediction for 16S copy numbers for bacteria ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-PICRUSt2%E2%80%90MPGA-database))
-    2. Run hidden-state prediction for 16S copy numbers for archaea ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-PICRUSt2%E2%80%90MPGA-database))
+    1. Run hidden-state prediction for 16S copy numbers for bacteria
+    2. Run hidden-state prediction for 16S copy numbers for archaea
     3. Determine the best domain for each sequence (lowest NSTI)  ([details](https://github.com/picrust/picrust2/wiki/Get-the-best-domain-for-each-sequence-PICRUSt2%E2%80%90MPGA-database))
-    4. Run hidden-state prediction for KOs and EC numbers separately for bacteria and archaea, with only the sequences that fit best with each domain ([details](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction-PICRUSt2%E2%80%90MPGA-database))
+    4. Run hidden-state prediction for KOs and EC numbers separately for bacteria and archaea, with only the sequences that fit best with each domain
     5. Combine bacterial and archaeal predictions for each of KOs and EC numbers ([details](https://github.com/picrust/picrust2/wiki/Combine-files-from-Hidden-State-Prediction-PICRUSt2%E2%80%90MPGA-database))
 3. Predict KOs and EC number abundances in metagenome ([details](https://github.com/picrust/picrust2/wiki/Metagenome-prediction))
-4. Predict pathway abundances and coverage ([details](https://github.com/picrust/picrust2/wiki/Infer-pathway-abundances-PICRUSt2%E2%80%90MPGA-database))
+4. Predict pathway abundances and coverage
 
