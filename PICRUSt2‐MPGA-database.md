@@ -8,7 +8,7 @@ This database uses [Genome Taxonomy Database (GTDB) r214](https://gtdb.ecogenomi
 
 All commands used for constructing the database are [here](https://github.com/picrust/picrust2/wiki/Updating-the-PICRUSt2-database).
 
-![overall_figure](https://github.com/user-attachments/assets/a3069487-71b2-440f-84e8-49e6acc97876)
+![overall_figure](https://github.com/user-attachments/assets/4750ae2d-7ce4-40fd-a970-09d3cf5f25bd)
 **Figure 1.** Comparison of the PICRUSt2-oldIMG and updated PICRUSt2-MPGA databases showing: (a) the steps in the construction of the PICRUSt2-MPGA database; (b) the number of functions annotated within different frameworks for the PICRUSt2-oldIMG and PICRUSt2-MPGA databases (note that not all frameworks were included in both databases); (c) the number of taxa included for each step of the database construction (top) and for each phylogenetic rank (bottom) for bacteria and archaea; (d) composition at the class level for the simulated samples (the mean relative abundance is shown for each dataset); and (e) the performance of the default and updated PICRUSt2 databases on the simulated samples from each dataset and overall (bottom). Individual points are shown for each sample with points being coloured pink for the default database and yellow for the updated database. Spearman’s correlation coefficients and Bray-Curtis dissimilarity indices shown are for KOs. Boxplots represent the median, upper and lower quartiles and whiskers show the range of the data (1.5 times the Interquartile Range) and values in boxes are medians.
 
 ## Installing the new PICRUSt2-MPGA database
