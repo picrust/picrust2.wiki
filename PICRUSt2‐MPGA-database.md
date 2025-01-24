@@ -1,6 +1,6 @@
 For a while now, I have been working on updating the default database used with PICRUSt2. PICRUSt2-v2.6.0 includes this new database (PICRUSt2-MPGA) and is currently available as a branch so can be installed directly from Github only. We are going to be merging this into the main branch soon. When this happens, the previous database using IMG genomes will still be present within PICRUSt2 and can still be used for functional predictions. 
 
-This page has details on how to install and run this new database, the improvements that this database has, and how it has been constructed. Aside from this database containing different genomes, one major change is that where the default PICRUSt2 database contained one phylogenetic tree that had both bacteria and archaea, this updated database contains a tree for each of bacteria and archaea. This means that some of the steps need to be run more than once and the outputs of these separate runs combined. All steps can be run together in the `picrust2_pipeline_split.py script`. If you want to run the previous database, PICRUSt2-oldIMG, you can do this using the `picrust2_pipeline_oldIMG.py` script.
+This page has details on how to install and run this new database, the improvements that this database has, and how it has been constructed. Aside from this database containing different genomes, one major change is that where the default PICRUSt2 database contained one phylogenetic tree that had both bacteria and archaea, this updated database contains a tree for each of bacteria and archaea. This means that some of the steps need to be run more than once and the outputs of these separate runs combined. All steps can be run together in the `picrust2_pipeline.py script`. If you want to run the previous database, PICRUSt2-oldIMG, you can do this using the `picrust2_pipeline_oldIMG.py` script.
 
 ## The PICRUSt2-MPGA database
 
@@ -32,9 +32,9 @@ picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeli
 ```
 More details on that script are [here](https://github.com/picrust/picrust2/wiki/Full-pipeline-script-GTDB-database), and details on running each of the individual steps separately are on the [Workflow page](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90MPGA-database).
 
-## Using the existing database
+## Using the previous PICRUSt2-oldIMG database
 
-The full pipeline with the previous default database can still be run using the ```picrust2_pipeline.py``` script like this:
+The full pipeline with the previous PICRUSt2-oldIMG database can still be run using the ```picrust2_pipeline.py``` script like this:
 ```
 picrust2_pipeline_oldIMG.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline -p 1 -db oldIMG
 ```
