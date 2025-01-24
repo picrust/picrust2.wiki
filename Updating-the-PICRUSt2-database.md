@@ -1,30 +1,36 @@
-This page will contain all commands used to update the PICRUSt2 database. It is currently still a work-in-progress. Please contact the [Google Group](https://groups.google.com/g/picrust-users) with any questions, but there is a recent update to the PICRUSt2 database. We are still testing this, but you can see details on how you can use it [here](https://github.com/picrust/picrust2/wiki/Testing-the-updated-PICRUSt2-database).
+This page contain all commands used to make the PICRUSt2-MPGA database. Please contact the [Google Group](https://groups.google.com/g/picrust-users) with any questions. The PICRUSt2-MPGA database can now be used by following the instructions [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database).
 
 ## Get the genomes
 
-These were downloaded from [The GTDB website](https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/). You should check for an updated version of GTDB before downloading them. 
+These were downloaded from [The GTDB website](https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/). You should check for an updated version of GTDB before downloading them - the instructions here are from when we re-ran the commands to check that they worked using GTDB_r220. 
 
-Download all files (what we are looking for is the genomes from the representative sequences, the metadata for bacteria and archaea, the bacterial and archaeal trees and the taxonomy information for the bacteria and archaea):
-```
+Download all files:
+(bash command line)
+```{bash, eval=FALSE}
 mkdir picrust2_database
 cd picrust2_database/
-mkdir GTDB_r214
-cd GTDB_r214
-wget https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/gtdb_genomes_reps_r214.tar.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/bac120_taxonomy_r214.tsv https://data.gtdb.ecogenomic.org/releases/release214/214.1/bac120_r214.tree.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/bac120_metadata_r214.tsv.gz https://data.gtdb.ecogenomic.org/releases/release214/214.1/ar53_taxonomy_r214.tsv https://data.gtdb.ecogenomic.org/releases/release214/214.1/ar53_r214.tree https://data.gtdb.ecogenomic.org/releases/release214/214.1/ar53_metadata_r214.tsv.gz
+mkdir GTDB_r220
+mkdir GTDB_r220/database_files
+cd GTDB_r220/database_files
+wget https://data.gtdb.ecogenomic.org/releases/release220/220.0/genomic_files_reps/gtdb_genomes_reps_r220.tar.gz https://data.gtdb.ecogenomic.org/releases/release220/220.0/ar53_r220.tree https://data.gtdb.ecogenomic.org/releases/release220/220.0/ar53_metadata_r220.tsv.gz https://data.gtdb.ecogenomic.org/releases/release220/220.0/ar53_taxonomy_r220.tsv.gz https://data.gtdb.ecogenomic.org/releases/release220/220.0/bac120_metadata_r220.tsv.gz https://data.gtdb.ecogenomic.org/releases/release220/220.0/bac120_r220.tree https://data.gtdb.ecogenomic.org/releases/release220/220.0/bac120_taxonomy_r220.tsv.gz 
 
-tar -xvf gtdb_genomes_reps_r214.tar.gz
+tar -xvf gtdb_genomes_reps_r220.tar.gz
 mkdir gtdb_genomes
-find gtdb_genomes_reps_r214/ -type f -print0 | xargs -0 mv -t gtdb_genomes/
+find gtdb_genomes_reps_r220/ -type f -print0 | xargs -0 mv -t gtdb_genomes/
+mkdir genomes_to_search_barrnap
+mkdir genomes_to_search_barrnap/bacteria
+mkdir genomes_to_search_barrnap/archaea
 ```
 
-### First get bacterial and archaeal genomes separately using tree files
+### First get bacterial and archaeal genomes into two separate folders using tree files
 
+(Python command line)
 ```{python}
 from ete3 import Tree
 import os
 
-tree_name_bac = 'gtdb_picrust_files/bac120_r214.tree'
-tree_name_arc = 'gtdb_picrust_files/ar53_r214.tree'
+tree_name_bac = 'bac120_r220.tree'
+tree_name_arc = 'ar53_r220.tree'
   
 tree_bac = Tree(tree_name_bac, format=1, quoted_node_names=True)
 bac_genomes_in_tree = []
@@ -38,7 +44,7 @@ for node in tree_arc.traverse("postorder"):
   if 'GB_' in node.name or 'GCA_' in node.name or 'GCF_' in node.name:
     arc_genomes_in_tree.append(node.name)
 
-genomes = os.listdir('GTDB_r214/gtdb_genomes/')
+genomes = os.listdir('gtdb_genomes/')
 genomes = [g for g in genomes if '.decomp' not in g]
 bac_genomes_in_tree = [g.split('_', 1)[1] for g in bac_genomes_in_tree]
 arc_genomes_in_tree = [g.split('_', 1)[1] for g in arc_genomes_in_tree]
@@ -51,10 +57,10 @@ bac_count = 0
 arc_count = 0
 for genome in genomes:
   if genome.replace('_genomic.fna.gz', '') in bac_genomes_in_tree:
-    m = os.system('mv GTDB_r214/gtdb_genomes/'+genome+' genomes_to_search_barrnap/bacteria')
+    m = os.system('mv gtdb_genomes/'+genome+' genomes_to_search_barrnap/bacteria')
     bac_count += 1
   elif genome.replace('_genomic.fna.gz', '') in arc_genomes_in_tree:
-    m = os.system('mv GTDB_r214/gtdb_genomes/'+genome+' genomes_to_search_barrnap/archaea')
+    m = os.system('mv gtdb_genomes/'+genome+' genomes_to_search_barrnap/archaea')
     arc_count += 1
   if bac_count % 1000 == 0:
     print('Bacterial genomes moved: '+str(bac_count))
@@ -62,11 +68,49 @@ for genome in genomes:
     print('Archaeal genomes moved: '+str(arc_count))
     
 print(bac_count, arc_count)
-#77930 4184
+#107235 5869
 ```
 
-List of bacteria:
+Filter to include only genomes >90% completion and <10% redundancy:
+(Python command line)
 ```{python, eval=FALSE}
+import pandas as pd
+import os
+
+barrnap_bacteria = os.listdir('genomes_to_search_barrnap/bacteria')
+barrnap_archaea = os.listdir('genomes_to_search_barrnap/archaea')
+
+bac_md = pd.read_csv('bac120_metadata_r220.tsv', index_col=0, header=0, sep='\t')
+arc_md = pd.read_csv('ar53_metadata_r220.tsv', index_col=0, header=0, sep='\t')
+md = pd.concat([bac_md, arc_md]) #596859 genomes
+md = md[md['checkm_completeness'] >= 90]
+md = md[md['checkm_contamination'] <= 10] #474470 genomes
+genomes = [g.replace('RS_', '').replace('GB_', '') for g in md.index.values]
+barrnap_bacteria = [g.replace('_genomic.fna.gz', '') for g in barrnap_bacteria]
+barrnap_archaea = [g.replace('_genomic.fna.gz', '') for g in barrnap_archaea]
+genomes = set(genomes)
+barrnap_bacteria = set(barrnap_bacteria)
+barrnap_archaea = set(barrnap_archaea)
+bac_count = 0
+for genome in barrnap_bacteria:
+  if genome not in genomes:
+    m = os.system('mv genomes_to_search_barrnap/bacteria/'+genome+'_genomic.fna.gz gtdb_genomes/')
+  else:
+    bac_count += 1
+#67813
+    
+arc_count = 0
+for genome in barrnap_archaea:
+  if genome not in genomes:
+    m = os.system('mv genomes_to_search_barrnap/archaea/'+genome+'_genomic.fna.gz gtdb_genomes/')
+  else:
+    arc_count += 1
+#2473
+```
+
+Make a list of bacteria (Python command line):
+```{python, eval=FALSE}
+#cd genomes_to_search_barrnap/
 import os
 
 genomes = os.listdir('bacteria')
@@ -74,90 +118,85 @@ with open('bacteria.txt', 'w') as f:
   for genome in genomes:
     f.write(genome.replace('.gz', '')+'\n')
 ```
+This is because there are too many bacterial genomes to use a typical ls command or to just give the folder to the next parallel commands.
 
 ### Run barrnap
 
+(Bash command line)
 ```{bash, eval=FALSE}
-cd genomes_to_search_barrnap
+#cd genomes_to_search_barrnap
 mkdir barrnap_bacteria
-mkdir barrnap_bacteria_08
-mkdir barrnap_archaea_08
 mkdir barrnap_archaea
 
 parallel -j 24 --progress --eta 'gunzip {}' ::: archaea/*.gz
-parallel -j 8 --progress --eta 'barrnap -q -k arc {} --outseq barrnap_archaea/{/} --reject 0.5 --threads 6' ::: archaea/*.fna
-
 parallel -j 24 --progress --eta -a bacteria.txt 'gunzip bacteria/{}.gz'
-parallel -j 8  --progress --eta -a bacteria.txt 'barrnap -q -k bac bacteria/{} --outseq barrnap_bacteria/{} --reject 0.5 --threads 6'
 
-parallel -j 8  --progress --eta -a bacteria.txt 'barrnap -q -k bac bacteria/{} --outseq barrnap_bacteria_08/{} --reject 0.8 --threads 6'
+parallel -j 8 --progress --eta 'barrnap -q -k arc {} --outseq barrnap_archaea/{/} --reject 0.8 --threads 6' ::: archaea/*.fna
+parallel -j 8  --progress --eta -a bacteria.txt 'barrnap -q -k bac bacteria/{} --outseq barrnap_bacteria/{} --reject 0.8 --threads 6'
 
-parallel -j 8 --progress --eta 'barrnap -q -k arc {} --outseq barrnap_archaea_08/{/} --reject 0.8 --threads 6' ::: archaea/*.fna
-
-mkdir barrnap_bacteria_16S_single_0.8
-mkdir barrnap_archaea_16S_single_0.8
-mkdir barrnap_bacteria_16S_multiple_0.8
-mkdir barrnap_archaea_16S_multiple_0.8
-
+mkdir barrnap_bacteria_16S_single
+mkdir barrnap_archaea_16S_single
+mkdir barrnap_bacteria_16S_multiple
+mkdir barrnap_archaea_16S_multiple
 ```
 
 ### Count copies per genome and get files with multiple 16S copies only
 
+(Python command line)
 ```{python, eval=FALSE}
 from Bio import SeqIO
 import os
 import pandas as pd
 import numpy as np
 
-kingdom = 'bacteria'
-genomes = os.listdir('barrnap_'+kingdom+'_08')
+kingdom = 'archaea' #note that this needs to be run twice - once with 'archaea' and once with 'bacteria'
+genomes = os.listdir('barrnap_'+kingdom)
 
 copies = []
 for genome in genomes:
   count = 0
   sequences = []
-  for record in SeqIO.parse('barrnap_'+kingdom+'_08/'+genome, "fasta"):
+  for record in SeqIO.parse('barrnap_'+kingdom+'/'+genome, "fasta"):
     if '16S' in record.id:
       sequences.append(record)
       count += 1
   copies.append([genome, count])
   if sequences != []:
     if len(sequences) == 1:
-      w = SeqIO.write(sequences, 'barrnap_'+kingdom+'_16S_single_0.8/'+genome, "fasta")
+      w = SeqIO.write(sequences, 'barrnap_'+kingdom+'_16S_single/'+genome, "fasta")
     else:
-      w = SeqIO.write(sequences, 'barrnap_'+kingdom+'_16S_multiple_0.8/'+genome, "fasta")
+      w = SeqIO.write(sequences, 'barrnap_'+kingdom+'_16S_multiple/'+genome, "fasta")
 
-with open(kingdom+'_16S_copies_0.8.txt', 'w') as f:
+with open(kingdom+'_16S_copies.txt', 'w') as f:
   for copy in copies:
     w = f.write(copy[0].replace('_genomic.fna', '')+'\t'+str(copy[1])+'\n')
     
-k05 = pd.read_csv(kingdom+'_16S_copies_0.5.txt', sep='\t', header=None, index_col=0)
-k05 = k05[k05.max(axis=1) > 0]
-k08 = pd.read_csv(kingdom+'_16S_copies_0.8.txt', sep='\t', header=None, index_col=0)
+k08 = pd.read_csv(kingdom+'_16S_copies.txt', sep='\t', header=None, index_col=0)
 k08 = k08[k08.max(axis=1) > 0]
 print(kingdom)
-print('50%: ', k05.shape[0], np.mean(k05.iloc[:, 0].values), np.median(k05.iloc[:, 0].values), np.max(k05.iloc[:, 0].values))
 print('80%: ', k08.shape[0], np.mean(k08.iloc[:, 0].values), np.median(k08.iloc[:, 0].values), np.max(k08.iloc[:, 0].values))
 # archaea
-# 50%:  1898 1.1991570073761855 1.0
-# 80%:  1553 1.2137797810688988 1.0
+# 80% r214:  1553 1.2137797810688988 1.0
+# 80% r220:  1320 1.2833333333333334 1.0 6
 # bacteria
-# 50%:  36644 1.777071280427901 1.0 37
-# 80%:  32595 1.8404663291915937 1.0 37
+# 80% r214:  32595 1.8404663291915937 1.0 37
+# 80% r220:  33229 1.962773480995516 1.0 37
 ```
 
 ### Now cluster the ones with multiple 16S copies
 
+(Python command line)
 ```{bash, eval=FALSE}
-mkdir barrnap_bacteria_16S_clustered_0.8
-parallel -j 8 'vsearch --cluster_fast {} --id 0.9 --centroids barrnap_bacteria_16S_clustered_0.8/{/} --threads 6' ::: barrnap_bacteria_16S_multiple_0.8/*
+mkdir barrnap_bacteria_16S_clustered
+parallel -j 8 --eta --progress 'vsearch --cluster_fast {} --id 0.9 --centroids barrnap_bacteria_16S_clustered/{/} --threads 6' ::: barrnap_bacteria_16S_multiple/*
 
-mkdir barrnap_archaea_16S_clustered_0.8
-parallel -j 8 --progress --eta 'vsearch --cluster_fast {} --id 0.9 --centroids barrnap_archaea_16S_clustered_0.8/{/} --threads 6' ::: barrnap_archaea_16S_multiple_0.8/*
+mkdir barrnap_archaea_16S_clustered
+parallel -j 8 --progress --eta 'vsearch --cluster_fast {} --id 0.9 --centroids barrnap_archaea_16S_clustered/{/} --threads 6' ::: barrnap_archaea_16S_multiple/*
 ```
 
 ### Make files with single 16S for each genome
 
+(Python command line)
 ```{python, eval=FALSE}
 import os
 from Bio import SeqIO
@@ -166,12 +205,12 @@ from Bio.SeqRecord import SeqRecord
 
 kingdoms = ['archaea', 'bacteria']
 for kingdom in kingdoms:
-  clusters = os.listdir('barrnap_'+kingdom+'_16S_clustered_0.8')
+  clusters = os.listdir('barrnap_'+kingdom+'_16S_clustered')
   singles = []
   ids = []
   for genome in clusters:
     records = []
-    for record in SeqIO.parse('barrnap_'+kingdom+'_16S_clustered_0.8/'+genome, "fasta"):
+    for record in SeqIO.parse('barrnap_'+kingdom+'_16S_clustered/'+genome, "fasta"):
       this_record = SeqRecord(record.seq, id=genome.replace('_genomic.fna', ''), description='')
       records.append(this_record)
     if len(records) > 1: 
@@ -181,94 +220,98 @@ for kingdom in kingdoms:
     else:
       singles.append(records[0])
       ids.append(records[0].id)
-  single_copies = os.listdir('barrnap_'+kingdom+'_16S_single_0.8/')
+  single_copies = os.listdir('barrnap_'+kingdom+'_16S_single/')
   for genome in single_copies:
-    for record in SeqIO.parse('barrnap_'+kingdom+'_16S_single_0.8/'+genome, "fasta"):
+    for record in SeqIO.parse('barrnap_'+kingdom+'_16S_single/'+genome, "fasta"):
       this_record = SeqRecord(record.seq, id=genome.replace('_genomic.fna', ''), description='')
       singles.append(this_record)
       ids.append(this_record.id)
-  SeqIO.write(singles, kingdom+"_16S_genes_0.8.fasta", "fasta")
+  SeqIO.write(singles, kingdom+"_16S_genes.fasta", "fasta")
+
+#1320
+#33229
 ```
 
 Look at these sequence lengths:
-```{python, eval=FALSE}
-from Bio import SeqIO
-import numpy as np
-
-kingdom = 'archaea'
-lengths = []
-for record in SeqIO.parse(kingdom+"_16S_genes_0.8.fasta", "fasta"):
-  lengths.append(len(str(record.seq)))
-
-print(min(lengths), max(lengths), np.mean(lengths), np.median(lengths))
-#bacteria
-#1268 1862 1509.0679552078539 1520.0
-#archaea
-#1270 2547 1474.9130714745654 1472.0
-```
-
-### Cluster these single 16S genes for all genomes
-
-```{bash, eval=FALSE}
-vsearch --cluster_fast archaea_16S_genes_0.8.fasta --id 1 --centroids archaea_16S_centroids_0.8.fasta --uc archaea_16S_clusters_0.8.uc --threads 24
-# Reading file archaea_16S_genes_0.8.fasta 100%  
-# 2290540 nt in 1553 seqs, min 1270, max 2547, avg 1475
-# Masking 100%  
-# Sorting by length 100%
-# Counting unique k-mers 100%  
-# Clustering 100%  
-# Sorting clusters 100%
-# Writing clusters 100%  
-# Clusters: 1539 Size min 1, max 3, avg 1.0
-# Singletons: 1526, 98.3% of seqs, 99.2% of clusters
-
-vsearch --cluster_fast bacteria_16S_genes_0.8.fasta --id 1 --centroids bacteria_16S_centroids_0.8.fasta --uc bacteria_16S_clusters_0.8.uc --threads 24
-# Reading file bacteria_16S_genes_0.8.fasta 100%  
-# 49188070 nt in 32595 seqs, min 1268, max 1862, avg 1509
-# Masking 100%  
-# Sorting by length 100%
-# Counting unique k-mers 100%  
-# Clustering 100%  
-# Sorting clusters 100%
-# Writing clusters 100%  
-# Clusters: 31499 Size min 1, max 35, avg 1.0
-# Singletons: 30794, 94.5% of seqs, 97.8% of clusters
-```
-
-### Align sequences
-
-ssu-align:
-```{bash, eval=FALSE}
-conda activate clustalo
-export SSUALIGNDIR="/usr/local/share/ssu-align-0.1.1"
-ssu-align --rfonly archaea_16S_centroids_0.8.fasta archaea_16S_centroids_ssu_align_0.8
-
-ssu-align --rfonly bacteria_16S_centroids_0.8.fasta bacteria_16S_centroids_ssu_align_0.8
-
-########################
-
-esl-reformat -o archaea_16S_centroids_ssu_align_0.8.fna afa archaea_16S_centroids_ssu_align_0.8/archaea_16S_centroids_ssu_align_0.8.archaea.stk
-
-esl-reformat -o bacteria_16S_centroids_ssu_align_0.8.fna afa bacteria_16S_centroids_ssu_align_0.8/bacteria_16S_centroids_ssu_align_0.8.bacteria.stk
-
-cd ..
-```
-
-Look at these sequence lengths (unaligned):
+(Python command line)
 ```{python, eval=FALSE}
 from Bio import SeqIO
 import numpy as np
 
 kingdom = 'bacteria'
 lengths = []
-for record in SeqIO.parse(kingdom+'_16S_centroids_ssu_align_0.8.fna', "fasta"):
+for record in SeqIO.parse(kingdom+"_16S_genes.fasta", "fasta"):
   lengths.append(len(str(record.seq)))
 
 print(min(lengths), max(lengths), np.mean(lengths), np.median(lengths))
 #bacteria
-#1508 1508 1508.0 1508.0
+#1268 1808 1510.6717626169911 1521.0
 #archaea
-#1582 1582 1582.0 1582.0
+#1270 2410 1476.7363636363636 1472.0
+```
+
+### Cluster these single 16S genes for all genomes
+
+(bash command line)
+```{bash, eval=FALSE}
+vsearch --cluster_fast archaea_16S_genes.fasta --id 1 --centroids archaea_16S_centroids.fasta --uc archaea_16S_clusters.uc --threads 24
+# Reading file archaea_16S_genes.fasta 100%  
+# 1949292 nt in 1320 seqs, min 1270, max 2410, avg 1477
+# Masking 100%  
+# Sorting by length 100%
+# Counting unique k-mers 100%
+# Clustering 100%  
+# Sorting clusters 100%
+# Writing clusters 100%  
+# Clusters: 1309 Size min 1, max 3, avg 1.0
+# Singletons: 1299, 98.4% of seqs, 99.2% of clusters
+
+vsearch --cluster_fast bacteria_16S_genes.fasta --id 1 --centroids bacteria_16S_centroids.fasta --uc bacteria_16S_clusters.uc --threads 24
+# 50198112 nt in 33229 seqs, min 1268, max 1808, avg 1511
+# Masking 100%  
+# Sorting by length 100%
+# Counting unique k-mers 100%  
+# Clustering 100%  
+# Sorting clusters 100%
+# Writing clusters 100%  
+# Clusters: 31938 Size min 1, max 26, avg 1.0
+# Singletons: 31119, 93.7% of seqs, 97.4% of clusters
+```
+
+### Align sequences
+
+ssu-align:
+(bash command line)
+```{bash, eval=FALSE}
+conda activate clustalo
+export SSUALIGNDIR="/usr/local/share/ssu-align-0.1.1"
+ssu-align --rfonly archaea_16S_centroids.fasta archaea_16S_centroids_ssu_align
+
+ssu-align --rfonly bacteria_16S_centroids.fasta bacteria_16S_centroids_ssu_align
+
+########################
+
+esl-reformat -o archaea_16S_centroids_ssu_align.fna afa archaea_16S_centroids_ssu_align/archaea_16S_centroids_ssu_align.archaea.stk
+
+esl-reformat -o bacteria_16S_centroids_ssu_align.fna afa bacteria_16S_centroids_ssu_align/bacteria_16S_centroids_ssu_align.bacteria.stk
+```
+
+Look at these sequence lengths (unaligned):
+(Python command line)
+```{python, eval=FALSE}
+from Bio import SeqIO
+import numpy as np
+
+kingdom = 'archaea' #this will need to be run twice - once with 'archaea' and once with 'bacteria'
+lengths = []
+for record in SeqIO.parse(kingdom+'_16S_centroids_ssu_align.fna', "fasta"):
+  lengths.append(len(str(record.seq)))
+
+print(min(lengths), max(lengths), np.mean(lengths), np.median(lengths))
+#bacteria
+#1582, 1582, 1582.0, 1582.0
+#archaea
+#1508, 1508, 1508.0, 1508.0
 ```
 
 ### Now look at choosing best genome for each cluster
@@ -281,9 +324,9 @@ from Bio import SeqIO
 import numpy as np
 import random
 
-clusters = 'genomes_to_search_barrnap/archaea_16S_clusters_0.8.uc'
-aligned_fasta = 'genomes_to_search_barrnap/archaea_16S_centroids_ssu_align_0.8.fna'
-md = pd.read_csv('GTDB_r214/ar53_metadata_r214.tsv', index_col=0, header=0, sep='\t')
+clusters = 'genomes_to_search_barrnap/archaea_16S_clusters.uc'
+aligned_fasta = 'genomes_to_search_barrnap/archaea_16S_centroids_ssu_align.fna'
+md = pd.read_csv('ar53_metadata_r220.tsv', index_col=0, header=0, sep='\t')
 md = md[md['gtdb_representative'] == 't']
 
 genes_16S = []
@@ -353,14 +396,14 @@ for record in SeqIO.parse(aligned_fasta, "fasta"):
 SeqIO.write(new_records, aligned_fasta.replace('.fna', '_best.fna'), "fasta")
 
 #make file with name of best genome in cluster and other genomes within the cluster
-with open('genomes_to_search_barrnap/archaea_16S_clusters_processed_0.8.txt', 'w') as f:
+with open('genomes_to_search_barrnap/archaea_16S_clusters_processed.txt', 'w') as f:
   w = f.write('Centroid\tBest\tAll genomes\n')
   for cluster in clusters_all_genomes:
     w = f.write(cluster+'\t'+cluster_bests[cluster]+'\t'+cluster+','+','.join(clusters_all_genomes[cluster])+'\n')
   
 #get reduced metadata file including only those genomes that are the best
 md = md.loc[all_ids, :]
-md.to_csv('archaea_metadata_clusters_ssu_align_centroids_0.8.csv')
+md.to_csv('archaea_metadata_clusters_ssu_align_centroids.csv')
 ```
 
 Bacteria:
@@ -371,9 +414,9 @@ from Bio import SeqIO
 import numpy as np
 import random
 
-clusters = 'genomes_to_search_barrnap/bacteria_16S_clusters_0.8.uc'
-aligned_fasta = 'genomes_to_search_barrnap/bacteria_16S_centroids_ssu_align_0.8.fna'
-md = pd.read_csv('GTDB_r214/bac120_metadata_r214.tsv', index_col=0, header=0, sep='\t')
+clusters = 'genomes_to_search_barrnap/bacteria_16S_clusters.uc'
+aligned_fasta = 'genomes_to_search_barrnap/bacteria_16S_centroids_ssu_align.fna'
+md = pd.read_csv('bac120_metadata_r220.tsv', index_col=0, header=0, sep='\t')
 md = md[md['gtdb_representative'] == 't']
 
 genes_16S = []
@@ -444,71 +487,28 @@ for record in SeqIO.parse(aligned_fasta, "fasta"):
 SeqIO.write(new_records, aligned_fasta.replace('.fna', '_best.fna'), "fasta")
 
 #make file with name of best genome in cluster and other genomes within the cluster
-with open('genomes_to_search_barrnap/bacteria_16S_clusters_processed_0.8.txt', 'w') as f:
+with open('genomes_to_search_barrnap/bacteria_16S_clusters_processed.txt', 'w') as f:
   w = f.write('Centroid\tBest\tAll genomes\n')
   for cluster in clusters_all_genomes:
     w = f.write(cluster+'\t'+cluster_bests[cluster]+'\t'+cluster+','+','.join(clusters_all_genomes[cluster])+'\n')
   
 #get reduced metadata file including only those genomes that are the best
 md = md.loc[all_ids, :]
-md.to_csv('bacteria_metadata_clusters_ssu_align_centroids_0.8.csv')
-```
-
-```{bash, eval=FALSE}
-mv gtdb_picrust_files gtdb_picrust_files_first_try
-mkdir gtdb_picrust_files
-```
-
-### And filter the files to only include genomes <= 10% contamination and >= 90% completion
-
-```{python}
-import pandas as pd
-from Bio import SeqIO
-from ete3 import Tree
-
-domains = ['bacteria', 'archaea']
-trees = ['GTDB_r214/bac120_r214.tree', 'GTDB_r214/ar53_r214.tree']
-
-for d in range(len(domains)):
-  domain = domains[d]
-  tree = Tree(trees[d], format=1, quoted_node_names=True)
-  aligned_fasta = 'genomes_to_search_barrnap/'+domain+'_16S_centroids_ssu_align_0.8_best.fna'
-  md = pd.read_csv(domain+'_metadata_clusters_ssu_align_centroids_0.8.csv', index_col=0, header=0)
-  md = md[md['checkm_contamination'] <= 10]
-  md = md[md['checkm_completeness'] >= 90]
-  new_records = []
-  for record in SeqIO.parse(aligned_fasta, "fasta"):
-    if record.id in md.index.values:
-      new_records.append(record)
-  SeqIO.write(new_records, 'gtdb_picrust_files/'+domain+'_16S_centroids_ssu_align_best_reduced_0.8.fna', "fasta")
-  pruning = []
-  names = []
-  for node in tree.traverse("postorder"):
-    if 'GB_' in node.name or 'GCA_' in node.name or 'GCF_' in node.name:
-      new_name = str(node.name).split('_', 1)[1]
-      node.name = new_name
-      names.append(new_name)
-      if new_name in md.index.values:
-        pruning.append(new_name)
-  tree.prune(pruning)
-  tree.write(outfile='gtdb_picrust_files/'+domain+'_16S_centroids_ssu_align_best_reduced_0.8.tre')
-  
+md.to_csv('bacteria_metadata_clusters_ssu_align_centroids.csv')
 ```
 
 ### Run the raxml check
 
 ```{bash, eval=FALSE}
-cd gtdb_picrust_files
-raxml-ng --check --msa archaea_16S_centroids_ssu_align_best_reduced_0.8.fna --model GTR+G --prefix archaea_0.8_raxml-check
-#this didn't need fixing!
-#esl-reformat -o archaea_raxml-check.raxml.reduced.phy phylip archaea_16S_centroids_ssu_align_best_reduced.fna
-#but for some reason, the place_seqs step didn't work when I'd used this so I've just made the steps the same for both of them
+mkdir raxml
+raxml-ng --check --msa genomes_to_search_barrnap/archaea_16S_centroids_ssu_align_best.fna --model GTR+G --prefix raxml/archaea_raxml-check
 
-raxml-ng --check --msa bacteria_16S_centroids_ssu_align_best_reduced_0.8.fna --model GTR+G --prefix bacteria_0.8_raxml-check
-#this had some duplicates removed still apparently (copied this from previously, but outcome is the same!!)
+raxml-ng --check --msa genomes_to_search_barrnap/bacteria_16S_centroids_ssu_align_best.fna --model GTR+G --prefix raxml/bacteria_raxml-check
+#this had some duplicates removed still apparently
 ```
 
 Convert archaea alignment to phylip so we have the same for both:
+(Python command line)
 ```{python, eval=FALSE}
 from Bio import SeqIO
 from Bio.SeqRecord import SeqRecord
@@ -519,25 +519,21 @@ from Bio.Align import MultipleSeqAlignment
 
 seq_records = []
 seqs, lengths = 0, []
-for record in SeqIO.parse('archaea_16S_centroids_ssu_align_best_reduced_0.8.fna', 'fasta'):
+for record in SeqIO.parse('genomes_to_search_barrnap/archaea_16S_centroids_ssu_align_best.fna', 'fasta'):
   seq_records.append(record)
   seqs += 1
   lengths.append(len(str(record.seq)))
   
-# count = 0
-# for row in open('bacteria_0.8_raxml-check.raxml.reduced.phy', 'r'):
-#   if count < 2: print([row])
-#   count += 1
-  
-with open('archaea_0.8_raxml-check.raxml.reduced.phy', 'w') as f:
+with open('raxml/archaea_raxml-check.raxml.reduced.phy', 'w') as f:
   f.write(str(seqs)+' '+str(int(lengths[0]))+'\n')
   for record in seq_records:
     f.write(record.id+' '+str(record.seq)+'\n')
   
 ```
 
-### Filter the tree files to include only these
+### Filter the tree files to include only these genomes
 
+(Python command line)
 ```{python, eval=FALSE}
 from ete3 import Tree
 import os
@@ -546,8 +542,8 @@ from Bio.SeqRecord import SeqRecord
 from Bio.Seq import Seq
 #from Bio.Alphabet import IUPAC
 
-fixed_alignments = ['bacteria_0.8_raxml-check.raxml.reduced.phy', 'archaea_0.8_raxml-check.raxml.reduced.phy']
-tree_files = ['bacteria_16S_centroids_ssu_align_best_reduced_0.8.tre', 'archaea_16S_centroids_ssu_align_best_reduced_0.8.tre']
+fixed_alignments = ['raxml/archaea_raxml-check.raxml.reduced.phy', 'raxml/bacteria_raxml-check.raxml.reduced.phy']
+tree_files = ['ar53_r220.tree', 'bac120_r220.tree']
 
 for f in range(len(fixed_alignments)):
   fixed_alignment = fixed_alignments[f]
@@ -559,137 +555,31 @@ for f in range(len(fixed_alignments)):
   
   genomes = set(genomes)
   print(len(genomes))
-  #29311, 
+  #1302, 31898
   tree = Tree(tree_file, format=1, quoted_node_names=True)
-  genome_nodes = []
+  genome_nodes, names = [], []
+  all_nodes = []
   for node in tree.traverse("postorder"):
-    if node.name in genomes:
-      genome_nodes.append(node.name)
+    if 'GB_' in node.name or 'GCA_' in node.name or 'GCF_' in node.name:
+      new_name = str(node.name).split('_', 1)[1]
+      node.name = new_name
+      names.append(new_name)
+      if new_name in genomes:
+        genome_nodes.append(new_name)
+    else:
+      node.name = ''
+    all_nodes.append(node.name)
   
   tree.prune(genome_nodes)
-  tree.write(outfile=tree_file.replace('.tre', '_fixed.tre'), format=1)
+  tree.write(outfile=tree_file.replace('.tre', '_reduced.tre'), format=1)
 ```
 
 ### Run raxml
 
+(bash command line)
 ```{bash, eval=FALSE}
-mkdir archaea_first_raxml
-mv archaea_raxml.raxml* archaea_first_raxml/
+raxml-ng --evaluate --msa raxml/archaea_raxml-check.raxml.reduced.phy --tree ar53_r220_reduced.tree --prefix raxml/archaea_raxml --model GTR+G —threads 24
 
-raxml-ng --evaluate --msa archaea_0.8_raxml-check.raxml.reduced.phy --tree archaea_16S_centroids_ssu_align_best_reduced_0.8_fixed.tre --prefix archaea_0.8_raxml --model GTR+G —threads 24
-
-raxml-ng --evaluate --msa bacteria_0.8_raxml-check.raxml.reduced.phy --tree bacteria_16S_centroids_ssu_align_best_reduced_0.8_fixed.tre --prefix bacteria_0.8_raxml --model GTR+G —threads 24
+raxml-ng --evaluate --msa raxml/bacteria_raxml-check.raxml.reduced.phy --tree bac120_r220_reduced.tree --prefix raxml/bacteria_raxml --model GTR+G —threads 24
 ```
 
-### Resave the phylip files and reformat for the hmm files
-
-```{python, eval=FALSE}
-from Bio import SeqIO
-from Bio.SeqRecord import SeqRecord
-from Bio.Seq import Seq
-from Bio.Alphabet import IUPAC
-from Bio import AlignIO
-from Bio.Align import MultipleSeqAlignment
-
-files = ['bacteria_0.8_raxml-check.raxml.reduced.phy', 'archaea_0.8_raxml-check.raxml.reduced.phy']
-new_names = ['bacteria_0.8_raxml-check.raxml.reduced.fna', 'archaea_0.8_raxml-check.raxml.reduced.fna']
-
-for f in range(len(files)):
-  sequences = {}
-  seq_records = []
-  count = 0
-  for row in open(files[f], 'r'):
-    #if count > 10: break
-    if '_' in row:
-      name, seq = row.replace('\n', '').split(' ')
-      sequences[name] = seq
-      seq_records.append(SeqRecord(Seq(seq),id=name, description=''))
-    count += 1
-  msa = MultipleSeqAlignment(seq_records)
-  AlignIO.write(msa, new_names[f], "fasta")
-```
-
-Convert the fasta file to DNA and reformat to stockholm:
-```{bash, eval=FALSE}
-esl-reformat -d -o bacteria_0.8_raxml-check.raxml.reduced_dna.fna afa bacteria_0.8_raxml-check.raxml.reduced.fna
-
-esl-reformat -o bacteria_0.8_raxml-check.raxml.reduced_dna.sto stockholm bacteria_0.8_raxml-check.raxml.reduced_dna.fna
-
-esl-reformat -d -o archaea_0.8_raxml-check.raxml.reduced_dna.fna afa archaea_0.8_raxml-check.raxml.reduced.fna
-
-esl-reformat -o archaea_0.8_raxml-check.raxml.reduced_dna.sto stockholm archaea_0.8_raxml-check.raxml.reduced_dna.fna
-```
-
-### Resave the archaea file and reformat for the hmm files
-
-```{python}
-# from Bio import SeqIO
-# from Bio.SeqRecord import SeqRecord
-# from Bio.Seq import Seq
-# from Bio.Alphabet import IUPAC
-# from Bio import AlignIO
-# from Bio.Align import MultipleSeqAlignment
-# 
-# files = ['bacteria_raxml-check.raxml.reduced.phy']
-# new_names = ['bacteria_raxml-check.raxml.reduced.fna']
-# 
-# for f in range(len(files)):
-#   sequences = {}
-#   seq_records = []
-#   count = 0
-#   for row in open(files[f], 'r'):
-#     #if count > 10: break
-#     if '_' in row:
-#       name, seq = row.replace('\n', '').split(' ')
-#       sequences[name] = seq
-#       seq_records.append(SeqRecord(Seq(seq),id=name, description=''))
-#     count += 1
-#   msa = MultipleSeqAlignment(seq_records)
-#   AlignIO.write(msa, new_names[f], "fasta")
-```
-
-### Reformat for the hmm files
-
-```{bash, eval=FALSE}
-#esl-reformat -d -o archaea_16S_centroids_ssu_align_best_reduced_dna.fna afa archaea_16S_centroids_ssu_align_best_reduced.fna
-
-#esl-reformat -o archaea_16S_centroids_ssu_align_best_reduced_dna.sto stockholm archaea_16S_centroids_ssu_align_best_reduced_dna.fna
-```
-
-
-### Run the HMMs
-
-```{bash, eval=FALSE}
-#hmmbuild --cpu 24 archaea_16S_centroids_ssu_align_best_reduced_dna.hmm archaea_16S_centroids_ssu_align_best_reduced_dna.sto
-
-#esl-reformat -o archaea_16S_centroids_ssu_align_best_reduced_dna_reformat.fna fasta archaea_16S_centroids_ssu_align_best_reduced_dna.sto
-
-hmmbuild --cpu 24 bacteria_0.8_raxml-check.raxml.reduced_dna.hmm bacteria_0.8_raxml-check.raxml.reduced_dna.sto
-hmmbuild --cpu 24 archaea_0.8_raxml-check.raxml.reduced_dna.hmm archaea_0.8_raxml-check.raxml.reduced_dna.sto
-```
-
-### Copy and rename the resulting files
-
-```{bash, eval=FALSE}
-cd ..
-mv gtdb_picrust_ref/ gtdb_0.5_picrust_ref
-mkdir gtdb_picrust_ref
-#mkdir gtdb_picrust_ref/arc_ref
-mkdir gtdb_picrust_ref/bac_ref
-#cp gtdb_picrust_files/archaea_16S_centroids_ssu_align_best_reduced_dna_reformat.fna gtdb_picrust_ref/arc_ref/arc_ref.fna
-#cp gtdb_picrust_files/archaea_16S_centroids_ssu_align_best_reduced_dna.hmm gtdb_picrust_ref/arc_ref/arc_ref.hmm
-#cp gtdb_picrust_files/archaea_16S_centroids_ssu_align_best_reduced.tre gtdb_picrust_ref/arc_ref/arc_ref.tre
-#cp gtdb_picrust_files/archaea_raxml.raxml.bestModel gtdb_picrust_ref/arc_ref/arc_ref.model
-#mv gtdb_picrust_ref/arc_ref gtdb_picrust_ref/arc_ref_initial
-
-cp gtdb_picrust_files/bacteria_0.8_raxml-check.raxml.reduced_dna.fna gtdb_picrust_ref/bac_ref/bac_ref.fna
-cp gtdb_picrust_files/bacteria_0.8_raxml-check.raxml.reduced_dna.hmm gtdb_picrust_ref/bac_ref/bac_ref.hmm
-cp gtdb_picrust_files/bacteria_16S_centroids_ssu_align_best_reduced_0.8_fixed.tre gtdb_picrust_ref/bac_ref/bac_ref.tre
-cp gtdb_picrust_files/bacteria_0.8_raxml.raxml.bestModel gtdb_picrust_ref/bac_ref/bac_ref.model
-
-mkdir gtdb_picrust_ref/arc_ref
-cp gtdb_picrust_files/archaea_0.8_raxml-check.raxml.reduced_dna.fna gtdb_picrust_ref/arc_ref/arc_ref.fna
-cp gtdb_picrust_files/archaea_0.8_raxml-check.raxml.reduced_dna.hmm gtdb_picrust_ref/arc_ref/arc_ref.hmm
-cp gtdb_picrust_files/archaea_16S_centroids_ssu_align_best_reduced_0.8_fixed.tre gtdb_picrust_ref/arc_ref/arc_ref.tre
-cp gtdb_picrust_files/archaea_0.8_raxml.raxml.bestModel gtdb_picrust_ref/arc_ref/arc_ref.model
-```
