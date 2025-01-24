@@ -6,7 +6,10 @@
 
 #### [Installation](https://github.com/picrust/picrust2/wiki/Installation)
 
-#### [Workflow](https://github.com/picrust/picrust2/wiki/Workflow)
+#### [About the new PICRUSt2-MPGA database](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)
+
+#### [PICRUSt2-MPGA workflow (v2.6.0 and later)](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90MPGA-database)
+#### [PICRUSt2-oldIMG workflow (v2.5.3 and earlier)](https://github.com/picrust/picrust2/wiki/Workflow)
 * [Full pipeline](https://github.com/picrust/picrust2/wiki/Full-pipeline-script)
 * [Sequence placement](https://github.com/picrust/picrust2/wiki/Sequence-placement)
 * [Hidden-state prediction](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)
@@ -15,7 +18,7 @@
 * [Add descriptions](https://github.com/picrust/picrust2/wiki/Add-descriptions)
 * [Comparing with shuffled predictions](https://github.com/picrust/picrust2/wiki/Generating-shuffled-predictions)
 
-#### [Updated PICRUSt2-MPGA database](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)
+#### [Updating the PICRUSt2-MPGA database](https://github.com/picrust/picrust2/wiki/Updating-the-PICRUSt2-database)
 
 #### [Tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.5.2))
 
