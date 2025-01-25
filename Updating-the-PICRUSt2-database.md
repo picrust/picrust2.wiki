@@ -583,3 +583,197 @@ raxml-ng --evaluate --msa raxml/archaea_raxml-check.raxml.reduced.phy --tree ar5
 raxml-ng --evaluate --msa raxml/bacteria_raxml-check.raxml.reduced.phy --tree bac120_r220_reduced.tree --prefix raxml/bacteria_raxml --model GTR+G —threads 24
 ```
 
+### Resave the phylip files and reformat for the hmm files
+
+```{python, eval=FALSE}
+from Bio import SeqIO
+from Bio.SeqRecord import SeqRecord
+from Bio.Seq import Seq
+from Bio.Alphabet import IUPAC
+from Bio import AlignIO
+from Bio.Align import MultipleSeqAlignment
+
+files = ['raxml/archaea_raxml-check.raxml.reduced.phy', 'raxml/bacteria_raxml-check.raxml.reduced.phy']
+new_names = ['raxml/archaea_raxml-check.raxml.reduced.fna', 'raxml/bacteria_raxml-check.raxml.reduced.fna']
+
+for f in range(len(files)):
+  sequences = {}
+  seq_records = []
+  count = 0
+  for row in open(files[f], 'r'):
+    #if count > 10: break
+    if '_' in row:
+      name, seq = row.replace('\n', '').split(' ')
+      sequences[name] = seq
+      seq_records.append(SeqRecord(Seq(seq),id=name, description=''))
+    count += 1
+  msa = MultipleSeqAlignment(seq_records)
+  AlignIO.write(msa, new_names[f], "fasta")
+```
+
+Convert the fasta file to DNA and reformat to stockholm:
+```{bash, eval=FALSE}
+esl-reformat -d -o raxml/archaea_raxml-check.raxml.reduced_dna.fna afa raxml/archaea_raxml-check.raxml.reduced.fna
+esl-reformat -o raxml/archaea_raxml-check.raxml.reduced_dna.sto stockholm raxml/archaea_raxml-check.raxml.reduced_dna.fna
+
+esl-reformat -d -o raxml/bacteria_raxml-check.raxml.reduced_dna.fna afa raxml/bacteria_raxml-check.raxml.reduced.fna
+esl-reformat -o raxml/bacteria_raxml-check.raxml.reduced_dna.sto stockholm raxml/bacteria_raxml-check.raxml.reduced_dna.fna
+```
+
+### Run the HMMs
+
+```{bash, eval=FALSE}
+hmmbuild --cpu 24 raxml/bacteria_raxml-check.raxml.reduced_dna.hmm raxml/bacteria_raxml-check.raxml.reduced_dna.sto
+hmmbuild --cpu 24 raxml/archaea_raxml-check.raxml.reduced_dna.hmm raxml/archaea_raxml-check.raxml.reduced_dna.sto
+```
+
+### Make the raxml_info files
+
+These were a little tricky to figure out. They are required for use with SEPP (by pplacer, a dependency of SEPP), and it seems that the expectation is that they would have been created with a RAxML tree building run. This may or may not be the case if you are building files for a different database. From what I can tell, they could be made from an older version of a RAxML call to an ```--evaluate``` equivalent. It seems as though this difficulty may be here to stay as pplacer is no longer maintained, and I think that the older versions of RAxML are also no longer maintained. I managed to figure out how to put the information required into the format expected by pplacer, although it feels a little hacky. 
+
+Some notes on making this manually:
+- Base frequencies - these are already in the order required (ACGT) according to the details on the RAxML log output
+- Overall time for tree evaluation can be replaced with Elapsed time - I doubt the time matters, just required with the format?
+- Substitution rates - these are also already in the order required
+- GAMMA likelihood is probably LogLikelihood?
+
+Blank version:
+```
+
+
+This is RAxML version 7.7.2 released by Alexandros Stamatakis on July 31 2013.
+
+This is a RAxML_info file from an --evaluate run, manually reformatted
+
+Partition: 0
+Alignment Patterns: ####
+Name: No Name Provided
+DataType: DNA
+Substitution Matrix: GTR
+
+RAxML-NG was called at ######### as follows:
+
+raxml-ng --evaluate --msa ####### --tree ####### --prefix ####### --model GTR+G --threads 24
+
+Base frequencies: #### #### #### ####
+
+Inference[0]: Time #### CAT-based likelihood -0000, best rearrangement setting 5
+alpha[0]: 1.000000 rates[0] ac ag at cg ct gt: # # # # # #
+
+
+NOT conducting any final model optimizations on all 1 trees under CAT-based
+model ....
+
+Final GAMMA  likelihood: ########
+```
+
+Taking the information from raxml/archaea_raxml.raxml.log and making raxml/archaea_raxml.raxml_info:
+```
+
+
+This is RAxML version 7.7.2 released by Alexandros Stamatakis on July 31 2013.
+
+This is a RAxML_info file from an --evaluate run, manually reformatted
+
+Partition: 0
+Alignment Patterns: 1409
+Name: No Name Provided
+DataType: DNA
+Substitution Matrix: GTR
+
+RAxML-NG was called at 24-Jan-2025 19:14:01 as follows:
+
+raxml-ng --evaluate --msa raxml/archaea_raxml-check.raxml.reduced.phy --tree ar53_r220_fixed.tree --prefix raxml/archaea_raxml --model GTR+G --threads 24
+
+Base frequencies: 0.220090 0.249290 0.290844 0.239776
+
+Inference[0]: Time 16.044 CAT-based likelihood -0000, best rearrangement setting 5
+alpha[0]: 1.000000 rates[0] ac ag at cg ct gt: 1.222614 4.378139 1.877652 0.999680 5.988560 1.000000 
+
+
+NOT conducting any final model optimizations on all 1 trees under CAT-based
+model ....
+
+Final GAMMA  likelihood: -282040.011309
+```
+
+Taking the information from raxml/bacteria_raxml.raxml.log and making raxml/bacteria_raxml.raxml_info:
+```
+
+
+This is RAxML version 7.7.2 released by Alexandros Stamatakis on July 31 2013.
+
+This is a RAxML_info file from an --evaluate run, manually reformatted
+
+Partition: 0
+Alignment Patterns: 1580
+Name: No Name Provided
+DataType: DNA
+Substitution Matrix: GTR
+
+RAxML-NG was called at 24-Jan-2025 19:16:30 as follows:
+
+raxml-ng --evaluate --msa raxml/bacteria_raxml-check.raxml.reduced.phy --tree bac120_r220_reduced.tree --prefix raxml/bacteria_raxml --model GTR+G --threads 24
+
+Base frequencies: 0.209478 0.233565 0.312776 0.244181
+
+Inference[0]: Time 1617.080 CAT-based likelihood -0000, best rearrangement setting 5
+alpha[0]: 1.000000 rates[0] ac ag at cg ct gt: 1.047126 2.926184 1.654626 0.822619 3.735054 1.000000 
+
+
+NOT conducting any final model optimizations on all 1 trees under CAT-based
+model ....
+
+Final GAMMA  likelihood: -5582296.255705
+```
+
+### Copy and rename the resulting files
+
+```{bash, eval=FALSE}
+mkdir gtdb_r220_picrust_ref
+mkdir gtdb_r220_picrust_ref/bac_ref
+mkdir gtdb_r220_picrust_ref/arc_ref
+
+cp raxml/bacteria_raxml-check.raxml.reduced_dna.fna gtdb_r220_picrust_ref/bac_ref/bac_ref.fna
+cp raxml/bacteria_raxml-check.raxml.reduced_dna.hmm gtdb_r220_picrust_ref/bac_ref/bac_ref.hmm
+cp bac120_r220_reduced.tree gtdb_r220_picrust_ref/bac_ref/bac_ref.tre
+cp raxml/bacteria_raxml.raxml.bestModel gtdb_r220_picrust_ref/bac_ref/bac_ref.model
+cp raxml/bacteria_raxml.raxml_info gtdb_r220_picrust_ref/bac_ref/bac_ref.raxml_info
+
+cp raxml/archaea_raxml-check.raxml.reduced_dna.fna gtdb_r220_picrust_ref/arc_ref/arc_ref.fna
+cp raxml/archaea_raxml-check.raxml.reduced_dna.hmm gtdb_r220_picrust_ref/arc_ref/arc_ref.hmm
+cp ar53_r220_reduced.tree gtdb_r220_picrust_ref/arc_ref/arc_ref.tre
+cp raxml/archaea_raxml.raxml.bestModel gtdb_r220_picrust_ref/arc_ref/arc_ref.model
+cp raxml/archaea_raxml.raxml_info gtdb_r220_picrust_ref/arc_ref/arc_ref.raxml_info
+```
+
+### Get 16S copy numbers
+
+## Annotate genomes
+
+Install eggnog and get databases:
+```
+#conda create -n eggnog
+#conda activate eggnog
+#conda install -c bioconda -c conda-forge eggnog-mapper
+#conda doesn't work well with compute canada
+#having issues unzipping things on compute canada. Downloading to vulcan and then copying folder across
+#wget https://github.com/eggnogdb/eggnog-mapper/archive/refs/tags/2.1.12.zip
+#unzip 2.1.12.zip
+#scp -r eggnog-mapper-2.1.12/ rwright@graham.alliancecan.ca:/home/rwright/scratch/
+cp -r scratch/eggnog-mapper-2.1.12/ tools/ #been having issues with not much storage space available - asked Ben to move his things
+python setup.py install
+cd ..
+cd ..
+cd scratch
+mkdir eggnog_data
+download_eggnog_data.py --data_dir eggnog_data
+create_dbs.py -m diamond --dbname bacteria --taxa Bacteria --data_dir eggnog_data
+create_dbs.py -m diamond --dbname archaea --taxa Archaea --data_dir eggnog_data
+```
+
+Run Eggnog on all genomes (e.g.):
+```
+mkdir eggnog_out
+emapper.py -m diamond --itype genome --genepred prodigal --data_dir /home/rwright/scratch/eggnog_data -i /home/rwright/scratch/gtdb_genomes/gtdb_genomes/GCA_000007325.1_genomic.fna.gz -o test2 --output_dir /home/rwright/scratch/eggnog_out --cpu 12
+```
