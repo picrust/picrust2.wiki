@@ -739,12 +739,16 @@ cp raxml/bacteria_raxml-check.raxml.reduced_dna.hmm gtdb_r220_picrust_ref/bac_re
 cp bac120_r220_reduced.tree gtdb_r220_picrust_ref/bac_ref/bac_ref.tre
 cp raxml/bacteria_raxml.raxml.bestModel gtdb_r220_picrust_ref/bac_ref/bac_ref.model
 cp raxml/bacteria_raxml.raxml_info gtdb_r220_picrust_ref/bac_ref/bac_ref.raxml_info
+cp genomes_to_search_barrnap/bacteria_16S_copies.txt gtdb_r220_picrust_ref/
+#added assembly	16S_rRNA_Count as bacteria_16S_copies.txt header
 
 cp raxml/archaea_raxml-check.raxml.reduced_dna.fna gtdb_r220_picrust_ref/arc_ref/arc_ref.fna
 cp raxml/archaea_raxml-check.raxml.reduced_dna.hmm gtdb_r220_picrust_ref/arc_ref/arc_ref.hmm
 cp ar53_r220_reduced.tree gtdb_r220_picrust_ref/arc_ref/arc_ref.tre
 cp raxml/archaea_raxml.raxml.bestModel gtdb_r220_picrust_ref/arc_ref/arc_ref.model
 cp raxml/archaea_raxml.raxml_info gtdb_r220_picrust_ref/arc_ref/arc_ref.raxml_info
+cp genomes_to_search_barrnap/archaea_16S_copies.txt gtdb_r220_picrust_ref/
+#added assembly	16S_rRNA_Count as archaea_16S_copies.txt header
 ```
 
 ### Get 16S copy numbers
