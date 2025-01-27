@@ -4,8 +4,19 @@ PICRUSt2 wraps [HMMER](http://hmmer.org/) to place study sequences into a refere
 
 **Note that your input study sequences need to be on the positive strand!**
 
+Default placement in bacterial reference tree:
 ```
-place_seqs.py -s study_seqs.fna -o placed_seqs.tre -p 1 --intermediate placement_working
+place_seqs.py -s study_seqs.fna -o bac_placed_seqs.tre -p 1 --intermediate bac_placement_working
+```
+
+Placement in archaeal reference tree:
+```
+place_seqs.py -s study_seqs.fna --ref_dir arc -o arc_placed_seqs.tre -p 1 --intermediate arc_placement_working
+```
+
+Placement in PICRUSt2-oldIMG combined bacterial and archaeal tree:
+```
+place_seqs.py -s study_seqs.fna --ref_dir oldIMG -o placed_seqs.tre -p 1 --intermediate placement_working
 ```
 
 **Note on using SEPP: if you use SEPP for sequence placement, you may need to first run ```export LC_ALL=C```**
