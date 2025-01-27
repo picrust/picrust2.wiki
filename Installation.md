@@ -23,9 +23,9 @@ conda activate picrust2
 
 Download the source tarball, untar, and move into directory. You can check that you are downloading the latest release here: https://github.com/picrust/picrust2/releases
 ```
-wget https://github.com/picrust/picrust2/archive/v2.5.3.tar.gz
-tar xvzf  v2.5.3.tar.gz
-cd picrust2-2.5.3/
+wget https://github.com/picrust/picrust2/archive/v2.6.0.tar.gz
+tar xvzf  v2.6.0.tar.gz
+cd picrust2-2.6.0/
 ```
 
 Create and activate the environment (with requirements) and then install PICRUSt2 with pip.
@@ -49,7 +49,5 @@ mamba install r-essentials
 
 It may also be useful to specify the platform needed when creating the conda environment (using the default osx-arm64 seems to make for some incompatibilities):
 ```
-mamba create -n picrust2 -c bioconda -c conda-forge picrust2=2.5.3 --platform osx-64 
-#or
 mamba env create -f picrust2-env.yaml --platform osx-64 
 ```
