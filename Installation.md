@@ -47,7 +47,7 @@ We have heard of several users having issues installing PICRUSt2 on Macs with M1
 mamba install r-essentials
 ```
 
-It may also be useful to specify the platform needed when creating the conda environment (using the default osx-arm64 seems to make for some incompatibilities):
+It may also be useful to specify the platform needed when creating the conda environment (using the default osx-arm64 seems to make for some incompatibilities of the required versions of SEPP and Dendropy):
 ```
 mamba env create -f picrust2-env.yaml --platform osx-64 
 mamba activate picrust2
