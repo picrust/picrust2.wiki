@@ -8,6 +8,8 @@ PICRUSt2 wraps [HMMER](http://hmmer.org/) to place study sequences into a refere
 place_seqs.py -s study_seqs.fna -o placed_seqs.tre -p 1 --intermediate placement_working
 ```
 
+**Note on using SEPP: if you use SEPP for sequence placement, you may need to first run ```export LC_ALL=C```**
+
 The script takes these arguments/options:
 
 * ```-s FASTA```: your study sequences (i.e. FASTA of amplicon sequence variants or operational taxonomic units)
