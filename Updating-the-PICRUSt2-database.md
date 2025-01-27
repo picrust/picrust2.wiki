@@ -739,16 +739,35 @@ cp raxml/bacteria_raxml-check.raxml.reduced_dna.hmm gtdb_r220_picrust_ref/bac_re
 cp bac120_r220_reduced.tree gtdb_r220_picrust_ref/bac_ref/bac_ref.tre
 cp raxml/bacteria_raxml.raxml.bestModel gtdb_r220_picrust_ref/bac_ref/bac_ref.model
 cp raxml/bacteria_raxml.raxml_info gtdb_r220_picrust_ref/bac_ref/bac_ref.raxml_info
-cp genomes_to_search_barrnap/bacteria_16S_copies.txt gtdb_r220_picrust_ref/
-#added assembly	16S_rRNA_Count as bacteria_16S_copies.txt header
 
 cp raxml/archaea_raxml-check.raxml.reduced_dna.fna gtdb_r220_picrust_ref/arc_ref/arc_ref.fna
 cp raxml/archaea_raxml-check.raxml.reduced_dna.hmm gtdb_r220_picrust_ref/arc_ref/arc_ref.hmm
 cp ar53_r220_reduced.tree gtdb_r220_picrust_ref/arc_ref/arc_ref.tre
 cp raxml/archaea_raxml.raxml.bestModel gtdb_r220_picrust_ref/arc_ref/arc_ref.model
 cp raxml/archaea_raxml.raxml_info gtdb_r220_picrust_ref/arc_ref/arc_ref.raxml_info
-cp genomes_to_search_barrnap/archaea_16S_copies.txt gtdb_r220_picrust_ref/
-#added assembly	16S_rRNA_Count as archaea_16S_copies.txt header
+```
+
+Filter 16S copy files to only include genomes in the files:
+```{python, eval=FALSE}
+from Bio import SeqIO
+import pandas as pd
+
+files = ['genomes_to_search_barrnap/bacteria_16S_copies.txt', 'genomes_to_search_barrnap/archaea_16S_copies.txt']
+fasta_files = ['gtdb_r220_picrust_ref/bac_ref/bac_ref.fna', 'gtdb_r220_picrust_ref/arc_ref/arc_ref.fna']
+new_files = ['gtdb_r220_picrust_ref/bacteria_16S_copies.txt', 'gtdb_r220_picrust_ref/archaea_16S_copies.txt']
+
+for f in range(len(files)):
+  included_genomes = []
+  for record in SeqIO.parse(fasta_files[f], 'fasta'):
+    included_genomes.append(record.id)
+  copies = pd.read_csv(files[f], index_col=0, header=None, sep='\t')
+  copies = copies.loc[included_genomes, :]
+  copies = copies.reset_index()
+  copies.columns = ['assembly', '16S_rRNA_Count']
+  for row in copies.index.values:
+    if copies.loc[row, '16S_rRNA_Count'] > 10:
+      copies.loc[row, '16S_rRNA_Count'] = 10
+  copies.to_csv(new_files[f], index=False, sep='\t')
 ```
 
 ### Get 16S copy numbers
