@@ -50,4 +50,6 @@ mamba install r-essentials
 It may also be useful to specify the platform needed when creating the conda environment (using the default osx-arm64 seems to make for some incompatibilities):
 ```
 mamba env create -f picrust2-env.yaml --platform osx-64 
+mamba activate picrust2
+pip install --editable .
 ```
