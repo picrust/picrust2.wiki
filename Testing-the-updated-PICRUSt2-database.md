@@ -1,3 +1,5 @@
+**Note that the information on this page is no longer current at the PICRUSt2-MPGA database is now the default one used as of PICRUSt2 v2.6.0. Please follow the instructions on the other Wiki pages for using it.**
+
 I have been working on an updated PICRUSt2 database for a while now. This uses [GTDB r214 genomes](https://gtdb.ecogenomic.org/stats/r214) that have been annotated using Eggnog v2.1.12, giving BiGG reaction, CAZy, EC, GO, KO, PFAM and gene name annotations for all genomes. I am currently working on benchmarking this database against the previous database. 
 
 **Note that this new database has not yet been published and we are currently in the testing phase. If you would like to use it for your work and provide us with feedback, that would be very much appreciated. Please reach out to Robyn Wright (robyn.wright@dal.ca) with questions.**
