@@ -13,16 +13,9 @@ All commands used for constructing the database are [here](https://github.com/pi
 
 ## Installing the new PICRUSt2-MPGA database
 
-Currently, this can only be done by cloning the Github repository for the new branch. It can then be installed in a conda environment in the same way as it has been previously:
-```
-git clone --single-branch -b PICRUSt2-v2.6.0 https://github.com/picrust/picrust2
-mv picrust2 picrust2-v2.6.0
-cd picrust2-v2.6.0
-conda env create -n picrust2-v2.6.0 -f picrust2-env.yaml
-conda activate picrust2-v2.6.0
-pip install --editable .
-```
-You can see more details on installing the previous version, along with possible additional steps needed for Mac users, [here](https://github.com/picrust/picrust2/wiki/Installation). The only additional dependency needed by PICRUSt2 now is [ete3](https://etetoolkit.org/). 
+The latest version of PICRUSt2 now includes the PICRUSt2-MPGA database and can be installed following the instructions on the [installation page](https://github.com/picrust/picrust2/wiki/Installation).
+
+The only additional dependency needed by PICRUSt2 now is [ete3](https://etetoolkit.org/). 
 
 ## Using the new PICRUSt2-MPGA database
 
