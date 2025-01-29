@@ -8,6 +8,8 @@ You can install PICRUSt2 either with conda or from source, which are both shown 
 
 ### Install from bioconda
 
+**Currently, installation through bioconda will give you PICRUSt2 v2.5.3. We are currently working on updating this, but in the meantime, if you wish to use PICRUSt2 v2.6.0, the latest version, please follow the below instructions on installing from source.**
+
 Create a new environment with PICRUSt2 installed and activate the environment. If you receive an error about the default reference files missing when you try to run the program you will need to install from source instead.
 
 ```
