@@ -8,7 +8,7 @@ Note that you can type the option ```-h``` to get a description of each below sc
 
 ### Installation
 
-**Currently, the default version of PICRUSt2 that is downloaded will be 2.5.3. As of version 2.6.0 we are introducing the updated database that is constructed using GTDB genomes and functional annotations from Eggnog. See the installation instructions [here](https://github.com/picrust/picrust2/wiki/Testing-the-updated-PICRUSt2-database) for information on installing and running the updated database.**
+**The latest version of PICRUSt2, PICRUSt2 2.6.0, now includes the updated database that is constructed using GTDB genomes and functional annotations from Eggnog. See the installation instructions [here](https://github.com/picrust/picrust2/wiki/Installation) for information on installation.**
 
 ### The entire pipeline can be run with this command ([details](https://github.com/picrust/picrust2/wiki/Full-pipeline-script-PICRUSt2%E2%80%90MPGA-database)):
 ```
