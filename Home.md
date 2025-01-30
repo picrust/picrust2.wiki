@@ -16,7 +16,7 @@ PICRUSt2 includes these and other improvements over the original version:
 
 ## PICRUSt2-MPGA
 
-We have recently updated the default database used by PICRUSt2. Please see the full details [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database).
+We have recently updated the default database used by PICRUSt2. Please see the full details [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database) and our preprint [here](https://www.biorxiv.org/content/10.1101/2025.01.27.635123v1).
 
 ## Citations
 PICRUSt2 wraps a number of tools to generate functional predictions from amplicon sequences. **The PICRUSt2 paper can be found [here](https://www.nature.com/articles/s41587-020-0548-6). However, if you use PICRUSt2 you also need to cite the below tools**.
