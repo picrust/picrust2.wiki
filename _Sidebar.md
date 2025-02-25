@@ -20,6 +20,8 @@
 
 #### [Updating the PICRUSt2-MPGA database](https://github.com/picrust/picrust2/wiki/Updating-the-PICRUSt2-database)
 
+#### [Creating a custom trait table](https://github.com/picrust/picrust2/wiki/Creating-a-custom-trait-table)
+
 #### [Tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.5.2))
 
 #### [QIIME 2 plugin](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial)
