@@ -6,9 +6,9 @@
 
 #### [Installation](https://github.com/picrust/picrust2/wiki/Installation)
 
-#### [About the new PICRUSt2-MPGA database](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)
+#### [About the new PICRUSt2 database](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)
 
-#### [PICRUSt2-MPGA workflow (v2.6.0 and later)](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90MPGA-database)
+#### [PICRUSt2 workflow (v2.6.0 and later)](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90MPGA-database)
 #### [PICRUSt2-oldIMG workflow (v2.5.3 and earlier)](https://github.com/picrust/picrust2/wiki/Workflow)
 * [Full pipeline](https://github.com/picrust/picrust2/wiki/Full-pipeline-script)
 * [Sequence placement](https://github.com/picrust/picrust2/wiki/Sequence-placement)
@@ -18,7 +18,7 @@
 * [Add descriptions](https://github.com/picrust/picrust2/wiki/Add-descriptions)
 * [Comparing with shuffled predictions](https://github.com/picrust/picrust2/wiki/Generating-shuffled-predictions)
 
-#### [Updating the PICRUSt2-MPGA database](https://github.com/picrust/picrust2/wiki/Updating-the-PICRUSt2-database)
+#### [Updating the PICRUSt2 database](https://github.com/picrust/picrust2/wiki/Updating-the-PICRUSt2-database)
 
 #### [Creating a custom trait table](https://github.com/picrust/picrust2/wiki/Creating-a-custom-trait-table)
 
