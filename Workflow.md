@@ -1,6 +1,6 @@
 _Below is an overview of the PICRUSt2 workflow, which includes example commands for processing 16S sequencing data and getting E.C. number and KEGG ortholog (KO) abundances. The E.C. numbers can then be used to calculate MetaCyc pathway abundances and coverages. Note that there are other gene family databases supported which may be more informative (but which cannot be collapsed to pathways by default). See the side-bar for more details on individual commands._
 
-**Please note that this workflow refers to PICRUSt2-v2.5.3 and earlier, which used the PICRUSt2-oldIMG database. For the most up to date version of the workflow, please see [here](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90MPGA-database).**
+**Please note that this workflow refers to PICRUSt2-v2.5.3 and earlier, which used the PICRUSt2-oldIMG database. For the most up to date version of the workflow, please see [here](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90SC-database).**
 
 Note that you can type the option ```-h``` to get a description of each below script.
 
