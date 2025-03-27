@@ -1,14 +1,12 @@
 #### [Home](https://github.com/picrust/picrust2/wiki)
 
-#### [Major bug reports and announcements](https://github.com/picrust/picrust2/wiki/Major-Bug-Reports-and-Announcements)
-
 #### [Key limitations](https://github.com/picrust/picrust2/wiki/Key-Limitations)
 
 #### [Installation](https://github.com/picrust/picrust2/wiki/Installation)
 
-#### [About the new PICRUSt2 database](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)
+#### [About the new PICRUSt2-SC database](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90SC-database)
 
-#### [PICRUSt2 workflow (v2.6.0 and later)](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90MPGA-database)
+#### [PICRUSt2 workflow (v2.6.0 and later)](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90SC-database)
 #### [PICRUSt2-oldIMG workflow (v2.5.3 and earlier)](https://github.com/picrust/picrust2/wiki/Workflow)
 * [Full pipeline](https://github.com/picrust/picrust2/wiki/Full-pipeline-script)
 * [Sequence placement](https://github.com/picrust/picrust2/wiki/Sequence-placement)
