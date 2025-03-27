@@ -1,5 +1,9 @@
 This page is currently a work in progress, but I aim to provide some instructions on how you can add a trait or traits of interest to a custom  trait table.
 
+# I am currently in the process of building the information on this page. I will update this section once this is complete.
+
+Note that I am assuming some basic bioinformatics knowledge if you are using the commands here, e.g. you can install the software if you find that a command isn't found. 
+
 The basic steps here are to:
 1. Download the GTDB reference genomes (r214.1) (`gtdb_genomes_reps_r214.tar.gz` in [here](https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/))
 2. Filter these genomes to only those included within PICRUSt2 (i.e. the genomes in [default files](https://github.com/picrust/picrust2/tree/master/picrust2/default_files): `archaea/archaea_metadata.csv` and `bacteria/bacteria_metadata.csv`)
@@ -12,3 +16,85 @@ Before starting, you will need either:
 * A file containing gene sequences for proteins known to carry out the function that you are interested in
 
 I will give instructions for creating a Hidden Markov Model with the gene sequences and applying this to all of the PICRUSt2 genomes. 
+
+## 1. Download copies of the lists of genomes included within PICRUSt2
+
+Download the csv files and unzip them:
+```
+wget https://raw.githubusercontent.com/picrust/picrust2/master/picrust2/default_files/archaea/archaea_metadata.csv.gz
+wget https://raw.githubusercontent.com/picrust/picrust2/master/picrust2/default_files/bacteria/bacteria_metadata.csv.gz
+gunzip *
+```
+
+Create copies of these files with only the first column (this contains the genome names) and with the header removed:
+```
+awk -F"," '{print $1}' archaea_metadata.csv | sed '1d' > archaea_genomes.txt
+awk -F"," '{print $1}' bacteria_metadata.csv | sed '1d' > bacteria_genomes.txt
+```
+
+## 2. Download the GTDB reference genomes (r214.1) and filter to only those included in PICRUSt2
+
+Download the genomes and unzip the tar file:
+```
+wget https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/gtdb_genomes_reps_r214.tar.gz
+tar -xvf gtdb_genomes_reps_r214.tar.gz
+```
+
+Now we'll filter these to only include the genomes of interest to us.
+
+First, move all of the genomes into a single folder:
+```
+mkdir gtdb_genomes
+find gtdb_genomes_reps_r214/ -type f -print0 | xargs -0 mv -t gtdb_genomes/
+```
+
+You should see that you have 85,205 genomes in this folder now (e.g. with ```ls gtdb_genomes | wc -l```.
+
+Now take out only the bacterial and archaeal genomes:
+```
+mkdir archaea_genomes
+mkdir bacteria_genomes
+parallel -j 12 -a archaea_genomes.txt 'mv gtdb_genomes/{}* archaea_genomes/'
+parallel -j 12 -a bacteria_genomes.txt 'mv gtdb_genomes/{}* bacteria_genomes/'
+```
+
+You should again have a look to see that you have the right number of genomes:
+```
+ls archaea_genomes | wc -l 
+less archaea_genomes.txt | wc -l
+ls bacteria_genomes | wc -l
+less bacteria_genomes.txt | wc -l
+```
+You should see 1,002 archaeal genomes and 26,868 bacterial genomes.
+
+## 3. Annotate genomes with function of interest
+
+I'm giving directions here for annotating the genomes using a HMM, but you could use any method you like. 
+
+### 3.1 Build a HMM with sequences of interest
+
+I'm demonstrating this using alkB (alkane monooxygenase) because this is one that I've used recently. You can use any function you like, but ideally, this would be a list of sequences for which this function is experimentally verified. It should be a fasta file containing nucleotide sequences. If you want to use amino acid sequences, it wouldn't be impossible, but would be a lot more leg work. You would need to get hold of the amino acid sequences for all of the PICRUSt2 genomes (from NCBI) and then run this on them instead. You could match the genome ID's from the NCBI RefSeq/Genbank accession lists and find the URL's to download these from the NCBI FTP site. I could add details on how to do this at some point in the future if enough people requested it. 
+
+My input file of nucleotide sequences is called ```alkB_nt.fasta```, has 194 sequences, and looks like this:
+```
+>ENA|CUH38979|CUH38979.1 Jannaschia seosinensis Alkane 1-monooxygenase 2
+ATGACGATTGTCACGCTGGAGGAGGACCGGGTCCGCGGACCCGCCGCGGCGCTGCCGTTCTGGATCTCGCTGACCATGGTGCCGGTCATCTGGTTCAGCGCGGTGCAGGGCGGATGGTGGGTTCTGTCGGTGCCGGTTTATGCTTGGGGCCTGTACTCTGTCCTCGACCTTGTGGCCGGAACGGAGGAGCGCAATGCCGACCCCCTGACGGATCGATCGCAGCTGGGCTGGTACCGCGCGATCACGCTGCTCTGGGGGCCGGTGCAGATTGCGACGCTTTTCGCGCTGATCGACTACGCGACCCGCGCGCCGCATCTGGGCGTGTGGGAACTCGTGGGCCTGTTCTTCGGGATGGGTGTCGTGTCGGGCACGATCGGCATCAACTATGCCCATGAGTTGCTGCACCAGAAGCCGAAATGGGACCGGTGGACGGCGGATCTGCTGCTGGCGTCGGTGCTCTATTCGCATTTCCGGTCGGAGCATCTTCTGGTCCATCATCGCCATGTCGCCACCCCGCGCGACCCGGCCACGGCCCGTTACAACGAGGGATTCCACCGCTTCTATCCACGCGTCCTGCGCCAGAGCCTCGTGTCGGCCTGGCGGGCGGAGGCGGCGATGCTGGCGCGCCGGGGGTTGCCGTTCTGGCACATTGGCAACCCGTTCTGTCGCTATGGTGCGTTGCAGGCGGCGATGCTGTCGATGGCGCTGCTCCTGGGGGGATGGACGGGGCTGGGGCTGTTTCTGGTGCAGGCGGGAACCGCGATCTGGCAGCTCGAGCTCGTCAATTATGTCGAGCATTATGGCCTGACGCGGCGCCATCTGGGCGGCGGCAGATACGAACCCGTGCGCCCGCATCACTCGTGGAACTCGGCGCGGAAGGTGTCGAACTGGATGCTGATCAACCTGCAGCGTCATTCCGACCATCACTATAAGCCCGACCGGCCTTTTCCCTTGCTGCAGACCTACGACGAAGAGGAGGCGCCGCAACTGCCTGCGGGCTACCTGGCGATGACCGCGGCGGCGATGGTCCCGCCGCTCTGGCGGCGCATGATGAACCCGCGGGTGCGCGCATGGCGGCGGCGGCATTACCCCGACATCGGGGATTGGTCCGCTTGCCGCGCCGCCTCGACCCCCTTGAGACGCTAG
+>ENA|CUH42521|CUH42521.1 Ruegeria atlantica Alkane 1-monooxygenase 2
+ATGATCGCATCAGACAGTCTGTCACGCTGGCAAGCGGTATTGCCCTTCTGGGTGTCCTTCCTGCTGATCCCCGTCATCTGGCTTACCGCCGTTGCCGGAGGCTGGTGGGTCTTGCTTGTGCCTCTTTCGACTTGGTGGGCGTTTGCAGTTCTTGATCGGTTAACGGGGCTGAACCTTGAAAATGCCGATCCGGCCACGCCGGACGGCGGTCTCAAATGGTACATTCTGCTGACCAAGGCATGGGCCCCGGTTCAGTTTCTTACGCTGTTTGGGTTGCTCTGGTACGCCACTCATACCGATCACCTGTCTGTTTTTAGCAAGATTGGATTGTTCTTCGGGATGGGTGTGATCTCGGGCACCATCGGGATCAACTACAGCCATGAATTGATGCACCAGAATGGGCGGTCAGAACGTTGGCTGGGTGATATTCTACTGGCCATGGTGCTGTATTCTCACTTCCGGTCAGAGCACCTGCTGGTTCACCATCGCTATGTCGGAACACCACGCGATCCGGTCACTGCACGGTACAATGAAGGGTTTCACCGCTTCTATCCGCGCGTTCTGTGGCAGTGTCTTGCATCCGCCTTCCACGCAGAAAGGGATAAGCTGGCGCGCAAGCAACGTCCGTGGACCGACCCGGCGAACCCGTTCTGGCGTTATTGGGCGCTTCAGGCAGGCATGCTGATTTTGGCCTTCGTGGTCGGGGGATGGTCAGGTGTGGCCCTCTTTCTGGTGCAAGCGGGCGTCGCCATATGGCAGCTGGAACTGGTGAACTACGTCGAACATTACGGCCTGACCCGCAAACATCTTGGCGATGGCAAGTACGAGCATGTCCAGCCACGCCATTCGTGGAACGCCTCGCAAAAAGCGTCGAACTGGCTGCTGATCAACCTACAGCGTCACTCGGACCATCACTACAAACCCAACCGGCGCTTTCCGCTGCTGCAGCATCATTCGGAAGATGCGGCCCCGCAACTGCCCTATGGCTATCCGGTTATGACCGTCGCTGCGATGGTCCCACCGCTTTGGCGGCGGGTCATGAACCCCCGCGTTCGGGCCTGGCGGCGTCAATATTATCCCGAAGTCACCGATTGGAAACCGTACAACAGATCTCTCAACCCGTTGCCGCGTTCGTGA
+```
+
+Make a multiple sequence alignment using clustal-omega:
+```
+clustalo --in=alkB_nt.fasta --out=alkB_nt.sto --force --outfmt=st --wrap=80 --threads 12
+```
+
+Convert alignment to fasta format:
+```
+esl-reformat -o alkB_nt.afa afa alkB_nt.sto
+```
+
+Build HMM with HMMer:
+```
+hmmbuild --cpu 12 alkB_nt.hmm alkB_nt.sto
+```
+
