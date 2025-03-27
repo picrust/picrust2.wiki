@@ -1,8 +1,8 @@
-_This page has been modified from the original [Workflow page](https://github.com/picrust/picrust2/wiki/Workflow). You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)._
+_This page has been modified from the original [Workflow page](https://github.com/picrust/picrust2/wiki/Workflow). You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90SC-database)._
 
-_Below is an overview of the PICRUSt2 workflow for the updated PICRUSt2-MPGA database using GTDB genomes, which includes example commands for processing 16S sequencing data and getting E.C. number and KEGG ortholog (KO) abundances. The E.C. numbers can then be used to calculate MetaCyc pathway abundances and coverages. Note that there are other gene family databases supported which may be more informative (but which cannot be collapsed to pathways by default). See the side-bar for more details on individual commands._
+_Below is an overview of the PICRUSt2 workflow for the updated PICRUSt2-SC database using GTDB genomes, which includes example commands for processing 16S sequencing data and getting E.C. number and KEGG ortholog (KO) abundances. The E.C. numbers can then be used to calculate MetaCyc pathway abundances and coverages. Note that there are other gene family databases supported which may be more informative (but which cannot be collapsed to pathways by default). See the side-bar for more details on individual commands._
 
-_We have recently updated the PICRUSt2 database to include [GTDB r214.1 genomes](https://gtdb.ecogenomic.org/). You can see full details of the changes made and the improvements to performance [here](hhttps://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database). We now have two separate phylogenetic trees that are used for inserting study sequences and predicting gene content, one for bacteria and one for archaea. This means that some of the functions used previously need to be run twice and some of the output files need to be combined. You can see all of the updated commands necessary on this page. If you wish to run the previous PICRUSt2 database, you can still do so. You can see details for how to do this on the previous pages [here](https://github.com/picrust/picrust2/wiki/Workflow)._
+_We have recently updated the PICRUSt2 database to include [GTDB r214.1 genomes](https://gtdb.ecogenomic.org/). You can see full details of the changes made and the improvements to performance [here](hhttps://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90SC-database). We now have two separate phylogenetic trees that are used for inserting study sequences and predicting gene content, one for bacteria and one for archaea. This means that some of the functions used previously need to be run twice and some of the output files need to be combined. You can see all of the updated commands necessary on this page. If you wish to run the previous PICRUSt2 database, you can still do so. You can see details for how to do this on the previous pages [here](https://github.com/picrust/picrust2/wiki/Workflow)._
 
 Note that you can type the option ```-h``` to get a description of each below script.
 
@@ -10,7 +10,7 @@ Note that you can type the option ```-h``` to get a description of each below sc
 
 **The latest version of PICRUSt2, PICRUSt2 2.6.0, now includes the updated database that is constructed using GTDB genomes and functional annotations from Eggnog. See the installation instructions [here](https://github.com/picrust/picrust2/wiki/Installation) for information on installation.**
 
-### The entire pipeline can be run with this command ([details](https://github.com/picrust/picrust2/wiki/Full-pipeline-script-PICRUSt2%E2%80%90MPGA-database)):
+### The entire pipeline can be run with this command ([details](https://github.com/picrust/picrust2/wiki/Full-pipeline-script-PICRUSt2%E2%80%90SC-database)):
 ```
 picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline_split -p 1
 ```
@@ -45,7 +45,7 @@ hsp.py -i 16S -r bacteria -t bac_placed_seqs.tre -o bac_marker_nsti_predicted.ts
 hsp.py -i 16S -r archaea -t arc_placed_seqs.tre -o arc_marker_nsti_predicted.tsv.gz -p 1 -n
 ```
 
-### Determining the best domain for each sequence ([details](https://github.com/picrust/picrust2/wiki/Get-the-best-domain-for-each-sequence-PICRUSt2%E2%80%90MPGA-database))
+### Determining the best domain for each sequence ([details](https://github.com/picrust/picrust2/wiki/Get-the-best-domain-for-each-sequence-PICRUSt2%E2%80%90SC-database))
 
 Now we want to check whether the NSTI was lower for the bacterial or the archaeal references for each of our study sequences:
 ```
@@ -76,7 +76,7 @@ hsp.py -i KO -r archaea -t arc_reduced_placed_seqs.tre -o arc_KO_predicted.tsv.g
 
 ```
 
-### Combine files from HSP ([details](https://github.com/picrust/picrust2/wiki/Combine-files-from-Hidden-State-Prediction-PICRUSt2%E2%80%90MPGA-database))
+### Combine files from HSP ([details](https://github.com/picrust/picrust2/wiki/Combine-files-from-Hidden-State-Prediction-PICRUSt2%E2%80%90SC-database))
 
 ```
 combine_domains.py --table_dom1 bac_EC_predicted.tsv.gz --table_dom2 arc_EC_predicted.tsv.gz -o combined_EC_predicted.tsv.gz
@@ -111,7 +111,7 @@ pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz \
                     -p 1
 ```
 
-### Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions-PICRUSt2%E2%80%90MPGA-database))
+### Add descriptions as new column in gene family and pathway abundance tables ([details](https://github.com/picrust/picrust2/wiki/Add-descriptions-PICRUSt2%E2%80%90SC-database))
 
 ```
 add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz -m EC \
