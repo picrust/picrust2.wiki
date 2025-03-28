@@ -28,6 +28,6 @@
 * [Creating a custom trait table](https://github.com/picrust/picrust2/wiki/Creating-a-custom-trait-table)
 
 #### Other
-* [Tutorial](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.5.2))
+* [Tutorial (v2.5.2)](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.5.2))
 * [Validation with paired metagenomes](https://github.com/picrust/picrust2/wiki/Validation-with-paired-metagenomes)
 
