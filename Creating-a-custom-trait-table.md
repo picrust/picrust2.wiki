@@ -1,23 +1,22 @@
-This page is currently a work in progress, but I aim to provide some instructions on how you can add a trait or traits of interest to a custom  trait table.
+In this page, I give directions for making a custom trait file that can be used with the existing PICRUSt2 database of genomes (PICRUSt2-SC). I am assuming some basic bioinformatics knowledge (and in fact, would not recommend this if you are a complete beginner in the field), so I'm assuming that e.g. you can install the command line programs for yourself if you come across something that isn't found. 
 
-# I am currently in the process of building the information on this page. I will update this section once this is complete.
+A basic overview of the steps that we'll be carrying out:
 
-Note that I am assuming some basic bioinformatics knowledge if you are using the commands here, e.g. you can install the software if you find that a command isn't found. 
+1. a) Download the GTDB reference genomes (r214.1) (`gtdb_genomes_reps_r214.tar.gz` in [here](https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/))
+1. b) Filter these genomes to only those included within PICRUSt2 (i.e. the genomes in [default files](https://github.com/picrust/picrust2/tree/master/picrust2/default_files): `archaea/archaea_metadata.csv` and `bacteria/bacteria_metadata.csv`)
+2. Annotate the genomes with your function of interest (I give directions for doing this using a Hidden Markov Model)
+3. Count the number of copies of this function within each genome to create a table containing these counts for each of the bacteria and archaea
+4. Run PICRUSt2 with your custom trait tables
 
-The basic steps here are to:
-1. Download the GTDB reference genomes (r214.1) (`gtdb_genomes_reps_r214.tar.gz` in [here](https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/))
-2. Filter these genomes to only those included within PICRUSt2 (i.e. the genomes in [default files](https://github.com/picrust/picrust2/tree/master/picrust2/default_files): `archaea/archaea_metadata.csv` and `bacteria/bacteria_metadata.csv`)
-3. Annotate the genomes with your function of interest
-4. Count the number of copies of this function within each genome
-5. Create a table containing these counts for each of the bacteria and archaea
+## You will need
 
-Before starting, you will need either:
-* A method for annotating the genomes with your function of interest
-* A file containing gene sequences for proteins known to carry out the function that you are interested in
+Either:
+1. A method for annotating the genomes with your function of interest
+2. A file containing nucleotide sequences for genes known to carry out the function that you are interested in
 
-I will give instructions for creating a Hidden Markov Model with the gene sequences and applying this to all of the PICRUSt2 genomes. 
+## 1. Get the PICRUSt2-SC genomes
 
-## 1. Download copies of the lists of genomes included within PICRUSt2
+### 1.1 Download copies of the lists of genomes included within PICRUSt2
 
 Download the csv files and unzip them:
 ```
@@ -32,7 +31,7 @@ awk -F"," '{print $1}' archaea_metadata.csv | sed '1d' > archaea_genomes.txt
 awk -F"," '{print $1}' bacteria_metadata.csv | sed '1d' > bacteria_genomes.txt
 ```
 
-## 2. Download the GTDB reference genomes (r214.1) and filter to only those included in PICRUSt2
+### 1.2 Download the GTDB reference genomes (r214.1)
 
 Download the genomes and unzip the tar file:
 ```
@@ -50,6 +49,8 @@ find gtdb_genomes_reps_r214/ -type f -print0 | xargs -0 mv -t gtdb_genomes/
 
 You should see that you have 85,205 genomes in this folder now (e.g. with ```ls gtdb_genomes | wc -l```.
 
+### 1.3 Filter to only the genomes included in PICRUSt2
+
 Now take out only the bacterial and archaeal genomes:
 ```
 mkdir archaea_genomes
@@ -66,6 +67,8 @@ ls bacteria_genomes | wc -l
 less bacteria_genomes.txt | wc -l
 ```
 You should see 1,002 archaeal genomes and 26,868 bacterial genomes.
+
+At this point, you could delete the other files if you want, i.e. in `gtdb_genomes`, `gtdb_genomes_reps_r214` and `gtdb_genomes_reps_r214.tar.gz`. 
 
 ## 3. Annotate genomes with function of interest
 
@@ -152,3 +155,8 @@ Note that this script uses an e-value of 10 to the power of -25 by default. This
 
 ## 4. Run PICRUSt2 with the new custom trait tables
 
+For this, you can just run PICRUSt2 in the normal way but specify these tables for your traits:
+```
+picrust2_pipeline.py -s chemerin_16S/seqs.fna -i chemerin_16S/table.biom -o picrust2_out_pipeline_custom_traits -p 12 --custom_trait_tables_ref1 bacteria_alkB.txt --custom_trait_tables_ref2 archaea_alkB.txt --no_pathways
+```
+Note that you will likely need to set the `--no_pathways` option, unless your custom tables contain EC numbers that match the Metacyc pathways files. 
