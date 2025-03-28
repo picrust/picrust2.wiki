@@ -1,5 +1,7 @@
 #### [Home](https://github.com/picrust/picrust2/wiki)
 
+#### [Quickstart](https://github.com/picrust/picrust2/wiki/Quickstart)
+
 #### [Key limitations](https://github.com/picrust/picrust2/wiki/Key-Limitations)
 
 #### [Installation](https://github.com/picrust/picrust2/wiki/Installation)
