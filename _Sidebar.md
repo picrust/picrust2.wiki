@@ -6,11 +6,12 @@
 
 #### [Installation](https://github.com/picrust/picrust2/wiki/Installation)
 
+#### [Standard full pipeline](https://github.com/picrust/picrust2/wiki/Full-pipeline-script)
+
 #### [About the new PICRUSt2-SC database](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90SC-database)
 
 #### [PICRUSt2 workflow (v2.6.0 and later)](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90SC-database)
 #### [PICRUSt2-oldIMG workflow (v2.5.3 and earlier)](https://github.com/picrust/picrust2/wiki/Workflow)
-* [Full pipeline](https://github.com/picrust/picrust2/wiki/Full-pipeline-script)
 * [Sequence placement](https://github.com/picrust/picrust2/wiki/Sequence-placement)
 * [Hidden-state prediction](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)
 * [Metagenome prediction](https://github.com/picrust/picrust2/wiki/Metagenome-prediction)
