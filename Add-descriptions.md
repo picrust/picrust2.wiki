@@ -13,7 +13,7 @@ add_descriptions.py -i pathways_out/path_abun_unstrat.tsv.gz -m METACYC \
                     -o pathways_out/path_abun_unstrat_descrip.tsv.gz
 ```
 
-**Note that as of PICRUSt2-v2.6.0, this script will become ```add_descriptions_oldIMG.py``` instead. This script will instead work with the new PICRUSt2-MPGA database. Please see the details on our new updated database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database).**
+**Note that as of PICRUSt2-v2.6.0, this script works with the PICRUSt2-SC database. If you are using it with the old database, you can run ```add_descriptions_oldIMG.py``` in exactly the same way as described here.**
 
 Arguments/options:
 * ```-i```: Input function abundance table.
