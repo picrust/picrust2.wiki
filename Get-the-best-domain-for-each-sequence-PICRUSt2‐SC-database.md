@@ -1,5 +1,3 @@
-_This script is new for PICRUSt2 v2.6.0 with the new PICRUSt2-MPGA database. You can see full details on the updates made to the PICRUSt2 database [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database)._
-
 This script takes in trees and NSTI tables for two domains (by default bacteria and archaea) and determines the best reference fit (lowest Nearest Sequences Taxon Index [NSTI]) for each of the study sequences. It then filters the trees and NSTI files for each domain so as they contain only the sequences that fit best within that domain. 
 
 It can be run like this:
