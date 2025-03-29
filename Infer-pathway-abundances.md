@@ -6,7 +6,7 @@ Input gene family abundances can be stratified or unstratified by contributing o
 
 There are two default mapfiles used by this script. These files are specified by default so you do not need to specify them yourself! However, it is useful to understand what this script does by default. First E.C. numbers are regrouped to MetaCyc RXNs using this mapfile: ```default_files/pathway_mapfiles/ec_level4_to_metacyc_rxn.tsv```. These MetaCyc RXNs can then be used to infer MetaCyc pathway abundances using this mapfile: ```default_files/pathway_mapfiles/metacyc_path2rxn_struc_filt_pro.txt```. This second mapfile contains maps of reactions to pathways for the subset of MetaCyc pathways found in prokaryotes.
 
-**Please note that before PICRUSt2-v2.6.0 the default running of this command was with the PICRUSt2-oldIMG database. As of PICRUSt2-v2.6.0 the default database will be the PICRUSt2-MPGA database. See [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database) for further details on this new database. See the details for the ```-db``` option for using the PICRUSt2-oldIMG database with PICRUSt2-v2.6.0.**
+**Please note that before PICRUSt2-v2.6.0 the default running of this command was with the PICRUSt2-oldIMG database. As of PICRUSt2-v2.6.0 the default database will be the PICRUSt2-SC database. See [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90SC-database) for further details on this new database. See the details for the ```-db``` option for using the PICRUSt2-oldIMG database with PICRUSt2-v2.6.0.**
 
 Use this command to run MinPath on the outputted predicted gene families to get unstratified pathway abundances  (of pathways found in prokaryotes):
 ```
@@ -19,7 +19,7 @@ pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz \
 The input arguments and options to this command are:
 * ```-i metagenome_out/pred_metagenome_strat.tsv.gz``` - Stratified or unstratified output of ```metagenome_pipeline.py```
 * ```-m MINPATH_MAPFILE``` - path to mapfile of gene families to pathways of interest (default: ```default_files/pathway_mapfiles/metacyc_path2rxn_struc_filt_pro.txt```).
-* ```-db DATABASE``` - Whether to use the oldIMG or the updated MPGA database for predictions. Default is MPGA.
+* ```-db DATABASE``` - Whether to use the oldIMG or the updated SC database for predictions. Default is SC.
 * ```-o pathway_out``` - Output folder to write final pathway abundance tables.
 * ```--intermediate``` - Optional folder where intermediate files will be written (otherwise the intermediate files will not be kept).
 * ```--coverage``` - Calculate pathway coverages as well as abundances, which are an alternative way to identify which pathway are present. Note that these values are experimental and only useful for advanced users. Coverage is also calculated using the same approach as HUMAnN2.
