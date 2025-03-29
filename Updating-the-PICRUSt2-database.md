@@ -1,4 +1,4 @@
-This page contain all commands used to make the PICRUSt2-RV database. Please contact the [Google Group](https://groups.google.com/g/picrust-users) with any questions. The PICRUSt2-RV database can now be used by following the instructions [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database).
+This page contain all commands used to make the PICRUSt2-SC database. Please contact the [Google Group](https://groups.google.com/g/picrust-users) with any questions. The PICRUSt2-SC database can now be used by following the instructions [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90SC-database).
 
 ## Get the genomes
 
