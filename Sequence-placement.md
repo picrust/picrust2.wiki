@@ -1,6 +1,6 @@
 PICRUSt2 wraps [HMMER](http://hmmer.org/) to place study sequences into a reference multiple-sequence alignment and then places these sequences into the reference phylogeny with [EPA-NG](https://github.com/Pbdas/epa-ng) or [SEPP](https://github.com/smirarab/sepp). **The "study sequences" referred to will be the representative OTUs and/or ASVs under the typical workflow.** The tool [GAPPA](https://github.com/lczech/gappa) is used to convert the resulting ```.jplace``` object into newick format.
 
-**Please note that before PICRUSt2-v2.6.0 the default running of this command was with the PICRUSt2-oldIMG database. As of PICRUSt2-v2.6.0 the default database will be the PICRUSt2-MPGA database. See [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90MPGA-database) for further details on this new database. See the details for the ```--ref_dir``` option for using the PICRUSt2-oldIMG database with PICRUSt2-v2.6.0.**
+**Please note that before PICRUSt2-v2.6.0 the default running of this command was with the PICRUSt2-oldIMG database. As of PICRUSt2-v2.6.0 the default database will be the PICRUSt2-SC database. See [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90SC-database) for further details on this new database. See the details for the ```--ref_dir``` option for using the PICRUSt2-oldIMG database with PICRUSt2-v2.6.0.**
 
 **Note that your input study sequences need to be on the positive strand!**
 
@@ -33,6 +33,8 @@ The script takes these arguments/options:
 * ```--verbose```: Option to specify that wrapped commands will be printed to screen (useful for troubleshooting!).
 
 ### Using Custom Reference Files
+
+Note that while you may wish to do this if you want to create an entirely new database, the easiest option may be to add your trait to the existing PICRUSt2 database. We now provide some directions on how to do this [here](https://github.com/picrust/picrust2/wiki/Creating-a-custom-trait-table).
 
 To use custom reference files you need to specify a directory with ```--ref_dir``` that contains:
 1. A multiple-sequence alignment (with the extension .fna or .fasta and can optionally be gzipped)
