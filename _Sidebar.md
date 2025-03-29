@@ -11,11 +11,10 @@
 #### Running PICRUSt2 (typical use)
 * [Installation](https://github.com/picrust/picrust2/wiki/Installation)
 * [Standard full pipeline](https://github.com/picrust/picrust2/wiki/Full-pipeline-script)
-* [About the output]()
+* [About the output](https://github.com/picrust/picrust2/wiki/Standard-PICRUSt2-output)
 * [QIIME 2 plugin](https://github.com/picrust/picrust2/wiki/q2-picrust2-Tutorial)
 
 #### Running the PICRUSt2 steps individually
-* [PICRUSt2 workflow (v2.6.0 and later)](https://github.com/picrust/picrust2/wiki/Workflow-PICRUSt2%E2%80%90SC-database)
 * [Full workflow](https://github.com/picrust/picrust2/wiki/Workflow)
 * [Sequence placement](https://github.com/picrust/picrust2/wiki/Sequence-placement)
 * [Hidden-state prediction](https://github.com/picrust/picrust2/wiki/Hidden-state-prediction)
