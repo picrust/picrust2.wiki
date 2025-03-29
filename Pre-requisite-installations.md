@@ -1,3 +1,5 @@
+## Note: this page has been left for legacy purposes but is no longer required. 
+
 This page lists instructions on how to install the pre-requisites for PICRUSt2. The three tools described below are used for the ```place_seqs.py``` pipeline and the source code is already in the PICRUSt2 repo in ```placement_tools```.
 
 All of these tools need to be installed before [PICRUSt2 installation](https://github.com/picrust/picrust2/wiki/Installation)
