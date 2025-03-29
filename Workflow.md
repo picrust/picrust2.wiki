@@ -6,33 +6,33 @@ Note that you can type the option ```-h``` to get a description of each below sc
 
 ## Contents
 
-#### [Version 2.6.0 and later]()
-* [Run the entire pipeline with the updated PICRUSt2-SC database]()
-* [Run each step individually]()
-    * [1. Place sequences into reference phylogeny]()
-    * [2. Run hidden-state prediction to get 16S copy numbers and NSTI per predicted genome]()
-    * [3. Determine the best domain for each sequence]()
-    * [4. Run hidden-state prediction to get EC number and KO abundances (or another trait) per predicted genome]()
-    * [5. Combine files from hidden-state prediction]()
-    * [6. Predict EC and KO abundances in samples]()
-    * [7. Infer MetaCyc pathway abundances and coverages (based on EC numbers)]()
-    * [8. Add descriptions as new column in gene family and pathway abundance tables]()
-* [Run the entire pipeline with the previous PICRUSt2-oldIMG database]()
-* [Run each step individually with the previous PICRUSt2-oldIMG database]()
-    * [1. Place sequences into reference phylogeny]()
-    * [2. Run hidden-state prediction to get 16S copy numbers, NSTI, EC number and KO abundances per predicted genome]()
-    * [3. Predict EC and KO abundances in samples]()
-    * [4. Infer MetaCyc pathway abundances and coverages (based on EC numbers)]()
-    * [5. Add descriptions as new column in gene family and pathway abundance tables]()
-#### [Version 2.5.3 and earlier]()
-* [Run the entire pipeline (with PICRUSt2-oldIMG)]()
-* [Run each step individually]()
-    * [1. Place sequences into reference phylogeny]()
-    * [2. Run hidden-state prediction to get 16S copy numbers, NSTI, EC number and KO abundances per predicted genome]()
-    * [3. Predict EC and KO abundances in samples]()
-    * [4. Infer MetaCyc pathway abundances and coverages (based on EC numbers)]()
-    * [5. Add descriptions as new column in gene family and pathway abundance tables]()
-* [Shuffling predictions]()
+#### [Version 2.6.0 and later](https://github.com/picrust/picrust2/wiki/Workflow#version-260-and-later-1)
+* [Run the entire pipeline with the updated PICRUSt2-SC database](https://github.com/picrust/picrust2/wiki/Workflow#run-the-entire-pipeline-with-the-updated-picrust2-sc-database-v260)
+* [Run each step individually](https://github.com/picrust/picrust2/wiki/Workflow#run-each-step-individually)
+    * [1. Place sequences into reference phylogeny](https://github.com/picrust/picrust2/wiki/Workflow#1-place-sequences-into-reference-phylogeny-v260)
+    * [2. Run hidden-state prediction to get 16S copy numbers and NSTI per predicted genome](https://github.com/picrust/picrust2/wiki/Workflow#2-run-hidden-state-prediction-to-get-16s-copy-numbers-and-nsti-per-predicted-genome-v260)
+    * [3. Determine the best domain for each sequence](https://github.com/picrust/picrust2/wiki/Workflow#3-determine-the-best-domain-for-each-sequence-v260)
+    * [4. Run hidden-state prediction to get EC number and KO abundances (or another trait) per predicted genome](https://github.com/picrust/picrust2/wiki/Workflow#4-run-hidden-state-prediction-to-get-ec-number-and-ko-abundances-or-another-trait-per-predicted-genome-v260)
+    * [5. Combine files from hidden-state prediction](https://github.com/picrust/picrust2/wiki/Workflow#5-combine-files-from-hidden-state-prediction-v260)
+    * [6. Predict EC and KO abundances in samples](https://github.com/picrust/picrust2/wiki/Workflow#6-predict-ec-and-ko-abundances-in-samples-v260)
+    * [7. Infer MetaCyc pathway abundances and coverages (based on EC numbers)](https://github.com/picrust/picrust2/wiki/Workflow#7-infer-metacyc-pathway-abundances-and-coverages-based-on-ec-numbers-v260)
+    * [8. Add descriptions as new column in gene family and pathway abundance tables](https://github.com/picrust/picrust2/wiki/Workflow#8-add-descriptions-as-new-column-in-gene-family-and-pathway-abundance-tables-v260)
+* [Run the entire pipeline with the previous PICRUSt2-oldIMG database](https://github.com/picrust/picrust2/wiki/Workflow#run-the-entire-pipeline-with-the-previous-picrust2-oldimg-database-v260)
+* [Run each step individually with the previous PICRUSt2-oldIMG database](https://github.com/picrust/picrust2/wiki/Workflow#run-each-step-individually-1)
+    * [1. Place sequences into reference phylogeny](https://github.com/picrust/picrust2/wiki/Workflow#1-place-sequences-into-reference-phylogeny)
+    * [2. Run hidden-state prediction to get 16S copy numbers, NSTI, EC number and KO abundances per predicted genome](https://github.com/picrust/picrust2/wiki/Workflow#2-run-hidden-state-prediction-to-get-16s-copy-numbers-nsti-ec-number-and-ko-abundances-per-predicted-genome)
+    * [3. Predict EC and KO abundances in samples](https://github.com/picrust/picrust2/wiki/Workflow#3-predict-ec-and-ko-abundances-in-samples)
+    * [4. Infer MetaCyc pathway abundances and coverages (based on EC numbers)](https://github.com/picrust/picrust2/wiki/Workflow#4-infer-metacyc-pathway-abundances-and-coverages-based-on-ec-numbers)
+    * [5. Add descriptions as new column in gene family and pathway abundance tables](https://github.com/picrust/picrust2/wiki/Workflow#5-add-descriptions-as-new-column-in-gene-family-and-pathway-abundance-tables)
+#### [Version 2.5.3 and earlier](https://github.com/picrust/picrust2/wiki/Workflow#version-253-and-earlier-1)
+* [Run the entire pipeline (with PICRUSt2-oldIMG)](https://github.com/picrust/picrust2/wiki/Workflow#run-the-entire-pipeline-with-picrust2-oldimg)
+* [Run each step individually](https://github.com/picrust/picrust2/wiki/Workflow#run-each-step-individually-2)
+    * [1. Place sequences into reference phylogeny](https://github.com/picrust/picrust2/wiki/Workflow#1-place-sequences-into-reference-phylogeny-1)
+    * [2. Run hidden-state prediction to get 16S copy numbers, NSTI, EC number and KO abundances per predicted genome](https://github.com/picrust/picrust2/wiki/Workflow#2-run-hidden-state-prediction-to-get-16s-copy-numbers-nsti-ec-number-and-ko-abundances-per-predicted-genome-1)
+    * [3. Predict EC and KO abundances in samples](https://github.com/picrust/picrust2/wiki/Workflow#3-predict-ec-and-ko-abundances-in-samples-1)
+    * [4. Infer MetaCyc pathway abundances and coverages (based on EC numbers)](https://github.com/picrust/picrust2/wiki/Workflow#4-infer-metacyc-pathway-abundances-and-coverages-based-on-ec-numbers-1)
+    * [5. Add descriptions as new column in gene family and pathway abundance tables](https://github.com/picrust/picrust2/wiki/Workflow#5-add-descriptions-as-new-column-in-gene-family-and-pathway-abundance-tables-1)
+* [Shuffling predictions](https://github.com/picrust/picrust2/wiki/Workflow#shuffling-predictions)
 
 ## Version 2.6.0 and later
 
@@ -172,14 +172,14 @@ add_descriptions.py -i pathways_out/path_abun_unstrat.tsv.gz -m METACYC \
 
 ### Run the entire pipeline with the previous PICRUSt2-oldIMG database (v2.6.0)
 
+This is essentially using v2.6.0 to replicate the behaviour of earlier versions.
+
 #### [More details](https://github.com/picrust/picrust2/wiki/Full-pipeline-script)
 
 If you want to use the previous oldIMG database, you can run the entire pipeline like this:
 ```
 picrust2_pipeline_oldIMG.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline_split -p 1
 ```
-
-## Using v2.6.0 to replicate the behaviour of earlier versions
 
 ### The entire pipeline can be run with this command ([details](https://github.com/picrust/picrust2/wiki/Full-pipeline-script)):
 ```
