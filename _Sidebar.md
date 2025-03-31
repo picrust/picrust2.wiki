@@ -3,7 +3,7 @@
 #### [Quickstart](https://github.com/picrust/picrust2/wiki/Quickstart)
 
 #### About PICRUSt2
-* [How does PICRUSt2 work?](https://github.com/picrust/picrust2/wiki/How-does-PICRUSt2-work%3F)
+* [How does PICRUSt2 work? What does it do?](https://github.com/picrust/picrust2/wiki/How-does-PICRUSt2-work%3F-What-does-it-do%3F)
 * [Key limitations](https://github.com/picrust/picrust2/wiki/Key-Limitations)
 * [PICRUSt2-SC database](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90SC-database)
 * [FAQ](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions)
