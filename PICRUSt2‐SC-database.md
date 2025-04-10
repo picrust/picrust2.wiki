@@ -1,6 +1,6 @@
 As of PICRUSt2-v2.6.0, the default database used by PICRUSt2 has been updated. The information on this Wiki has been updated to reflect this. The previous database using IMG genomes is still present within PICRUSt2 and can still be used for functional predictions (see the information [here](https://github.com/picrust/picrust2/wiki/Workflow) for information on how to do this) for now, although we may look to remove this in the future. 
 
-You can find full details on the new database in our preprint [here](https://www.biorxiv.org/content/10.1101/2025.01.27.635123v1).
+You can find full details on the new database in our preprint [here](https://www.biorxiv.org/content/10.1101/2025.01.27.635123v2).
 
 This page has details on how to install and run this new database, the improvements that this database has, and how it has been constructed. If you want to see all of the code that can be used to construct this database, see [this page](https://github.com/picrust/picrust2/wiki/Updating-the-PICRUSt2-database). Aside from this database containing different genomes, one major change is that where the default PICRUSt2 database contained one phylogenetic tree that had both bacteria and archaea, this updated database contains a tree for each of bacteria and archaea. This means that some of the steps need to be run more than once and the outputs of these separate runs combined. All steps can be run together in the `picrust2_pipeline.py script`. If you want to run the previous database, PICRUSt2-oldIMG, you can do this using the `picrust2_pipeline_oldIMG.py` script.
 
