@@ -19,7 +19,7 @@ After installation you need to activate the conda environment:
 mamba activate picrust2
 ```
 
-**Note: If you had installed PICRUSt2 using mamba/conda prior to 14th May 2025, you may be missing some of the default reference files. This is now fixed in v2.6.2 that is available from bioconda.**
+**Note: If you had installed PICRUSt2 using mamba/conda prior to 14th May 2025, you may be missing some of the default reference files. This is now fixed in v2.6.2 that is available from bioconda. This did not affect installations from source.**
     
 ### Install from source
 
