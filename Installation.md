@@ -8,7 +8,7 @@ You can install PICRUSt2 either with conda or from source, which are both shown 
 
 ### Install from bioconda
 
-Create a new environment with PICRUSt2 installed and activate the environment. If you receive an error about the default reference files missing when you try to run the program you will need to install from source instead.
+Create a new environment with PICRUSt2 installed and activate the environment.
 
 ```
 mamba create -n picrust2 -c bioconda -c conda-forge picrust2=2.6.1
@@ -18,14 +18,16 @@ After installation you need to activate the conda environment:
 ```
 mamba activate picrust2
 ```
+
+**Note: If you had installed PICRUSt2 using mamba/conda prior to 14th May 2025, you may be missing some of the default reference files. This is now fixed in v2.6.2 that is available from bioconda.**
     
 ### Install from source
 
 Download the source tarball, untar, and move into directory. You can check that you are downloading the latest release here: https://github.com/picrust/picrust2/releases
 ```
-wget https://github.com/picrust/picrust2/archive/v2.6.1.tar.gz
-tar xvzf  v2.6.1.tar.gz
-cd picrust2-2.6.1/
+wget https://github.com/picrust/picrust2/archive/v2.6.2.tar.gz
+tar xvzf  v2.6.2.tar.gz
+cd picrust2-2.6.2/
 ```
 
 Create and activate the environment (with requirements) and then install PICRUSt2 with pip.
