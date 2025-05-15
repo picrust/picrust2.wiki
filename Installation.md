@@ -55,3 +55,13 @@ mamba env create -f picrust2-env.yaml --platform osx-64
 mamba activate picrust2
 pip install --editable .
 ```
+
+## Test installation with real data
+
+The `pytest` command currently tests that the installation as a whole is working, but we have had some issues with reference data missing. We have a small dataset that you can download and test PICRUSt2 on if you like.
+
+Download and unzip the files:
+```
+wget http://kronos.pharmacology.dal.ca/public_files/picrust/picrust2_tutorial_files/chemerin_16S_arc.zip
+unzip chemerin_16S_arc.zip
+```
