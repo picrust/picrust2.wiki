@@ -25,10 +25,10 @@ PICRUSt2 includes these and other improvements over the original version:
 
 ## PICRUSt2 database
 
-We have recently updated the default database used by PICRUSt2 to the PICRUSt2-SC. Please see the full details [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90SC-database) and our preprint [here](https://www.biorxiv.org/content/10.1101/2025.01.27.635123v2).
+We have recently updated the default database used by PICRUSt2 to the PICRUSt2-SC. Please see the full details [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90SC-database) and our paper [here](https://academic.oup.com/bioinformatics/article/41/5/btaf269/8121151).
 
 ## Citations
-PICRUSt2 wraps a number of tools to generate functional predictions from amplicon sequences. **The PICRUSt2 paper can be found [here](https://www.nature.com/articles/s41587-020-0548-6) and the preprint describing the PICRUSt2-SC database can be found [here](https://www.biorxiv.org/content/10.1101/2025.01.27.635123v1). However, if you use PICRUSt2 you also need to cite the below tools**.
+PICRUSt2 wraps a number of tools to generate functional predictions from amplicon sequences. **The PICRUSt2 paper can be found [here](https://www.nature.com/articles/s41587-020-0548-6) and the Application Note describing the PICRUSt2-SC database can be found [here](https://academic.oup.com/bioinformatics/article/41/5/btaf269/8121151). However, if you use PICRUSt2 you also need to cite the below tools**.
 
 ### For phylogenetic placement of reads:
 * **EPA-NG** ([paper](https://academic.oup.com/sysbio/advance-article/doi/10.1093/sysbio/syy054/5079844), [website](https://github.com/Pbdas/epa-ng)) - Default placement option.
