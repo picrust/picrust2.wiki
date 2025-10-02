@@ -1,3 +1,20 @@
+# Troubleshooting errors / submitting an issue or a question to the [picrust-users Google Group](https://groups.google.com/g/picrust-users)
+
+Please **read the FAQs below here before submitting an issue or a question to the Google Group**. 
+
+If you are posting an issue or a question to the Google Group related to an error message that you have got, please:
+* Check whether you get the same issue with the tutorial data. You can see instructions on downloading and running this [here](https://github.com/picrust/picrust2/wiki/Installation#test-installation-with-real-data). 
+
+If you still have an issue, please provide all of the following information:
+* The PICRUSt2 version you are using
+* The machine you are trying to run the analysis on, including the amount of RAM that you have
+* The exact command that you are trying to run
+* The full output in your terminal window saved as a text file
+
+If you are able to run the tutorial data but are struggling with your own data, please:
+* First try running all of the PICRUSt2 workflow steps separately, as described [here](https://github.com/picrust/picrust2/wiki/Workflow) (this will help to narrow down exactly where you are running into issues). Run all of these with the `--verbose` flag
+* If this still doesn't work, please provide the full output in your terminal window saved as a text file as well as the files that you are trying to run (or some reduced files where you still see these issues if you do not want to send your full data)
+
 # Questions
 
 ### General
