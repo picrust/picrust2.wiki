@@ -1,6 +1,6 @@
 ## Getting help with PICRUSt2
 
-If you are trying to run PICRUSt2 and need help, you can post questions on the [PICRUSt-users Google Group](https://groups.google.com/g/picrust-users). Before doing so, please read through the [Frequently Asked Questions page](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions) as well as the other information on this Wiki (including the [information on how PICRUSt2 works and what it does](https://github.com/picrust/picrust2/wiki/How-does-PICRUSt2-work%3F-What-does-it-do%3F)) and use the search function within the Google Group to check that your question hasn't been asked before. 
+If you are trying to run PICRUSt2 and need help, you can post questions on the [PICRUSt-users Google Group](https://groups.google.com/g/picrust-users). Before doing so, please read through the [Frequently Asked Questions page](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions) (including the information on troubleshooting and the information on what to post in an error/issue report) as well as the other information on this Wiki (including the [information on how PICRUSt2 works and what it does](https://github.com/picrust/picrust2/wiki/How-does-PICRUSt2-work%3F-What-does-it-do%3F)) and use the search function within the Google Group as well as this Github page to check that your question hasn't been asked before. 
 
 If you think that there is a bug in the PICRUSt2 code, you can post about this on the Issues page. 
 
