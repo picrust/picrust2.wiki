@@ -24,7 +24,7 @@
 * [Comparing with shuffled predictions](https://github.com/picrust/picrust2/wiki/Generating-shuffled-predictions)
 
 #### Other use cases (advanced users)
-* [Updating the PICRUSt2 database](https://github.com/picrust/picrust2/wiki/Updating-the-PICRUSt2-database)
+* [Creating the PICRUSt2 database](https://github.com/picrust/picrust2/wiki/Creating-the-PICRUSt2-database)
 * [Creating a custom trait table](https://github.com/picrust/picrust2/wiki/Creating-a-custom-trait-table)
 
 #### Other
