@@ -1,5 +1,15 @@
 This page contain all commands used to make the PICRUSt2-SC database. Please contact the [Google Group](https://groups.google.com/g/picrust-users) with any questions. 
 
+## Some notes before starting
+
+* Creating/updating the PICRUSt2 database is not necessary for most users! PICRUSt2 already comes with a database created using the GTDB release 214 genomes (described [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90SC-database)). Most users simply need to [install PICRUSt2](https://github.com/picrust/picrust2/wiki/Installation) and then run it with your data.
+* If you want to create a custom database (either following these instructions exactly for GTDB genomes, or following them more roughly for a set of custom genomes) then there are a few points to consider:
+    * Each genome that you include will take ~5 minutes to annotate using Eggnog with 12 threads (we ended up with ~28,000 genomes from GTDB release 214 after removing those with identical 16S genes, some not included in the GTDB tree, etc)
+    * In many cases, simply using a [custom trait table](https://github.com/picrust/picrust2/wiki/Creating-a-custom-trait-table) is likely to be a better option if there is a particular function(s) that you are interested in
+    * If there are genomes that you really want to use from new GTDB releases, you may want to consider only annotating the genomes that were not already in our database (you can see the genomes that we included in [here](https://github.com/picrust/picrust2/tree/master/picrust2/default_files))
+
+If you are really sure that creating the whole database is what you want to do, then feel free to proceed :) 
+
 ## Get the genomes
 
 These were downloaded from [The GTDB website](https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/). You should check for an updated version of GTDB before downloading them - the instructions here are from when we re-ran the commands to check that they worked using GTDB_r220. 
@@ -769,8 +779,6 @@ for f in range(len(files)):
       copies.loc[row, '16S_rRNA_Count'] = 10
   copies.to_csv(new_files[f], index=False, sep='\t')
 ```
-
-### Get 16S copy numbers
 
 ## Annotate genomes
 
