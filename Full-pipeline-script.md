@@ -12,9 +12,9 @@ picrust2_pipeline.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeli
 
 **Note on using SEPP: if you use SEPP for sequence placement, you may need to first run ```export LC_ALL=C```**
 
-**Please note that before PICRUSt2-v2.6.0 the default running of this command was with the PICRUSt2-oldIMG database. As of PICRUSt2-v2.6.0 the default database will be the PICRUSt2-SC database. See [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90SC-database) for further details on this new database. If you are using v2.6.0 you can still use the PICRUSt2-oldIMG database, but you will need to use the ```picrust2_pipeline_oldIMG.py``` command. The options/output will then be the same as v2.5.3 below.**
+**Please note that before PICRUSt2-v2.6.0 the default running of this command was with the PICRUSt2-oldIMG database. As of PICRUSt2-v2.6.0 the default database will be the PICRUSt2-SC database. See [here](https://github.com/picrust/picrust2/wiki/PICRUSt2%E2%80%90SC-database) for further details on this new database. If you are using v2.6.0 you can still use the PICRUSt2-oldIMG database, but you will need to use the ```picrust2_pipeline_singleRef.py``` command. The options/output will then be the same as v2.5.3 below.**
 
-**Note on using ITS data: You will need to use the ```picrust2_pipeline_oldIMG.py``` command in place of the ```picrust2_pipeline.py``` command. The options/output will then be the same as v2.5.3 below.**
+**Note on using ITS data: You will need to use the ```picrust2_pipeline_singleRef.py``` command in place of the ```picrust2_pipeline.py``` command. The options/output will then be the same as v2.5.3 below.**
 
 All of the output files produced by the pipeline (including intermediate files, which can be useful for troubleshooting issues), will be output in ```picrust2_out_pipeline```. Note that these are the default outputs, but if you specify different functional databases or custom reference databases (e.g. non-16S amplicon reference data) then the output will differ. See [About the output](https://github.com/picrust/picrust2/wiki/Standard-PICRUSt2-output) for full details on all files produced.
 
@@ -113,7 +113,7 @@ See [About the output](https://github.com/picrust/picrust2/wiki/Standard-PICRUSt
 
 ## v2.5.3 and earlier
 
-Note that the behaviour of v2.5.3 and earlier can be replicated using ```picrust2_pipeline_oldIMG.py```.
+Note that the behaviour of v2.5.3 and earlier can be replicated using ```picrust2_pipeline_singleRef.py```.
 
 **The key output files are**:
 * ```EC_metagenome_out``` - Folder containing unstratified EC number metagenome predictions (```pred_metagenome_unstrat.tsv.gz```), sequence table normalized by predicted 16S copy number abundances (```seqtab_norm.tsv.gz```), and the per-sample NSTI values weighted by the abundance of each ASV (```weighted_nsti.tsv.gz```).
