@@ -170,23 +170,28 @@ add_descriptions.py -i pathways_out/path_abun_unstrat.tsv.gz -m METACYC \
                     -o pathways_out/path_abun_unstrat_descrip.tsv.gz
 ```
 
-### Run the entire pipeline with the previous PICRUSt2-oldIMG database (v2.6.0)
+### Run the entire pipeline with the previous PICRUSt2-oldIMG database (v2.6.3)
 
-This is essentially using v2.6.0 to replicate the behaviour of earlier versions.
+This is essentially using v2.6.3 to replicate the behaviour of earlier versions. Note that we did call the `picrust2_pipeline_singleRef.py` script `picrust2_pipeline_oldIMG.py` between versions v2.6.0-v2.6.2. 
 
 #### [More details](https://github.com/picrust/picrust2/wiki/Full-pipeline-script)
 
 If you want to use the previous oldIMG database, you can run the entire pipeline like this:
 ```
-picrust2_pipeline_oldIMG.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline_split -p 1
+picrust2_pipeline_singleRef.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline_split -p 1
+```
+
+Or if you were trying to run this using fungi, for example:
+```
+picrust2_pipeline_singleRef.py -s fstudy_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline_fungi -p 1 --no_pathways -r picrust2/picrust2/default_files/fungi/fungi_ITS --custom_trait_tables picrust2/picrust2/default_files/fungi/ec_ITS_counts.txt.gz --marker_gene_table picrust2/picrust2/default_files/fungi/ITS_counts.txt.gz
 ```
 
 ### The entire pipeline can be run with this command ([details](https://github.com/picrust/picrust2/wiki/Full-pipeline-script)):
 ```
-picrust2_pipeline_oldIMG.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline -p 1
+picrust2_pipeline_singleRef.py -s study_seqs.fna -i study_seqs.biom -o picrust2_out_pipeline -p 1
 ```
 
-If you would like to run each step individually you can also do that using the below commands. Using these commands is useful when you're running into problems using ```picrust2_pipeline_oldIMG.py``` and want to isolate an issue or if you only want to re-run part of the PICRUSt2 pipeline.
+If you would like to run each step individually you can also do that using the below commands. Using these commands is useful when you're running into problems using ```picrust2_pipeline_singleRef.py``` and want to isolate an issue or if you only want to re-run part of the PICRUSt2 pipeline.
 
 ### Run each step individually
 
