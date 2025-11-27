@@ -19,15 +19,15 @@ After installation you need to activate the conda environment:
 mamba activate picrust2
 ```
 
-**Note: If you had installed PICRUSt2 using mamba/conda prior to 14th May 2025, you may be missing some of the default reference files. This is now fixed in v2.6.2 that is available from bioconda. This did not affect installations from source.**
+**Note: If you had installed PICRUSt2 using mamba/conda prior to 14th May 2025, you may be missing some of the default reference files. This is now fixed as of v2.6.2. This did not affect installations from source.**
     
 ### Install from source
 
 Download the source tarball, untar, and move into directory. You can check that you are downloading the latest release here: https://github.com/picrust/picrust2/releases
 ```
-wget https://github.com/picrust/picrust2/archive/v2.6.2.tar.gz
-tar xvzf  v2.6.2.tar.gz
-cd picrust2-2.6.2/
+wget https://github.com/picrust/picrust2/archive/v2.6.3.tar.gz
+tar xvzf  v2.6.3.tar.gz
+cd picrust2-2.6.3/
 ```
 
 Create and activate the environment (with requirements) and then install PICRUSt2 with pip.
@@ -46,9 +46,9 @@ pytest
 
 We have heard of several users having issues installing PICRUSt2 on Macs with M1/M2/M3 processors. These seem to be due to several different compatibility/version issues, but what is currently working for us is installation from source as follows:
 ```
-wget https://github.com/picrust/picrust2/archive/v2.6.2.tar.gz
-tar xvzf  v2.6.2.tar.gz
-cd picrust2-2.6.2/
+wget https://github.com/picrust/picrust2/archive/v2.6.3.tar.gz
+tar xvzf  v2.6.3.tar.gz
+cd picrust2-2.6.3/
 mamba env create -f picrust2-env.yaml --platform osx-64 python=3.10
 mamba activate picrust2
 pip install --editable .
