@@ -34,7 +34,7 @@ If you are able to run the tutorial data but are struggling with your own data, 
 * [How were the annotations used for PICRUSt2 predictions generated? Are they updated?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-were-the-annotations-used-for-picrust2-predictions-generated-are-they-updated)
 
 ### Errors and Warnings
-* [Is this message something to worry about: 16 of 21596 ASVs were above the max NSTI cut-off of 2.0 and were removed from the downstream analyses.]
+* [Is this message something to worry about: 16 of 21596 ASVs were above the max NSTI cut-off of 2.0 and were removed from the downstream analyses.](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-this-message-something-to-worry-about-16-of-21596-asvs-were-above-the-max-nsti-cut-off-of-20-and-were-removed-from-the-downstream-analyses)
 
 * [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 2 -n -o /tmp/picrust2_out/16S_predicted -m mp](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-this-error-error-running-this-command-hsppy--i-16s--t-tmpplaced_seqstre--p-2--n--o-tmppicrust2_out16s_predicted--m-mp)
 
