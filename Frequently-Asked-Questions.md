@@ -1,15 +1,11 @@
-# Troubleshooting errors / submitting an issue or a question to the [picrust-users Google Group](https://groups.google.com/g/picrust-users)
+# Troubleshooting errors / submitting an issue
 
-Please **read the FAQs below here before submitting an issue or a question to the Google Group**. 
+Please **read the FAQs below here before submitting an issue**. 
 
 If you are posting an issue or a question to the Google Group related to an error message that you have got, please:
 * Check whether you get the same issue with the tutorial data. You can see instructions on downloading and running this [here](https://github.com/picrust/picrust2/wiki/Installation#test-installation-with-real-data). 
 
-If you still have an issue, please provide all of the following information:
-* The PICRUSt2 version you are using
-* The machine you are trying to run the analysis on, including the amount of RAM that you have
-* The exact command that you are trying to run
-* The full output in your terminal window saved as a text file
+If you still have an issue, please submit an issue including all of the information in the bug report template. 
 
 If you are able to run the tutorial data but are struggling with your own data, please:
 * First try running all of the PICRUSt2 workflow steps separately, as described [here](https://github.com/picrust/picrust2/wiki/Workflow) (this will help to narrow down exactly where you are running into issues). Run all of these with the `--verbose` flag
@@ -38,6 +34,8 @@ If you are able to run the tutorial data but are struggling with your own data, 
 * [How were the annotations used for PICRUSt2 predictions generated? Are they updated?](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-were-the-annotations-used-for-picrust2-predictions-generated-are-they-updated)
 
 ### Errors and Warnings
+* [Is this message something to worry about: 16 of 21596 ASVs were above the max NSTI cut-off of 2.0 and were removed from the downstream analyses.]
+
 * [How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 2 -n -o /tmp/picrust2_out/16S_predicted -m mp](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#how-do-i-troubleshoot-this-error-error-running-this-command-hsppy--i-16s--t-tmpplaced_seqstre--p-2--n--o-tmppicrust2_out16s_predicted--m-mp)
 
 * [Is this message something to worry about: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra](https://github.com/picrust/picrust2/wiki/Frequently-Asked-Questions#is-this-message-something-to-worry-about-pendingdeprecationwarning-the-matrix-subclass-is-not-the-recommended-way-to-represent-matrices-or-deal-with-linear-algebra)
@@ -197,6 +195,10 @@ We have now constructed an updated database using GTDB genomes (the default data
 
 
 ## Errors and Warnings
+
+### Is this message something to worry about: 16 of 21596 ASVs were above the max NSTI cut-off of 2.0 and were removed from the downstream analyses.
+
+No, this is not an issue. This is simply telling you how many of the ASVs from your initial input files were not similar to the reference database used and had to be removed. If the proportion of ASVs removed is very high, it might not be appropriate to run PICRUSt2 as this would indicate that your ASVs are not very similar to the reference database used. 
 
 ### How do I troubleshoot this error: Error running this command: hsp.py -i 16S -t /tmp/placed_seqs.tre -p 2 -n -o /tmp/picrust2_out/16S_predicted -m mp
 
