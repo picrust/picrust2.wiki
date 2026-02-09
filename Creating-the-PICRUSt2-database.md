@@ -1,4 +1,4 @@
-This page contain all commands used to make the PICRUSt2-SC database. Please contact the [Google Group](https://groups.google.com/g/picrust-users) with any questions. 
+This page contain all commands used to make the PICRUSt2-SC database. 
 
 ## Some notes before starting
 
