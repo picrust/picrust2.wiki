@@ -92,6 +92,7 @@ These output files in (```q2-picrust2_output```) are:
 * ```pathway_abundance.qza``` - MetaCyc pathway abundance predictions (rows are pathways and columns are samples).
 * ```archaea_tree.qza``` - Archaeal GTDB reference tree with archaeal study sequences inserted into it.
 * ```bacteria_tree.qza``` - Bacterial GTDB reference tree with bacterial study sequences inserted into it.
+* ```combined_marker_predicted_and_nsti.tsv.gz```- A file that contains information on which tree each of your ASVs was placed into, the predicted 16S copy number, the closest genome in the PICRUSt2 database and the NSTI (nearest sequenced taxon index) for that genome.
 
 The artifacts are all of type ```FeatureTable[Frequency]```, which means they can be used with QIIME 2 plugins that process and analyze these datatypes.
 
